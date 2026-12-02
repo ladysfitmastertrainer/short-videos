@@ -70,6 +70,15 @@ button:disabled{opacity:.3}
 #start button{font-size:20px;padding:10px 34px;letter-spacing:.2em;margin:4px}
 #start .q{font-size:15px;letter-spacing:.05em;padding:6px 14px}
 #start .q.on{background:rgba(200,40,30,.35);border-color:#c8281e}
+@media (max-height:540px){#start{padding:calc(var(--u,1vh)*2) 4vw;overflow:hidden;justify-content:center;bottom:auto;height:calc(var(--u,1vh)*100)}
+ #start .kan{font-size:calc(var(--u,1vh)*17);text-shadow:0 0 30px #c8281e}
+ #start h1{margin:calc(var(--u,1vh)*1) 0 0;font-size:calc(var(--u,1vh)*8.5)}
+ #start h4{margin:calc(var(--u,1vh)*.6) 0 calc(var(--u,1vh)*2.4);font-size:calc(var(--u,1vh)*3.8)}
+ #start .keys{font-size:calc(var(--u,1vh)*3.5);line-height:1.4;max-width:92vw;margin-bottom:calc(var(--u,1vh)*2.4)}
+ #start button{font-size:calc(var(--u,1vh)*5.4);padding:calc(var(--u,1vh)*2.2) calc(var(--u,1vh)*9);margin:calc(var(--u,1vh)*.8)}
+ #start .q{font-size:calc(var(--u,1vh)*3.9);padding:calc(var(--u,1vh)*1.5) calc(var(--u,1vh)*3.6)}
+ #start #reset,#start #ngp{font-size:calc(var(--u,1vh)*3.4);padding:calc(var(--u,1vh)*1) calc(var(--u,1vh)*3)}
+ #start #inst{font-size:calc(var(--u,1vh)*3)!important;line-height:1.3!important;margin:calc(var(--u,1vh)*1.2) 0 0!important;max-width:92vw!important}}
 .btn{position:absolute;border-radius:50%;display:none;align-items:center;justify-content:center;pointer-events:auto;color:#fff;--g:150,170,220;
  background:radial-gradient(circle at 50% 22%,rgba(255,255,255,.34) 0,rgba(var(--g),.2) 38%,rgba(10,10,18,.5) 100%);
  box-shadow:inset 0 0 0 1.5px rgba(var(--g),.55),inset 0 -10px 18px rgba(0,0,0,.35),0 0 20px rgba(var(--g),.35);
@@ -123,6 +132,16 @@ button:disabled{opacity:.3}
 .touch #exitb{top:62px;right:172px;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 22%,rgba(255,255,255,.28),rgba(150,170,220,.16) 40%,rgba(10,10,18,.5));box-shadow:inset 0 0 0 1.5px rgba(200,210,235,.45)}
 .touch #exitb svg{display:block}.touch #exitb span{display:none}
 #quit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,380px);padding:22px;background:rgba(6,5,8,.95);border:1px solid rgba(232,220,200,.4);display:none;flex-direction:column;gap:10px;text-align:center;pointer-events:auto;z-index:6}
+#endp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,520px);max-height:94vh;overflow:auto;padding:16px 22px;background:rgba(10,8,6,.93);border:1px solid rgba(255,215,150,.6);display:none;flex-direction:column;gap:7px;text-align:center;pointer-events:auto;z-index:6;box-shadow:0 0 60px rgba(255,180,90,.25)}
+#endp .ek{font-size:44px;line-height:1;color:#ffcf7a;text-shadow:0 0 30px #ff9a3a;font-family:'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif}
+#endp h3{margin:0;font-size:22px;font-weight:700;letter-spacing:.14em}#endp p{margin:0;opacity:.8;font-size:13.5px;line-height:1.4}
+#endst{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;margin:4px 0;font-size:13.5px;text-align:left}#endst div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:2px 0}#endst b{color:#ffcf7a}
+#endp button{padding:9px;font:inherit;font-size:15px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(232,220,200,.4);cursor:pointer}#endp #endng{border-color:rgba(255,207,122,.8);color:#ffcf7a}
+@media (max-height:400px){#endp{padding:8px 18px;gap:4px}#endp .ek{display:none}#endp h3{font-size:18px}#endp p{font-size:12px}#endst{font-size:12.5px;margin:2px 0}#endp button{padding:6px;font-size:14px}}
+#talk{position:absolute;left:50%;bottom:max(14px,4vh);transform:translateX(-50%);width:min(92vw,640px);padding:12px 18px;background:rgba(8,6,8,.93);border:1px solid rgba(255,215,150,.55);display:none;flex-direction:column;gap:6px;pointer-events:auto;z-index:6}
+#talk b{color:#ffcf7a;font-size:17px;letter-spacing:.06em}#talk i{font-style:normal;opacity:.6;font-size:13px;margin-left:10px}#talk p{margin:0;font-size:15.5px;line-height:1.45;min-height:2.9em}
+#talk button{align-self:flex-end;padding:7px 22px;font:inherit;font-size:15px;color:#ffcf7a;background:rgba(255,255,255,.06);border:1px solid rgba(255,207,122,.7);cursor:pointer}
+#compass .gd{outline:2px solid #fff;outline-offset:2px}
 #quit h3{margin:0;font-size:24px;font-weight:500;letter-spacing:.08em}#quit p{margin:0 0 6px;opacity:.75;font-size:14px}
 #quit button{padding:11px;font:inherit;font-size:16px;color:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(232,220,200,.4);cursor:pointer}#quit #qyes{border-color:rgba(235,90,70,.8);color:#ffb0a0}
 #sndb.mut{opacity:.45}#sndb.mut .wv{display:none}
@@ -148,7 +167,7 @@ button:disabled{opacity:.3}
   <div id="banner"><h2></h2><p></p></div>
   <div id="prompt"></div>
   <div id="panel"><h3>Miếu Linh Hỏa</h3><p id="pinfo"></p><div id="rows"></div><div id="trav"></div><button id="leave">Rời miếu</button></div>
-  <div id="exitb"><svg viewBox="0 0 48 48"><path fill="none" stroke="#ffe8b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M20 8H10v32h10M22 24h18M32 15l9 9-9 9"/></svg><span>Thoát (Esc)</span></div><div id="quit"><h3>Thoát game?</h3><p>Tiến trình của bạn đã được lưu.</p><button id="qno">Tiếp tục chơi</button><button id="qyes">Về màn hình chính</button></div><div id="sndb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gN)" d="M8 19h8l11-9v28l-11-9H8z"/><path class="wv" fill="none" stroke="url(#gN)" stroke-width="3" stroke-linecap="round" d="M32 18a9 9 0 0 1 0 12M36.500 12.500a17 17 0 0 1 0 23"/></svg><span>Âm thanh (M)</span></div><div id="dexb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gB)" stroke="none" d="M11 9h26v30H11z"/><path fill="none" stroke="url(#gB)" stroke-width="4" stroke-linecap="round" d="M7 9h34M7 39h34"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M17 15h2.400v18H17zM22.800 15h2.400v18h-2.400zM28.600 15H31v12h-2.400z"/></svg><span>Sổ yêu quái</span></div><div id="invb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gI)" stroke="none" d="M15 12h18l-3.500 6c7 3.300 10.500 10 9.500 17a7 7 0 0 1-7 6H16a7 7 0 0 1-7-6c-1-7 2.500-13.700 9.500-17z"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M17 17.500h14v2.600H17z"/><path fill="none" stroke="url(#gI)" stroke-width="2.600" stroke-linecap="round" d="M18 12c-3-4 1-8 6-5M30 12c3-4-1-8-6-5"/><circle fill="rgba(8,8,18,.6)" stroke="none" cx="24" cy="30" r="4.500"/><circle fill="#fff" stroke="none" opacity=".8" cx="24" cy="30" r="1.800"/></svg><span>Túi đồ</span></div>
+  <div id="endp"><div class="ek">暁</div><h3>HUYẾT NGUYỆT ĐÃ TÀN</h3><p>Ma Vương đã bị trấn yểm, trăng trở lại màu bạc và mặt trời lại mọc trên vùng đất này.</p><div id="endst"></div><button id="endstay">Ở lại ngắm bình minh</button><button id="endng">Vòng chơi mới</button></div><div id="talk"><div><b id="tkn"></b><i id="tkt"></i></div><p id="tkx"></p><button id="tkb">Tiếp ▸</button></div><div id="exitb"><svg viewBox="0 0 48 48"><path fill="none" stroke="#ffe8b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M20 8H10v32h10M22 24h18M32 15l9 9-9 9"/></svg><span>Thoát (Esc)</span></div><div id="quit"><h3>Thoát game?</h3><p>Tiến trình của bạn đã được lưu.</p><button id="qno">Tiếp tục chơi</button><button id="qyes">Về màn hình chính</button></div><div id="sndb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gN)" d="M8 19h8l11-9v28l-11-9H8z"/><path class="wv" fill="none" stroke="url(#gN)" stroke-width="3" stroke-linecap="round" d="M32 18a9 9 0 0 1 0 12M36.500 12.500a17 17 0 0 1 0 23"/></svg><span>Âm thanh (M)</span></div><div id="dexb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gB)" stroke="none" d="M11 9h26v30H11z"/><path fill="none" stroke="url(#gB)" stroke-width="4" stroke-linecap="round" d="M7 9h34M7 39h34"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M17 15h2.400v18H17zM22.800 15h2.400v18h-2.400zM28.600 15H31v12h-2.400z"/></svg><span>Sổ yêu quái</span></div><div id="invb"><svg viewBox="0 0 48 48"><defs><linearGradient id="gI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs><path fill="url(#gI)" stroke="none" d="M15 12h18l-3.500 6c7 3.300 10.500 10 9.500 17a7 7 0 0 1-7 6H16a7 7 0 0 1-7-6c-1-7 2.500-13.700 9.500-17z"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M17 17.500h14v2.600H17z"/><path fill="none" stroke="url(#gI)" stroke-width="2.600" stroke-linecap="round" d="M18 12c-3-4 1-8 6-5M30 12c3-4-1-8-6-5"/><circle fill="rgba(8,8,18,.6)" stroke="none" cx="24" cy="30" r="4.500"/><circle fill="#fff" stroke="none" opacity=".8" cx="24" cy="30" r="1.800"/></svg><span>Túi đồ</span></div>
   <div id="inv" class="pn"><h3>Túi Đồ</h3><p id="iinfo"></p><div class="pl" id="ilist"></div><button id="iclose">Đóng</button></div>
   <div id="smith" class="pn"><h3>Lò Rèn 鍛冶</h3><p id="sinfo"></p><div class="pl" id="slist"></div><button id="sclose">Rời lò rèn</button></div>
   <div id="dex"><h3>Sổ Yêu Quái</h3><p id="dinfo"></p><div id="dlist"></div><button id="dclose">Đóng</button></div>
@@ -168,10 +187,9 @@ button:disabled{opacity:.3}
   <h4>THẬP ĐẠI YÊU MA</h4>
   <div class="keys" id="keys"></div>
   <div><button class="q" id="qM">Đồ họa tối đa</button><button class="q" id="qH">Đồ họa cao</button><button class="q" id="qL">Đồ họa nhẹ</button></div>
-  <div><button class="q" id="vB">Góc nhìn sau lưng</button><button class="q" id="vT">Góc nhìn từ trên xuống (thử)</button></div>
   <button id="go">NHẬP THẾ</button>
-  <button class="q" id="reset" style="display:none;opacity:.6">Xóa tiến trình, chơi lại từ đầu</button>
-  <div id="inst"></div>
+  <div><button class="q" id="ngp" style="display:none">Vòng chơi mới (khó hơn)</button><button class="q" id="reset" style="display:none;opacity:.6">Xóa tiến trình, chơi lại từ đầu</button>
+  <div id="inst"></div></div>
 </div>
 <script>/**
  * @license
@@ -188,14 +206,15 @@ let HI=!MOBILE,MAXQ=false;
 $('keys').innerHTML=MOBILE
  ?'Cần điều khiển bên trái để di chuyển (đẩy nhẹ là đi bộ, đẩy hết cỡ là chạy), nút mũi tên kép để bật chạy nhanh (tốn thể lực); vuốt nửa phải màn hình để xoay góc nhìn.<br>Các nút bên phải: Chém · Mạnh · Lăn né · Hồi máu · Khóa mục tiêu · Phép.'
  :'WASD đi bộ · Shift chạy (không tốn thể lực) · giữ V chạy nhanh (tốn thể lực) · Chuột xoay góc nhìn (hoặc phím mũi tên)<br>Chuột trái đánh chuỗi · Chuột phải / F đòn mạnh · chém khi đang chạy để ra đòn lướt · Space lăn né · R uống linh dược · Q khóa mục tiêu · E tương tác (miếu, thợ rèn, thần) · C dùng phép · X đổi phép · I túi đồ · B sổ yêu quái · M tắt/bật âm thanh';
+{const su=()=>document.documentElement.style.setProperty('--u',(window.visualViewport?visualViewport.height:innerHeight)/100+'px');su();addEventListener('resize',su);if(window.visualViewport)visualViewport.addEventListener('resize',su)}
 function setQ(q){HI=q>0;MAXQ=q>1;['qL','qH','qM'].forEach((id,i)=>$(id).classList.toggle('on',i===q))}
 setQ(HI?1:0);$('qM').onclick=()=>setQ(2);$('qH').onclick=()=>setQ(1);$('qL').onclick=()=>setQ(0);
-const AUTOCAM=true;let TOPV=false;try{TOPV=localStorage.getItem('hn_view')==='top'}catch(e){}
-function setV(t){TOPV=t;$('vB').classList.toggle('on',!t);$('vT').classList.toggle('on',t);try{localStorage.setItem('hn_view',t?'top':'back')}catch(e){}}setV(TOPV);$('vB').onclick=()=>setV(false);$('vT').onclick=()=>setV(true);
+const AUTOCAM=true;
 const SAVE='huyetnguyet_v1';
 let save=null;try{save=JSON.parse(localStorage.getItem(SAVE))}catch(e){}
 if(save){$('reset').style.display='';$('go').textContent='TIẾP TỤC'}
-$('reset').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}save=null;$('reset').style.display='none';$('go').textContent='NHẬP THẾ'};
+if(save&&save.fin){$('ngp').style.display='';$('ngp').onclick=()=>{try{save.ng=(save.ng|0)+1;save.dead=[];save.mdead=[];save.fin=0;save.shrine=0;localStorage.setItem(SAVE,JSON.stringify(save))}catch(e){}location.reload()}}
+$('reset').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}save=null;$('reset').style.display='none';$('ngp').style.display='none';$('go').textContent='NHẬP THẾ'};
 let rotOn=false;const chkRot=()=>{rotOn=MOBILE&&started&&innerHeight>innerWidth*1.05;$('rot').style.display=rotOn?'flex':'none'};let started=false;addEventListener('resize',chkRot);addEventListener('orientationchange',()=>setTimeout(chkRot,300));
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 if(MOBILE&&!STANDALONE)$('inst').textContent='Cài như ứng dụng: mở menu trình duyệt rồi chọn "Thêm vào màn hình chính" (Chrome) hoặc Chia sẻ → "Thêm vào MH chính" (Safari). Cần mở game từ một địa chỉ https.';
@@ -244,7 +263,7 @@ const PV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.
 const pm=(fs,u)=>new T.ShaderMaterial({vertexShader:PV,fragmentShader:fs,uniforms:u,depthTest:false,depthWrite:false});
 const mBright=pm('uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,.9,l),1.);}',{t:{value:null}});
 const mBlur=pm('uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d).rgb+texture2D(t,vUv-d).rgb)*.1945;c+=(texture2D(t,vUv+d*2.).rgb+texture2D(t,vUv-d*2.).rgb)*.1216;c+=(texture2D(t,vUv+d*3.).rgb+texture2D(t,vUv-d*3.).rgb)*.054;c+=(texture2D(t,vUv+d*4.).rgb+texture2D(t,vUv-d*4.).rgb)*.0162;gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
-const mComp=pm(`uniform sampler2D tC,tB1,tB2,tN;uniform float uT,uDmg,uFade,uLow,uSr,uSa,uSunA,uAO,uProj,uAsp;uniform vec2 uRes,uSc,uSun,uTx;varying vec2 vUv;
+const mComp=pm(`uniform sampler2D tC,tB1,tB2,tN;uniform float uT,uDmg,uFade,uLow,uSr,uSa,uSunA,uAO,uProj,uAsp;uniform vec3 uSunC;uniform vec2 uRes,uSc,uSun,uTx;varying vec2 vUv;
 float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=vUv;vec2 dv=uv-uSc;dv.x*=uRes.x/uRes.y;float dd=length(dv);float wv=exp(-pow((dd-uSr)*11.,2.))*uSa;vec2 dn=normalize(dv+1e-5);uv+=dn*wv*.03;
 vec2 c=uv-.5;float r2=dot(c,c);vec2 o=c*r2*(.014+uDmg*.06)+dn*wv*.012;
@@ -260,13 +279,13 @@ float edge=clamp(smoothstep(.85,1.4,en)*.8+smoothstep(.005,.016,ed),0.,1.)*(1.-s
 col=mix(col,vec3(.014,.011,.022),edge*.88);
 col=mix(col,floor(col*12.+.5)/12.,.12);
 col+=texture2D(tB1,uv).rgb*.6+texture2D(tB2,uv).rgb*.85;
-vec3 gr=vec3(0.);for(int i=1;i<=12;i++){gr+=texture2D(tB2,mix(uv,uSun,float(i)*.065)).rgb;}col+=gr*.075*uSunA*vec3(1.,.55,.45);
+vec3 gr=vec3(0.);for(int i=1;i<=12;i++){gr+=texture2D(tB2,mix(uv,uSun,float(i)*.065)).rgb;}col+=gr*.075*uSunA*uSunC;
 float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l),col,1.1-uLow*.55);
 col*=mix(vec3(.9,.97,1.14),vec3(1.1,.98,.9),smoothstep(0.,.65,l));
 float vg=smoothstep(.95,.25,sqrt(r2)*1.3);col*=mix(.3,1.,vg);
 col+=vec3(.55,0.,0.)*uDmg*(1.15-vg);
 col*=.93+.07*hh(floor(vUv*uRes/2.5));col+=(hh(vUv*uRes+uT*61.)-.5)*.022;
-gl_FragColor=vec4(col*(1.-uFade),1.);}`,{tC:{value:null},tB1:{value:null},tB2:{value:null},uT:{value:0},uDmg:{value:0},uFade:{value:1},uLow:{value:0},uRes:{value:new T.Vector2()},uSc:{value:new T.Vector2(.5,.5)},uSun:{value:new T.Vector2(.5,.5)},uSr:{value:9},uSa:{value:0},uSunA:{value:0},tN:{value:null},uTx:{value:new T.Vector2()},uAO:{value:0},uProj:{value:1},uAsp:{value:1}});
+gl_FragColor=vec4(col*(1.-uFade),1.);}`,{tC:{value:null},tB1:{value:null},tB2:{value:null},uT:{value:0},uDmg:{value:0},uFade:{value:1},uLow:{value:0},uRes:{value:new T.Vector2()},uSc:{value:new T.Vector2(.5,.5)},uSun:{value:new T.Vector2(.5,.5)},uSr:{value:9},uSa:{value:0},uSunA:{value:0},uSunC:{value:new T.Vector3(1,.55,.45)},tN:{value:null},uTx:{value:new T.Vector2()},uAO:{value:0},uProj:{value:1},uAsp:{value:1}});
 let rtA,rtB,rtC,rtD,rtE,rtN,baseFov=62;
 const nMat=new T.ShaderMaterial({skinning:true,blending:T.NoBlending,vertexShader:`varying vec3 vN;varying float vD;
 #include <common>
@@ -295,20 +314,23 @@ function render(){renderer.setRenderTarget(rtA);renderer.render(scene,camera);
 
 /* ---------- sky ---------- */
 const NOISE='float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}';
-const sky=new T.Mesh(new T.SphereGeometry(1300,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{uMoon:{value:MOON},uT:{value:0},uFog:{value:FOGC}},
+const sky=new T.Mesh(new T.SphereGeometry(1300,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{uMoon:{value:MOON},uT:{value:0},uFog:{value:FOGC},uK:{value:0},uCr:{value:0},uDn:{value:0}},
 vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-fragmentShader:`uniform vec3 uMoon,uFog;uniform float uT;varying vec3 vD;${NOISE}
+fragmentShader:`uniform vec3 uMoon,uFog;uniform float uT,uK,uCr,uDn;varying vec3 vD;${NOISE}
 void main(){vec3 d=normalize(vD);float y=d.y;
-vec3 col=mix(vec3(.085,.03,.05),vec3(.008,.012,.045),smoothstep(-.05,.6,y));
+vec3 hz=mix(mix(vec3(.085,.03,.05),vec3(.03,.042,.08),uK),vec3(.62,.34,.22),uDn),zn=mix(vec3(.008,.012,.045),vec3(.09,.18,.4),uDn);
+vec3 col=mix(hz,zn,smoothstep(-.05,.6-.2*uDn,y));
 vec3 q=d*190.;vec3 f=floor(q);float sth=fract(sin(dot(f,vec3(12.9,78.2,37.7)))*43758.5);
-col+=step(.9965,sth)*smoothstep(.5,.05,length(fract(q)-.5))*vec3(.9,.95,1.2)*(.6+.4*sin(uT*2.+sth*90.))*step(0.,y);
+col+=step(.9965,sth)*smoothstep(.5,.05,length(fract(q)-.5))*vec3(.9,.95,1.2)*(.6+.4*sin(uT*2.+sth*90.))*step(0.,y)*(1.-uDn);
 float m=dot(d,uMoon);float disk=smoothstep(.9950,.9958,m);
-vec3 mc=vec3(1.25,.11,.05)*(.5+.7*fbm(d.xy*26.+3.));
+vec3 mc=mix(vec3(1.25,.11,.05),vec3(1.05,1.02,.95),uK)*(.5+.7*fbm(d.xy*26.+3.));
+float ck=abs(fbm(d.xy*34.+11.)-.5);mc=mix(mc*mix(1.,.2,uCr),vec3(2.6,.28,.1),(1.-smoothstep(0.,.035,ck))*uCr);mc=mix(mc,vec3(.8,.78,.72),uDn);
+vec3 hc=mix(mix(vec3(1.,.13,.06),vec3(.3,.34,.5),uK),vec3(1.3,.1,.05),uCr);hc=mix(hc,vec3(.22,.17,.12),uDn);
 col=mix(col,mc,disk);
-col+=vec3(1.,.13,.06)*(pow(max(m,0.),300.)*.6+pow(max(m,0.),28.)*.3+pow(max(m,0.),4.)*.12)*(1.-disk);
+col+=hc*(pow(max(m,0.),300.)*.6+pow(max(m,0.),28.)*.3+pow(max(m,0.),4.)*.12)*(1.-disk);
 vec2 cp=d.xz/(max(y,0.)+.35)*1.1+uT*.004;float cl=fbm(cp*2.)*fbm(cp*.8+3.7);cl=smoothstep(.27,.52,cl)*smoothstep(-.02,.2,y);
 cl*=1.-.55*smoothstep(.985,.9995,m);
-vec3 cc=mix(vec3(.012,.012,.026),vec3(.07,.045,.08),fbm(cp*5.+1.))+vec3(.8,.1,.05)*(pow(max(m,0.),10.)*.5+pow(max(m,0.),3.)*.12);
+vec3 cc=mix(vec3(.012,.012,.026),vec3(.07,.045,.08),fbm(cp*5.+1.))+hc*.8*(pow(max(m,0.),10.)*.5+pow(max(m,0.),3.)*.12);cc=mix(cc,vec3(.6,.4,.34)*(.45+.55*fbm(cp*5.+1.)),uDn*.9);
 col=mix(col,cc,cl*.9);
 col=mix(col,uFog,smoothstep(.14,-.01,y));
 gl_FragColor=vec4(col,1.);
@@ -695,6 +717,7 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
   if(id==='yuki'){clump(chest,mA,[[GB,.24,.13,.06,0,.17,-.17*k],[GB,.1,.24,.05,-.07,.04,-.185*k,0,0,.2],[GB,.1,.24,.05,.07,.04,-.185*k,0,0,-.2]]);clump(head,mG,[-2,-1,0,1,2].map(q=>[GK,.018,.1+.04*(2-Math.abs(q)),.018,q*.045,.2+.02*(2-Math.abs(q)),.06-Math.abs(q)*.02,0,0,q*-.12]))}
   if(o.robe&&!o.stone&&live){const tm=rmat(o.c1,CLOTH[o.c1%4]);for(let i=0;i<4;i++){const an=i*1.571+.785;rb(pel,Math.sin(an)*.24*k,-.9,Math.cos(an)*.24*k,3,.1,.11,.06,tm)}}
   if(id==='yurei')part(head,GK,mW,.075,.08,.012,0,.14,.14);
+  if(id==='sutoku'){clump(head,mD,[[GB,.11,.1,.1,0,.19,-.01],[GB,.035,.3,.02,0,.36,-.07,-.12],[GC,.008,.3,.008,0,.2,0,0,0,Math.PI/2]]);clump(head,mT,[-1,1].map(q=>[GK,.014,.07,.014,q*.04,-.105,.1,Math.PI]))}
   if(id==='gaki')part(chest,GS,mB,.2,.19,.2,0,.14,.09)}
  b.group=g;b.rig={root,pel,chest,head,sh,el,th,kn,feet,wp,tip,wings,PL,HL,hatM,mA,jaw,lids};b.s=s;b.stride=Math.max(.143*s,.42);
  b.hs=[0,1,2,3,4].map(()=>({p:new V3(),r:0}));const hr=.2*s*k;
@@ -1002,21 +1025,22 @@ const LOOK={tengu:{skin:0xb02a1a},karasu:{skin:0x1c1c24},yuki:{skin:0xece8e4},yu
 [...BOSSES,...MINIS,...MOBS].forEach(d=>Object.assign(d,LOOK[d.id]||{}));
 [...BOSSES,...MINIS,...MOBS].forEach(d=>{const k=KIT[d.id];if(!k)return;if(k.atk)d.atk=k.atk;if(k.add)d.atk=d.atk.concat(k.add);if(k.add2)d.atk2=(d.atk2||[]).concat(k.add2);Object.assign(d,k.def||{});const nm=d.atk.concat(d.atk2||[]).filter(x=>x.nm).map(x=>x.nm);d.sig=k.sig||[...new Set(nm)].join(' · ')});
 const BUILD={hum:buildHum,serp:buildSerp,hydra:buildHydra,spider:buildSpider,beast:buildBeast,float:buildFloat,umi:buildUmi};
+const NG=(save&&save.ng)|0,NGM=1+NG*.5;
 const foes=[],mobs=[],seen=(save&&save.seen)||{},kills=(save&&save.kills)||{};
 function mkFoe(def,x,z,kind,mul=1){if(!def.reach)def.reach=def.h*.85;if(!def.aggro)def.aggro=kind==='mob'?24+def.h*2:48+def.h*1.5;if(!def.turn)def.turn=kind==='mob'?2.6:1.1;
  const b={def,kind,dm:mul,maxHp:def.hp*mul,home:new V3(x,0,z),pos:new V3(x,0,z),face:R(6.283),hp:def.hp*mul,alive:true,aggro:false,state:'wander',t:0,cd:1,wp:null,anim:{kind:null,w:0,k:0},zones:[],ph:0,lastStep:0,time:R(10),moving:false,curSpeed:0,stunT:0,poise:0,charging:0,dying:0,chainN:0,p2:false,cdm:new Map(),jy:0,under:0,rise:0,gc:(c=>[c.r,c.g,c.b])(new T.Color(def.glow))};
  MATS=[];CLAMPC=.55;scene.add(BUILD[def.type](b));CLAMPC=0;b.mats=MATS;MATS=null;foes.push(b);return b}
 function dropFoe(b){if(b.ribs)for(const r of b.ribs){scene.remove(r.mesh);r.geo.dispose();const i=RIBS.indexOf(r);if(i>=0)RIBS.splice(i,1)}if(b.rag)b.rag.saved.forEach(v=>scene.remove(v.g));scene.remove(b.group);b.mats.forEach(m=>m.dispose());let i=foes.indexOf(b);if(i>=0)foes.splice(i,1);i=mobs.indexOf(b);if(i>=0)mobs.splice(i,1);if(lock===b)lock=null}
 function see(b){if(!seen[b.def.id]){seen[b.def.id]=1;persist()}}
-const bosses=BOSSES.map((def,i)=>{const a=i*2.399,r=115+i*29,b=mkFoe(def,Math.sin(a)*r,Math.cos(a)*r,'boss');b.face=a+Math.PI;b.i=i;return b});
+const bosses=BOSSES.map((def,i)=>{const a=i*2.399,r=115+i*29,b=mkFoe(def,Math.sin(a)*r,Math.cos(a)*r,'boss',NGM);b.face=a+Math.PI;b.i=i;return b});
 const minis=MINIS.map((def,i)=>{let a=i*.9+1.1,r=150+i*34,x=Math.sin(a)*r,z=Math.cos(a)*r;if(def.id==='fujin'){x=minis0.x+14;z=minis0.z+6}
  if(def.type==='umi'){let best=1e9;for(let gx=-380;gx<=380;gx+=14)for(let gz=-380;gz<=380;gz+=14){const h=H(gx,gz);if(h<best&&Math.hypot(gx,gz)<400&&Math.hypot(gx,gz)>90){best=h;x=gx;z=gz}}}else while(H(x,z)<WATER+1.5)x+=9;
- if(def.id==='raijin'){minis0.x=x;minis0.z=z}const b=mkFoe(def,x,z,'mini');if(save&&save.mdead&&save.mdead.includes(def.id)){b.alive=false;b.group.visible=false}return b});
+ if(def.id==='raijin'){minis0.x=x;minis0.z=z}const b=mkFoe(def,x,z,'mini',NGM);if(save&&save.mdead&&save.mdead.includes(def.id)){b.alive=false;b.group.visible=false}return b});
 let spawnT=4;const MOBCAP=HI?7:4;
-function spawnMobs(dt){spawnT-=dt;if(spawnT>0||!P.alive)return;spawnT=1.5;if(mobs.length>=MOBCAP)return;const an=R(6.283),rr=R(42,64),x=P.pos.x+Math.cos(an)*rr,z=P.pos.z+Math.sin(an)*rr;if(Math.hypot(x,z)>WR-15)return;
+function spawnMobs(dt){if(FIN>=2)return;spawnT-=dt;if(spawnT>0||!P.alive)return;spawnT=1.5;if(mobs.length>=MOBCAP)return;const an=R(6.283),rr=R(42,64),x=P.pos.x+Math.cos(an)*rr,z=P.pos.z+Math.sin(an)*rr;if(Math.hypot(x,z)>WR-15)return;
  for(const s of shrines)if(Math.hypot(s[0]-x,s[1]-z)<34)return;for(const s of POIS)if(Math.hypot(s.x-x,s.z-z)<26)return;for(const b of foes)if(b.kind!=='mob'&&b.alive&&Math.hypot(b.pos.x-x,b.pos.z-z)<b.def.h+18)return;
  const wet=H(x,z)<WATER+3,pool=MOBS.filter(m=>wet?m.water:m.water!==1);let tw=0;for(const m of pool)tw+=m.w||1;let pick=R(tw),d=pool[0];for(const m of pool){pick-=m.w||1;if(pick<=0){d=m;break}}
- const n=Math.min(d.pack||1,MOBCAP-mobs.length),mul=1+Math.hypot(x,z)/330;for(let i=0;i<n;i++)mobs.push(mkFoe(d,x+R(-4,4),z+R(-4,4),'mob',mul))}
+ const n=Math.min(d.pack||1,MOBCAP-mobs.length),mul=(1+Math.hypot(x,z)/330)*(1+NG*.25);for(let i=0;i<n;i++)mobs.push(mkFoe(d,x+R(-4,4),z+R(-4,4),'mob',mul))}
 
 /* ---------- player ---------- */
 const P={def:{h:1.8,c1:0x10131f,c2:0x2e0808,glow:0x000000,armor:1,hat:1,weapon:'katana'},pos:new V3(2,0,4),face:0,hp:100,st:100,alive:true,state:'idle',t:0,inv:0,flasks:5,souls:0,vig:0,end:0,str:0,combo:0,hitDone:false,ph:0,stDelay:0,ki:100,spi:0,regen:0,slowT:0,rootT:0,curseT:0,chill:0,frozen:0,burnT:0,poisT:0,ci:0,lastAtk:-9,sprT:-9,spin:0,jy:0,healed:false,rollA:0,deadT:0,shrine:0};
@@ -1029,7 +1053,27 @@ shrines.forEach((s,i)=>{while(H(s[0],s[1])<WATER+1)s[0]+=9;const g=new T.Group()
 let lostSouls=null;const lostSp=sprite(0x70ffc0,2.4);lostSp.visible=false;scene.add(lostSp);
 if(save){P.vig=save.vig|0;P.end=save.end|0;P.str=save.str|0;P.souls=save.souls|0;P.shrine=save.shrine|0;(save.dead||[]).forEach((d,i)=>{if(d&&bosses[i]){bosses[i].alive=false;bosses[i].group.visible=false}});P.pos.set(shrines[P.shrine][0]-2,0,shrines[P.shrine][1]+3)}
 P.hp=maxHp();P.st=maxSt();
-function persist(){try{localStorage.setItem(SAVE,JSON.stringify({vig:P.vig,end:P.end,str:P.str,souls:P.souls,shrine:P.shrine,dead:bosses.map(b=>!b.alive),inv:INV,mdead:minis.filter(m=>!m.alive).map(m=>m.def.id),seen,kills}))}catch(e){}}
+let FIN=save&&save.fin?3:0,finB=null,endT=-1,endShown=false,envK=-1,envC=0,envD=FIN===3?1:0,hemiB=.75;const STAT={time:(save&&save.time)||0,deaths:(save&&save.deaths)|0};
+const FA={x:shrines[0][0],z:shrines[0][1]+36};
+const SUTOKU={id:'sutoku',final:1,name:'Ma Vương Sutoku',kan:'崇徳院',type:'hum',h:8.5,hp:9000,souls:30000,sp:8.5,turn:1.9,c1:0x0d0507,c2:0x3c070d,glow:0xff2848,skin:0x8a8494,robe:1,hair:1,wings:1,core:1,fly:.9,weapon:'odachi',thick:1.1,
+ atk:[{t:'sweep',w:.5,rec:.4,arc:2.8,dmg:38,chain:2},{t:'ring',w:.9,rec:.8,sp:24,dmg:30,chain:1},{t:'blink',nm:'Thuấn Di',w:.4,rec:.1,cd:6,then:{t:'sweep',w:.4,rec:1,arc:2.8,dmg:36}},{t:'rain',nm:'Thiên Lôi',w:.8,rec:1.6,n:16,r:3.2,dmg:30,kind:'bolt'},{t:'cone',nm:'Oán Hỏa',w:1,rec:1.4,dur:2.2,arc:1.1,range:18,dmg:9,el:'fire',pool:PO('fire',5,10)},{t:'beam',nm:'Oán Linh Pháo',w:1,rec:1.4,L:55,wd:2.2,dmg:36,el:'curse',kind:'bolt'}],
+ atk2:[{t:'summon',nm:'Bách Quỷ Dạ Hành',w:1.2,rec:1.2,id:'gaikotsu',n:3,cd:25},{t:'rain',nm:'Băng Vũ',w:.9,rec:2,n:12,r:3,dmg:24,kind:'ice',el:'ice'},{t:'pull',nm:'Oán Thủ',w:.8,rec:.2,dur:1.1,v:11,max:45,cd:9,then:{t:'slam',w:.6,rec:1.3,r:6,dmg:40}},{t:'beam',nm:'Thập Ma Quang',w:1,rec:1.6,L:50,wd:1.6,dmg:30,el:'fire',kind:'fire',n:5,spread:.28}]};
+const beacon=new T.Mesh(GC,new T.MeshBasicMaterial({color:0xff3040,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false,fog:false}));beacon.layers.set(1);beacon.scale.set(1.8,700,1.8);beacon.position.set(FA.x,G(FA.x,FA.z)+350,FA.z);beacon.visible=false;scene.add(beacon);
+const fmtT=t=>{const h=t/3600|0,m=(t%3600)/60|0;return(h?h+' giờ ':'')+m+' phút'};
+function showEnd(){const mk=MOBS.reduce((a,m)=>a+(kills[m.id]||0),0),mn=minis.filter(m=>!m.alive).length,r=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
+ $('endst').innerHTML=r('Thời gian',fmtT(STAT.time))+r('Số lần ngã xuống',STAT.deaths)+r('Đại yêu đã trấn yểm','10/10 + Ma Vương')+r('Yêu tướng đã diệt',mn+'/'+minis.length)+r('Tiểu yêu đã diệt',mk)+r('Vòng chơi',NG+1);$('endng').textContent='Vòng chơi mới +'+(NG+1)+' (khó hơn)';panel('endp',true)}
+function newGamePlus(){persist();try{const sv=JSON.parse(localStorage.getItem(SAVE))||{};sv.ng=(sv.ng|0)+1;sv.dead=[];sv.mdead=[];sv.fin=0;sv.shrine=0;localStorage.setItem(SAVE,JSON.stringify(sv))}catch(e){}location.reload()}
+$('endstay').onclick=()=>panel('endp',false);$('endng').onclick=newGamePlus;
+function updFinal(dt){if(!paused&&P.alive)STAT.time+=dt;
+ if(FIN===0&&bosses.every(b=>!b.alive&&!(b.dying>0))){FIN=1;sfx.gong();skyFlash=1;shake=Math.max(shake,.6);setTimeout(()=>banner('TRĂNG MÁU ĐÃ NỨT','Kẻ đứng sau huyết nguyệt đang chờ ở Miếu Khởi Nguyên. Hãy theo cột sáng đỏ quay về.','die',9),time<4?1200:6800)}
+ beacon.visible=FIN===1;
+ if(FIN===1){beacon.material.opacity=.4+.15*Math.sin(time*3);
+  if(P.alive&&Math.hypot(P.pos.x-FA.x,P.pos.z-FA.z)<26){FIN=2;mobs.slice().forEach(dropFoe);finB=mkFoe(SUTOKU,FA.x,FA.z,'boss',NGM);finB.face=Math.atan2(P.pos.x-FA.x,P.pos.z-FA.z);finB.aggro=true;finB.cd=2.5;sfx.gong();sfx.roar(1);skyFlash=1;shake=.8;
+   const gy=G(FA.x,FA.z);pillar(FA.x,gy,FA.z,0xff2848,3);shock(FA.x,gy+4,FA.z,1);emit(FA.x,gy+3,FA.z,200,{c:[1,.15,.2],sp:14,up:6,life:2,size:.6,g:2});banner('MA VƯƠNG SUTOKU','Oán linh của vị thượng hoàng bị lưu đày, kẻ đã nhuộm đỏ vầng trăng.','die',6)}}
+ if(FIN===2&&finB&&!finB.alive){FIN=3;endT=0;persist()}
+ if(FIN===3&&mobs.length&&Math.random()<dt*4){const m=mobs[0];emit(m.pos.x,m.pos.y+1,m.pos.z,40,{c:C.gold,sp:3,up:4,life:1.4,size:.4,g:-2});dropFoe(m)}
+ if(endT>=0){endT+=dt;if(endT>3&&endT<3.1||endT>6&&endT<6.1)sfx.bell();if(endT>11&&!endShown&&P.alive&&!paused){endShown=true;showEnd()}}}
+function persist(){try{localStorage.setItem(SAVE,JSON.stringify({fin:FIN===3?1:0,ng:NG,time:STAT.time|0,deaths:STAT.deaths,vig:P.vig,end:P.end,str:P.str,souls:P.souls,shrine:P.shrine,dead:bosses.map(b=>!b.alive),inv:INV,mdead:minis.filter(m=>!m.alive).map(m=>m.def.id),seen,kills}))}catch(e){}}
 
 /* sword trail */
 const TRN=16,trail=[],trGeo=new T.BufferGeometry();trGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(TRN*6),3));trGeo.setAttribute('color',new T.BufferAttribute(new Float32Array(TRN*6),3));
@@ -1202,7 +1246,7 @@ function give(it,quiet){const[t,id]=it.split(':');let nm='',kan='';
  if(t==='g'){nm=GEMS[id][0]+' (magatama)';kan=GEMS[id][1];INV.gems[id]=(INV.gems[id]||0)+1}
  sfx.bell();if(!quiet)banner('NHẶT ĐƯỢC',kan+' · '+nm+' — mở Túi đồ để dùng','win',3.2);persist();return nm}
 const GKEYS=Object.keys(GEMS);
-function onKill(b){if(b.kind==='boss'){INV.cores[b.def.id]=1}else if(b.kind==='mini'){give('g:'+GKEYS[minis.indexOf(b)%8],true)}else if(Math.random()<.07){const n=give('g:'+GKEYS[Math.random()*8|0],true);banner('RƠI RA',n,'win',2.2)}}
+function onKill(b){if(b.def.final){}else if(b.kind==='boss'){INV.cores[b.def.id]=1}else if(b.kind==='mini'){give('g:'+GKEYS[minis.indexOf(b)%8],true)}else if(Math.random()<.07){const n=give('g:'+GKEYS[Math.random()*8|0],true);banner('RƠI RA',n,'win',2.2)}}
 /* world loot */
 const LOOT=['g:fire','w:wakizashi','h:jingasa','a:haramaki','g:wind','w:bo','w:kama','g:stone','a:kusari','w:tanto','h:hachigane','g:poison','w:chokuto','a:tatami','w:jitte','g:blood','w:tachi','g:ice','a:domaru','w:yari','h:suji','g:bolt','w:tessen','a:tanko','w:naginata','g:spirit','w:tsurugi','g:fire','a:keiko','w:masakari','h:hoshi','g:wind','w:kusarigama','g:stone','w:nagamaki','a:tosei','g:poison','w:kanabo','g:ice','h:kawari','w:odachi','a:oyoroi','g:bolt','g:blood','g:spirit'];
 const loots=[];{let q=977;const lr=()=>{q=q+0x6D2B79F5|0;let t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const ps=[];let gd=0;
@@ -1219,6 +1263,67 @@ SMITHS.forEach(S=>{const y=H(S.x,S.z),g=new T.Group();g.position.set(S.x,y-.1,S.
  part(g,GB,st,1.6,1.1,1.2,-1.3,.55,-.6);part(g,GB,basic(0xff7a20),1,.35,.2,-1.3,.6,.02);const fs=sprite(0xff7020,3);fs.position.set(-1.3,1,.3);g.add(fs);part(g,GB,st,.9,.3,.4,.8,.75,.9);part(g,GB,wd,.5,.6,.4,.8,.3,.9);part(g,GB,std(0x7a1408,.6),.12,5.5,.12,3.2,2.75,2);part(g,GB,basic(0xff9040),.5,.9,.05,3.5,4.9,2);scene.add(g);
  const n={def:{h:1.85,c1:0x5a4030,c2:0x1a1a1e,glow:0x000000,thick:1.2,weapon:'club'},stunT:0};buildHum(n);n.group.position.set(S.x+1.9,y,S.z-1.3);n.group.rotation.y=-2.2;scene.add(n.group);n.rig.chest.rotation.x=.35;n.rig.el[0].rotation.x=-.5;S.npc=n});
 function updSmith(){for(const S of SMITHS){const d=Math.hypot(P.pos.x-S.x,P.pos.z-S.z);if(d>70)continue;const n=S.npc;n.rig.sh[0].rotation.x=-1.4+Math.sin(time*5+S.i)*.8;const k=Math.floor((time*5+S.i)/6.283+.25);if(k!==S.k){S.k=k;n.rig.tip.getWorldPosition(TMP);emit(TMP.x,TMP.y,TMP.z,12,{c:C.spark,sp:4,up:2,life:.5,size:.18,g:14});if(d<25)tone(1400,1300,.12,'triangle',.05)}}}
+/* ---------- story NPCs ---------- */
+const dirW=a=>['bắc','đông bắc','đông','đông nam','nam','tây nam','tây','tây bắc'][((Math.round(a/(Math.PI/4))%8)+8)%8];
+let guideB=null,teaT=-999,nearNpc=-1,tk=null;INV.talk=INV.talk||{};
+const huntHint=()=>{let nb=null,nd=1e9;for(const b of bosses)if(b.alive){const d=Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z);if(d<nd){nd=d;nb=b}}if(!nb)return'';guideB=nb;return`Đại yêu gần đây nhất là ${nb.def.name}, chừng ${Math.max(10,Math.round(nd/10)*10)} bước về phía ${dirW(Math.atan2(nb.pos.x-P.pos.x,nb.pos.z-P.pos.z))}. Ta đã đánh dấu nó trên la bàn của ngươi: chấm có viền trắng.`};
+const teaLine=()=>{const mx=5+(BN.inari?2:0);if(P.flasks<mx&&time-teaT>240){teaT=time;P.flasks=mx;return'Già rót đầy linh dược cho cậu rồi đấy.'}return P.flasks>=mx?'Bình của cậu còn đầy, lần sau già rót nhé.':'Nước chưa kịp sôi, lát nữa cậu quay lại nhé.'};
+const gennaiGift=()=>{if(INV.talk.gift)return'';INV.talk.gift=1;const n=give('g:bolt',true);return'Cầm lấy viên ngọc này, mang tới thợ rèn mà trám vào vũ khí. Ta chẳng dùng được nữa. (Nhận: '+n+')'};
+const NPCS=[
+{id:'ennin',name:'Lão tăng Ennin',ti:'sư già giữ Miếu Khởi Nguyên',p:[10,3],def:{h:1.72,c1:0x7a4a18,c2:0x2a1a10,robe:1,hat:1},L:[
+ ['Ngươi tỉnh rồi à, kẻ cầm kiếm. Trăng đã đỏ như máu suốt bảy đêm nay.','Mười đại yêu ma đang lang thang dưới ánh trăng ấy. Mỗi con ngã xuống, trăng sẽ nhạt đi một phần.','Nghỉ ở miếu để hồi sức và dùng hồn tăng sức mạnh. Trên la bàn, chấm đỏ là đại yêu, chấm cam là yêu tướng.','Đi đi. Nếu gặp người sống trên đường, hãy dừng lại nghe họ nói. Ai cũng giữ một mảnh của câu chuyện.'],
+ ['Ta thấy trăng đã bớt đỏ. Vậy là ngươi làm được thật.','Hồn Cốt của đại yêu đừng để phí: thợ rèn có thể rèn chúng thành vũ khí.','Nhưng ta vẫn thắc mắc: mười con yêu ma ấy xưa nay mỗi con một cõi, cớ sao lại cùng thức dậy một đêm?'],
+ ['Ba con đã ngã. Nghe nói thần dẫn đường Sarutahiko ở rìa xa sẽ mở lối đi giữa các miếu cho kẻ đã chứng tỏ mình.','Quanh đây có một người hát rong mù vẫn kể chuyện cũ về vị thượng hoàng bị lưu đày. Hãy tìm ông ta.'],
+ ['Trăng gần như bạc lại rồi. Vậy mà lòng ta không yên.','Yêu ma không tự kéo bầy. Phải có kẻ gọi chúng. Khi con thứ mười ngã xuống, hãy quay về đây.'],
+ ['Ngươi thấy chưa? Trăng nứt rồi. Kẻ đứng sau đã lộ mặt.','Hắn ở ngay phía sau miếu này, nơi cột sáng đỏ. Nghỉ ngơi, mài kiếm, rồi hãy đến.'],
+ ['Bao nhiêu năm rồi ta mới lại thấy mặt trời mọc ở đây.','Cảm ơn ngươi, kẻ cầm kiếm. Vùng đất này nợ ngươi một bình minh.']]},
+{id:'sayo',name:'Vu nữ Sayo',ti:'người giữ đền còn sót lại',p:dry(1.3,95),def:{h:1.6,c1:0xd8d0c8,c2:0xa01818,robe:1,hair:1,skin:0xe2d2c6},L:[
+ ['Xin dừng bước. Tôi là Sayo, vu nữ còn sót lại của ngôi đền này.','Rải rác khắp vùng có tượng các vị thần. Cầu nguyện trước tượng, thần sẽ ban phước hoặc truyền phép.','Phép dùng linh lực. Linh lực đầy lại khi ngài chém trúng yêu ma.'],
+ ['Các miếu linh hỏa vẫn cháy là nhờ còn người tin. Ngài hãy nghỉ ở mỗi miếu mình đi qua.','Đêm trăng đỏ đầu tiên, tôi nghe tiếng tụng kinh vọng từ phía biển. Giọng đàn ông, rất buồn, và rất giận.'],
+ ['Ngài đã hạ ba đại yêu. Thần Sarutahiko ở tận rìa đất sẽ chịu mở đường cho ngài rồi đấy.','Tiếng tụng kinh ấy vẫn còn. Mỗi lần một đại yêu ngã xuống, nó lại gần hơn.'],
+ ['Trăng sắp sạch rồi. Nhưng tiếng tụng kinh giờ ở ngay trên đầu chúng ta.','Xin ngài giữ linh dược cho trận cuối. Tôi sợ mười con yêu ma kia chỉ là màn dạo đầu.'],
+ ['Vết nứt trên trăng… đó là một con mắt đang mở.','Xin ngài hãy về Miếu Khởi Nguyên. Tôi sẽ cầu nguyện cho ngài ở đây.'],
+ ['Tiếng tụng kinh đã dứt. Lần đầu tiên sau bao đêm, tôi nghe thấy tiếng chim.','Đền sẽ mở cửa lại. Xin ngài ghé qua khi nào mỏi chân.']]},
+{id:'hoichi',name:'Hōichi',ti:'người hát rong mù',p:dry(3.1,150),biwa:1,def:{h:1.7,c1:0x30303a,c2:0x5a4a30,robe:1,skin:0xb89a80},L:[
+ ['Có tiếng bước chân của người sống. Hiếm thật. Ta là Hōichi, kẻ hát rong mù.','Ngươi muốn nghe chuyện không? Chuyện về một vị thượng hoàng thua trận ở kinh đô, bị đày ra đảo Sanuki.','Nhưng chuyện ấy dài, và kiếm ngươi chưa dính đủ máu để nghe hết. Hạ vài con yêu ma rồi quay lại.'],
+ ['Nghe tiếp nhé. Ở nơi lưu đày, vị thượng hoàng chép kinh suốt ba năm để chuộc lỗi, rồi gửi về kinh đô xin được cúng vào chùa.','Triều đình sợ kinh ấy mang lời nguyền, bèn trả lại. Ngươi đoán xem, một người bị từ chối cả lòng sám hối thì sẽ thành gì?'],
+ ['Ông ta cắn lưỡi, lấy máu mình viết lên kinh một lời thề: "Ta sẽ thành đại ma vương, biến vua thành dân, biến dân thành vua."','Từ đó ông không cắt tóc, không cắt móng. Người ta bảo lúc chết ông đã hóa thiên cẩu. Tên ông là Sutoku.'],
+ ['Ngươi có để ý không? Mười đại yêu ngươi săn chẳng con nào tự đến đây. Chúng được gọi.','Trăng đỏ là máu trên cuốn kinh ấy. Rửa hết máu rồi, người viết kinh sẽ lộ ra.'],
+ ['Ta không thấy trăng, nhưng nghe được tiếng nó nứt. Hắn đến rồi.','Đừng căm ghét hắn quá. Hắn từng chỉ muốn được tha thứ. Nhưng cũng đừng nương tay.'],
+ ['Xong rồi à. Vậy là khúc hát này có đoạn kết.','Ta sẽ hát về một kẻ cầm kiếm đã trả lại sự yên nghỉ cho một oán linh. Người ta sẽ chẳng tin đâu.']]},
+{id:'gennai',name:'Gennai',ti:'thợ săn yêu bị thương',p:dry(4.7,120),def:{h:1.85,c1:0x1c2a1c,c2:0x3a2a1a,armor:1,weapon:'katana',skin:0xa8866a},L:[
+ ['Đừng giơ kiếm, ta là người. Gennai, thợ săn yêu. Chân gãy rồi nên ta chỉ ngồi đây được thôi.',()=>{if(INV.talk.gift)return'';INV.talk.gift=1;const n=give('g:bolt',true);return'Cầm lấy viên ngọc này, mang tới thợ rèn mà trám vào vũ khí. Ta chẳng dùng được nữa. (Nhận: '+n+')'},huntHint,'Mẹo của nghề: đánh đủ đau thì yêu ma sẽ choáng. Lúc nó quỵ xuống là lúc ra đòn mạnh.'],
+ [gennaiGift,huntHint,'Con nào cũng có đòn báo trước. Vòng đỏ dưới đất là chỗ nó sắp giáng xuống, lăn ra khỏi đó.'],
+ [gennaiGift,huntHint,'Dưới nửa máu, đại yêu sẽ cuồng nộ và có thêm đòn mới. Giữ lại thể lực để né.'],
+ [gennaiGift,huntHint,'Ngươi săn giỏi hơn ta rồi. Nhưng ta chưa từng thấy mười đại yêu cùng một vùng. Có kẻ đang chăn chúng.'],
+ ['Hết đại yêu rồi mà trăng lại nứt. Con mồi cuối cùng không nằm trong sổ của ta.','Nó dùng lại đòn của cả mười con kia. Ngươi đã thắng từng đòn ấy một lần rồi. Thắng thêm lần nữa đi.'],
+ ['Ha! Ngươi làm được thật. Ta sẽ treo cung, mở quán rượu.','Ghé qua nhé. Chén đầu ta mời.']]},
+{id:'otsuya',name:'Bà Otsuya',ti:'chủ quán trà ven đường',p:dry(.1,230),def:{h:1.5,c1:0x6a4a5a,c2:0x3a3040,robe:1,hair:1,thick:1.1,skin:0xc0a088},L:[
+ ['Ôi chao, khách! Ngồi xuống, ngồi xuống. Quán trà của già vẫn mở, yêu ma cũng phải uống trà chứ.',teaLine,'Ngoài mười đại yêu còn bảy yêu tướng nữa, hạ chúng thì được ngọc magatama. Tuyết Nữ hay ghé đây mua trà lắm: con bé lạnh lùng nhưng trả tiền sòng phẳng.'],
+ [teaLine,'Thợ rèn mỗi phái chỉ rèn được hai món vũ khí yêu ma. Muốn đủ bộ thì cậu phải tìm cho hết năm lò.'],
+ [teaLine,'Dạo này khách ma của già cứ thì thầm về "đức ngài". Chúng sợ ông ta hơn sợ cậu đấy.'],
+ [teaLine,'Già sống đủ lâu để biết: khi lũ yêu ma im lặng nhất là lúc thứ đáng sợ nhất sắp tới.'],
+ [teaLine,'Uống cho ấm bụng rồi hẵng đi. Trận này già không bán chịu đâu, cậu phải về mà trả.'],
+ ['Trời sáng rồi kìa! Già phải đem lá trà ra phơi thôi.','Cậu uống bao nhiêu cũng được. Từ nay miễn phí cho ân nhân.']]},
+{id:'awa',name:'Vong linh Awa',ti:'thị nữ theo hầu vị thượng hoàng',p:dry(5.9,210),ghost:1,def:{h:1.7,c1:0xb8c4d8,c2:0x7088b0,glow:0x80b0ff,robe:1,hair:1,skin:0xdcdce6},L:[
+ null,null,
+ ['…Người thấy được ta sao? Ta là Awa, thị nữ theo hầu đức ngài ra tận đảo lưu đày.','Đức ngài không sinh ra đã là ma vương. Ngài làm thơ, ngài khóc khi chép kinh. Chính kinh đô đã biến ngài thành thế này.','Ta ở lại để xin một điều: khi gặp ngài, hãy chấm dứt thật nhanh. Ngài đã đau đủ lâu rồi.'],
+ ['Mười yêu ma là mười ngón tay của ngài vươn về kinh đô. Người đã chặt gần hết.','Khi trăng sạch máu, ngài sẽ không còn chỗ nấp.'],
+ ['Ngài đang gọi người. Hãy đến cột sáng đỏ.','Xin đừng căm hận ngài. Hãy tiễn ngài đi.'],
+ ['Đức ngài yên nghỉ rồi. Ta nghe thấy ngài ngâm thơ, lần đầu tiên sau tám trăm năm.','Cảm ơn người. Giờ ta cũng đi được rồi.']]}];
+NPCS.forEach((N,i)=>{const[x,z]=N.p;N.x=x;N.z=z;N.i=i;N.found=!!INV.found[N.id];const y=H(x,z);MATS=[];CLAMPC=.55;const n={def:Object.assign({glow:0x000000},N.def),stunT:0};buildHum(n);
+ if(N.biwa)clump(n.rig.chest,std(0x5a3418,.6,.2,'grain'),[[GS,.16,.2,.06,.02,.22,.2,0,0,.5],[GC,.022,.42,.022,.22,.44,.2,0,0,-1.05]]);
+ const g=new T.Group();g.position.set(x+1.6,y,z-.9);part(g,GB,std(0x241410,.8),.08,1.7,.08,0,.85,0);part(g,GB,basic(N.ghost?0x4a6a9a:0x9a6a30),.24,.32,.24,0,1.75,0);const sp=sprite(N.ghost?0x3050a0:0x804818,1.5);sp.position.y=1.75;g.add(sp);scene.add(g);N.lan=g;
+ CLAMPC=0;N.mats=MATS;MATS=null;n.group.position.set(x,y,z);n.group.rotation.y=Math.atan2(-x,-z);scene.add(n.group);N.npc=n;if(N.def.armor){n.rig.pel.position.y=.58;n.rig.th[0].rotation.x=-1.5;n.rig.th[1].rotation.x=-1.3;n.rig.kn[0].rotation.x=1.3;n.rig.kn[1].rotation.x=.4;n.rig.wp.visible=false}
+ N.mark=sprite(0xa08030,.5);N.my=y+N.def.h+.9;N.mark.position.set(x,N.my,z);scene.add(N.mark);if(N.ghost)N.mats.forEach(m=>{m.transparent=true;m.opacity=.55})});
+const npcStage=()=>{const k=bosses.filter(b=>!b.alive).length;return FIN===3?5:FIN?4:k>=7?3:k>=3?2:k>=1?1:0},npcLines=(N,st)=>{for(let i=st;i>=0;i--)if(N.L[i])return N.L[i];return null};
+function updNPC(){const st=npcStage(),k=bosses.filter(b=>!b.alive).length;nearNpc=-1;if(guideB&&!guideB.alive)guideB=null;
+ for(const N of NPCS){const vis=!N.ghost||k>=5||FIN>0;N.hid=!vis;N.npc.group.visible=N.lan.visible=vis;N.mark.visible=vis&&INV.talk[N.id]!==st&&!!npcLines(N,st);if(!vis)continue;
+  const dx=P.pos.x-N.x,dz=P.pos.z-N.z,d=Math.hypot(dx,dz);if(d>60)continue;N.mark.position.y=N.my+Math.sin(time*3)*.12;const r=N.npc.rig,g=N.npc.group;r.chest.rotation.x=.04+Math.sin(time*1.3+N.i)*.02;
+  if(d<10){g.rotation.y+=angDiff(g.rotation.y,Math.atan2(dx,dz))*.06}if(N.ghost)g.position.y=H(N.x,N.z)+.25+Math.sin(time*1.1)*.12;if(d<3.8)nearNpc=N.i}}
+function drawTalk(){$('tkx').textContent=tk.ls[tk.i];$('tkb').textContent=tk.i<tk.ls.length-1?'Tiếp ▸':'Tạm biệt'}
+function talk(i){const N=NPCS[i],st=npcStage(),L=npcLines(N,st);if(!L)return;const ls=L.map(x=>typeof x==='function'?x(N):x).filter(Boolean);if(!ls.length)return;tk={ls,i:0};INV.talk[N.id]=st;persist();$('tkn').textContent=N.name;$('tkt').textContent=N.ti;sfx.bell();panel('talk',true);drawTalk()}
+$('tkb').onclick=()=>{if(++tk.i>=tk.ls.length)panel('talk',false);else drawTalk()};addEventListener('keydown',e=>{if(e.code==='Enter'&&$('talk').style.display==='flex')$('tkb').onclick()});
 /* kami: blessings and spells */
 const KAMI=[
 {id:'saru',n:'Sarutahiko Ōkami',k:'猿田彦',col:0xf4e6b0,a:.3,r:375,boon:'Thần lộ: từ nay có thể dịch chuyển giữa các miếu đã từng nghỉ.',lore:'Thần dẫn đường mũi dài, đứng ở ngã rẽ giữa trời và đất để chỉ lối cho thiên tôn giáng thế.'},
@@ -1235,7 +1340,7 @@ KAMI.forEach(K=>{const[x,z]=dry(K.a,K.r);K.x=x;K.z=z;K.found=!!INV.found[K.id];c
  buildHum(b);b.group.position.y=1;g.add(b.group);b.rig.sh[0].rotation.x=-.7;b.rig.sh[1].rotation.x=-.7;b.rig.el[0].rotation.x=-.9;b.rig.el[1].rotation.x=-.9;
  const halo=part(g,GTOR,basic(K.col),1.1,1.1,.5,0,5.1,-.4);const sp=sprite(K.col,7);sp.position.set(0,4.6,-.6);g.add(sp);const lm=zMat(K.col);lm.depthTest=true;lm.opacity=.4;const pl=new T.Mesh(GC,lm);pl.layers.set(1);pl.scale.set(.35,70,.35);pl.position.y=38;g.add(pl);
  for(const sd of[-1,1]){part(g,GC,std(0x7a1408,.6),.16,3.6,.16,sd*2.6,1.8,2.8);}part(g,GB,std(0x7a1408,.6),6.2,.25,.4,0,3.6,2.8);part(g,GB,std(0x0c0a0a,.6),6.8,.2,.55,0,3.85,2.8);scene.add(g);K.sp=sp});
-const POIS=SMITHS.concat(KAMI);
+const POIS=SMITHS.concat(KAMI,NPCS);
 const SPI={kagu:['255,130,60','#ffb070','<path fill="url(#gS)" stroke="none" d="M25 3c2 10 13 13 13 26a14 14 0 0 1-28 0c0-6 2.500-9.500 6-12 0 6 2 8.500 4.500 8.500C20.500 16 18.500 10 25 3z"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M24 27c3.500 3.500 6 6 6 10.500a6 6 0 0 1-12 0C18 33 20.500 30.500 24 27z"/><circle fill="#fff" stroke="none" opacity=".8" cx="24" cy="38" r="2"/>'],susa:['150,175,255','#b8ccff','<path fill="url(#gS)" stroke="none" d="M29 2L9 27h12l-4 19 22-27H26z"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M25.500 11L16 24h8l-1.500 9L31 22h-7.500z"/><path fill="none" stroke="url(#gS)" stroke-width="2.400" stroke-linecap="round" opacity=".7" d="M6 12l4 3M38 36l4 3M40 8l-3 4"/>'],ama:['255,200,90','#ffd070','<path fill="none" stroke="url(#gS)" stroke-width="3.600" stroke-linecap="round" d="M24 3v7M24 38v7M3 24h7M38 24h7M9.200 9.200l5 5M33.800 33.800l5 5M38.800 9.200l-5 5M14.200 33.800l-5 5"/><circle fill="url(#gS)" stroke="none" cx="24" cy="24" r="10"/><circle fill="rgba(8,8,18,.6)" stroke="none" cx="24" cy="24" r="4.500"/><circle fill="#fff" stroke="none" opacity=".85" cx="24" cy="24" r="1.800"/>'],benten:['90,200,240','#8ae4ff','<path fill="url(#gS)" stroke="none" d="M24 3c7 10 14 17 14 26a14 14 0 0 1-28 0C10 20 17 13 24 3z"/><path fill="rgba(8,8,18,.6)" stroke="none" d="M14 30c3.300-3 6.700 3 10 0s6.700 3 10 0v3.400c-3.300 3-6.700-3-10 0s-6.700-3-10 0z"/><path fill="#fff" stroke="none" opacity=".75" d="M19 14c-3 4-5 7.500-5 11 1.500-4 3.500-7 6-10z"/>']};
 const SPELLS=[{id:'kagu',n:'Hỏa Cầu',cost:25},{id:'susa',n:'Lôi Trảm',cost:40},{id:'ama',n:'Thiên Quang',cost:55},{id:'benten',n:'Thủy Hồi',cost:45}];let SPL=SPELLS.filter(s=>BN[s.id]);const pshots=[];
 function pray(i){const K=KAMI[i];P.ki=100;sfx.bell();const y=H(K.x,K.z);emit(K.x,y+3,K.z,120,{c:C.gold,sp:5,up:4,life:1.8,size:.4,g:-1});flash(K.x,y+5,K.z,K.col,26,.9);
@@ -1250,7 +1355,7 @@ function castSpell(){const sp=SPL[P.spi%SPL.length];if(!sp||P.ki<sp.cost)return;
  if(sp.id==='ama'){flash(P.pos.x,P.pos.y+1.5,P.pos.z,0xfff0b0,46,.8);skyFlash=1;shock(P.pos.x,P.pos.y+1,P.pos.z,1);sfx.gong();emit(P.pos.x,P.pos.y+1,P.pos.z,220,{c:C.gold,sp:16,up:3,life:1.2,size:.45,g:0,flat:1});P.hp=Math.min(maxHp(),P.hp+maxHp()*.12);
   foes.slice().forEach(b=>{if(!b.alive)return;const h=b.hs.find(s=>s.r>0);if(h&&Math.hypot(h.p.x-P.pos.x,h.p.z-P.pos.z)<13+h.r)hitBoss(b,base*1.6,TMP2.copy(h.p),false,true)})}
  if(sp.id==='benten'){P.burnT=P.poisT=P.curseT=P.slowT=P.rootT=P.chill=0;P.regen=6;flash(P.pos.x,P.pos.y+1.2,P.pos.z,0x60d0ff,7,.6);emit(P.pos.x,P.pos.y+.5,P.pos.z,60,{c:C.spirit,sp:3,up:3,life:1.2,size:.3,g:-2});sfx.heal()}}
-function updPOI(dt){for(const o of POIS)if(!o.found&&Math.hypot(P.pos.x-o.x,P.pos.z-o.z)<38){o.found=true;INV.found[o.id]=1;persist();sfx.bell();banner('PHÁT HIỆN',o.name||('Thần tượng '+o.n+' '+o.k),'win',3.5)}
+function updPOI(dt){for(const o of POIS)if(!o.found&&!o.hid&&Math.hypot(P.pos.x-o.x,P.pos.z-o.z)<38){o.found=true;INV.found[o.id]=1;persist();sfx.bell();banner('PHÁT HIỆN',o.name||('Thần tượng '+o.n+' '+o.k),'win',3.5)}
  for(const K of KAMI)K.sp.scale.setScalar(7+Math.sin(time*1.7+K.a)*1);if(paused)return;
  for(let i=pshots.length-1;i>=0;i--){const p=pshots[i],m=p.m.position,wind=p.kind==='wind';m.addScaledVector(p.v,dt);p.life-=dt;if(wind)m.y=G(m.x,m.z)+1.1;emit(m.x,m.y,m.z,2,wind?{c:p.col,sp:2,life:.35,size:.45,g:0,spread:.6}:{c:C.fire,sp:1,life:.5,size:.5,g:-1});let hit=p.life<=0||(!wind&&m.y<G(m.x,m.z));
   if(!hit)for(const b of foes){if(!b.alive)continue;for(const h of b.hs)if(h.r>0&&m.distanceTo(h.p)<h.r+(wind?1.5:.6)){hit=true;if(wind)hitBoss(b,p.dmg,TMP2.copy(m),true);else{b.burn=3;b.burnD=p.dmg*.1;hitBoss(b,p.dmg,TMP2.copy(m),true,true)}break}if(hit)break}
@@ -1312,7 +1417,7 @@ function launch(sx,sz,pw){let dx=P.pos.x-sx,dz=P.pos.z-sz;const d=Math.hypot(dx,
 function hurt(dmg,sx,sz,el,soft){if(!P.alive||P.inv>0||paused||P.rag)return false;dmg*=(1-ARM.red)*(P.curseT>0?1.3:1)*(P.frozen>0?1.5:1);
  if(P.frozen>0){P.frozen=0;P.state='idle';emit(P.pos.x,P.pos.y+1,P.pos.z,40,{c:C.ice,sp:7,up:2,life:.7,size:.4,g:12});nz(.2,7000,3000,2,.3)}
  P.hp-=dmg;dmgFlash=soft?.45:1;if(!soft){shake=Math.max(shake,.5);sfx.hurt();buzz(dmg>=30?60:25);flash(P.pos.x,P.pos.y+1.2,P.pos.z,0xff2010,2.5,.2)}emit(P.pos.x,P.pos.y+1.2,P.pos.z,soft?6:30,{c:soft&&el?EC[el]||C.blood:C.blood,sp:5,up:2,life:.8,size:.28});
- if(P.hp<=0){P.hp=0;P.alive=false;P.deadT=0;lock=null;sfx.gong();banner('NGƯƠI ĐÃ CHẾT','','die',4.5);if(P.souls>0){lostSouls={x:P.pos.x,z:P.pos.z,n:P.souls};P.souls=0}launch(sx,sz,9+dmg*.15);slowT=.9}
+ if(P.hp<=0){P.hp=0;P.alive=false;P.deadT=0;STAT.deaths++;lock=null;sfx.gong();banner('NGƯƠI ĐÃ CHẾT','','die',4.5);if(P.souls>0){lostSouls={x:P.pos.x,z:P.pos.z,n:P.souls};P.souls=0}launch(sx,sz,9+dmg*.15);slowT=.9}
  else if(dmg>=30||el==='knock'){launch(sx,sz,7+dmg*.14)}
  else if(!soft&&P.state!=='roll'){P.state='hit';P.t=0}
  if(P.alive)applyEl(el);return true}
@@ -1329,7 +1434,7 @@ function hitBoss(b,dmg,pt,heavy,spell){if(spell){b.hp-=dmg;b.poise+=dmg}else{if(
   if(mob){b.dying=3.2;emit(pt.x,pt.y,pt.z,40,{c:b.gc,sp:5,up:3,life:1.2,size:.4,g:1});flash(pt.x,pt.y,pt.z,def.glow||0xffd070,5,.35);tone(180,50,.5,'sawtooth',.15)}
   else{b.dying=7.5;sfx.gong();sfx.roar(.8);slowT=1.7;const gy=G(b.pos.x,b.pos.z);flash(pt.x,pt.y,pt.z,def.glow,def.h*3,1);pillar(b.pos.x,gy,b.pos.z,def.glow,def.h*.18);shock(pt.x,pt.y,pt.z,1);skyFlash=.8;
    emit(pt.x,pt.y,pt.z,220,{c:b.gc,sp:def.h*1.2,up:6,life:2.4,size:.6,g:2});emit(b.pos.x,gy+1,b.pos.z,120,{c:C.gold,sp:def.h*.8,up:2,life:2,size:.5,g:0,flat:1});
-   const left=bosses.filter(x=>x.alive).length,sub=def.name+' · +'+def.souls+' hồn'+(b.kind==='boss'?' · nhận Hồn Cốt, mang tới thợ rèn':' · nhận 1 ngọc magatama');setTimeout(()=>{if(b.kind==='mini')banner('YÊU TƯỚNG ĐÃ BỊ DIỆT',sub,'win',4.5);else if(left)banner('YÊU MA ĐÃ BỊ TRẤN YỂM',sub,'win',5);else banner('HUYẾT NGUYỆT ĐÃ TÀN','Thập Đại Yêu Ma đều đã bị trấn yểm. Thiên hạ thái bình.','win',12)},1400)}
+   const left=bosses.filter(x=>x.alive).length,sub=def.name+' · +'+def.souls+' hồn'+(b.kind==='boss'?' · nhận Hồn Cốt, mang tới thợ rèn':' · nhận 1 ngọc magatama');setTimeout(()=>{if(def.final)banner('MA VƯƠNG ĐÃ BỊ TRẤN YỂM','Vầng trăng thôi rỉ máu. Bình minh đang lên.','win',8);else if(b.kind==='mini')banner('YÊU TƯỚNG ĐÃ BỊ DIỆT',sub,'win',4.5);else if(left)banner('YÊU MA ĐÃ BỊ TRẤN YỂM',sub,'win',5);else banner('THẬP ĐẠI YÊU MA ĐÃ BỊ TRẤN YỂM',sub+' · nhưng vầng trăng vẫn chưa yên…','win',5)},1400)}
   persist()}
  else{if(b.kind==='boss'&&!b.p2&&b.hp<b.maxHp*.5){b.p2=true;b.poise=0;b.cd=1.4;sfx.roar(.9);sfx.gong();skyFlash=.7;slowT=.6;shock(pt.x,pt.y,pt.z,1);b.muzzle(TMP);flash(TMP.x,TMP.y,TMP.z,def.glow,def.h*2.5,.9);emit(TMP.x,TMP.y,TMP.z,160,{c:b.gc,sp:def.h*.9,up:4,life:1.8,size:.6,g:1});banner(def.name,'CUỒNG NỘ — yêu ma lộ nguyên hình, ra đòn dồn dập hơn','die',2.8)}
   if(b.poise>b.maxHp*(mob?.3:.15)){b.poise=0;b.stunT=mob?1.4:3.2;b.state='chase';b.charging=0;b.chainN=0;b.vol=0;b.guardT=0;b.anim.kind='stun';b.anim.w=b.anim.k=0;if(!mob){sfx.boom(.5);emit(pt.x,pt.y,pt.z,70,{c:C.gold,sp:11,life:.9,size:.38});flash(pt.x,pt.y,pt.z,0xffd070,9,.4);shock(pt.x,pt.y,pt.z,.7);slowT=.35}}}}
@@ -1459,13 +1564,7 @@ function updBoss(b,dt){b.time+=dt;const def=b.def,a=b.anim;if(b.guardT>0)b.guard
  b.upd(b,dt);if(dist<300){b.group.updateMatrixWorld(true);b.hsf();if(b.under>0||b.rise>0)for(const s of b.hs)s.r=0}}
 
 /* ---------- camera ---------- */
-function updCamTop(dt){let dist=15,ox=0,oz=0;
- if(lock){const bx=lock.pos.x-P.pos.x,bz=lock.pos.z-P.pos.z,d=Math.hypot(bx,bz)||1,m=Math.min(d*.4,14);ox=bx/d*m;oz=bz/d*m;dist=15+Math.min(30,lock.def.h*.85)+Math.min(10,d*.15);if(d>lock.def.aggro*2.6+50)lock=null}
- camPitch=clamp(camPitch,.75,1.25);camPitch+=(.98-camPitch)*Math.min(1,dt*2);camDist+=(dist-camDist)*Math.min(1,dt*2.5);camTx+=(ox-camTx)*Math.min(1,dt*2.5);camTz+=(oz-camTz)*Math.min(1,dt*2.5);
- const cp=Math.cos(camPitch),sp=Math.sin(camPitch),fx=Math.sin(camYaw),fz=Math.cos(camYaw),tx=P.pos.x+camTx,ty=P.pos.y+1,tz=P.pos.z+camTz;
- shake=Math.max(0,shake-dt*1.6);const sh=shake*shake*1.6;camera.position.set(tx-fx*camDist*cp+R(-sh,sh),ty+camDist*sp+R(-sh,sh),tz-fz*camDist*cp+R(-sh,sh));camera.lookAt(tx,ty,tz);camera.updateMatrixWorld();camera.matrixWorldInverse.copy(camera.matrixWorld).invert()}
-let camTx=0,camTz=0;
-function updCam(dt){if(TOPV)return updCamTop(dt);let dist=6.4,ly=0;
+function updCam(dt){let dist=6.4,ly=0;
  if(lock){const bx=lock.pos.x-P.pos.x,bz=lock.pos.z-P.pos.z,d=Math.hypot(bx,bz),hh=Math.min(lock.def.h*.45,16);camYaw+=angDiff(camYaw,Math.atan2(bx,bz))*Math.min(1,dt*4.5);
   camPitch+=(clamp(.34-Math.atan2(hh,d+5)*.45,.06,.5)-camPitch)*Math.min(1,dt*3);dist=7.5+Math.min(8,lock.def.h*.17);ly=Math.min(hh*.45,8)*clamp(30/(d+10),.3,1);if(d>lock.def.aggro*2.6+50)lock=null}
  if(!lock&&AUTOCAM&&P.alive&&!P.rag&&now-lastLook>1){const df=angDiff(camYaw,P.face),ad=Math.abs(df);const mx=(P.dashing?1.3:.95)*dt;if(P.state==='move'&&ad<2.5)camYaw+=clamp(df*Math.min(1,dt*1.8),-mx,mx);else if(P.state==='atk'&&ad<2.5)camYaw+=clamp(df*Math.min(1,dt*.8),-mx*.5,mx*.5);camPitch+=(.22-camPitch)*Math.min(1,dt*.4)}
@@ -1475,15 +1574,15 @@ function updCam(dt){if(TOPV)return updCamTop(dt);let dist=6.4,ly=0;
 
 /* ---------- HUD ---------- */
 const hpI=$('hp').firstChild,stI=$('st').firstChild,kiI=$('ki').firstChild,bossEl=$('boss'),bbI=$('bb').firstChild,cmp=$('compass'),marks=[];
-bosses.forEach(b=>{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,b})});minis.forEach(b=>{const s=document.createElement('span');s.className='m';cmp.appendChild(s);marks.push({s,b})});POIS.forEach(o=>{const s=document.createElement('span');s.className='p';cmp.appendChild(s);marks.push({s,poi:o})});shrines.forEach(sh=>{const s=document.createElement('span');s.className='s';cmp.appendChild(s);marks.push({s,sh})});
+bosses.forEach(b=>{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,b})});minis.forEach(b=>{const s=document.createElement('span');s.className='m';cmp.appendChild(s);marks.push({s,b})});POIS.forEach(o=>{const s=document.createElement('span');s.className='p';cmp.appendChild(s);marks.push({s,poi:o})});shrines.forEach(sh=>{const s=document.createElement('span');s.className='s';cmp.appendChild(s);marks.push({s,sh})});{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,sh:[FA.x,FA.z],fin:1})}
 let curBoss=null,nearShrine=-1,nearSmith=-1,nearKami=-1;
-function updHUD(){hpI.style.width=Math.min(100,P.hp/maxHp()*100)+'%';$('hp').style.width=Math.min(46,22+P.vig*2.5)+'vw';stI.style.width=P.st/maxSt()*100+'%';$('fn').textContent=P.flasks;$('sn').textContent=P.souls;$('kc').textContent='Yêu ma '+bosses.filter(b=>!b.alive).length+'/10';
+function updHUD(){hpI.style.width=Math.min(100,P.hp/maxHp()*100)+'%';$('hp').style.width=Math.min(46,22+P.vig*2.5)+'vw';stI.style.width=P.st/maxSt()*100+'%';$('fn').textContent=P.flasks;$('sn').textContent=P.souls;$('kc').textContent='Yêu ma '+bosses.filter(b=>!b.alive).length+'/10'+(FIN===3?' · Bình minh':FIN?' · Ma Vương':'')+(NG?' · Vòng '+(NG+1):'');
  let nb=null,nd=1e9;for(const b of foes)if(b.alive&&b.aggro&&b.kind!=='mob'){const d=Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z);if(d<nd){nd=d;nb=b}}if(lock&&lock.alive)nb=lock;
  if(nb!==curBoss){curBoss=nb;if(nb)$('bn').innerHTML=nb.def.name+'<em>'+nb.def.kan+'</em>'}bossEl.classList.toggle('on',!!nb);if(nb)bbI.style.width=nb.hp/nb.maxHp*100+'%';
- for(const m of marks){const x=m.poi?m.poi.x:m.b?m.b.pos.x:m.sh[0],z=m.poi?m.poi.z:m.b?m.b.pos.z:m.sh[1];if((m.b&&!m.b.alive)||(m.poi&&!m.poi.found)){m.s.style.display='none';continue}const rel=angDiff(camYaw,Math.atan2(x-P.pos.x,z-P.pos.z));if(Math.abs(rel)>1.5){m.s.style.display='none'}else{m.s.style.display='';m.s.style.left=50-rel/1.5*50+'%';m.s.style.opacity=m.b?1:.7}}
+ for(const m of marks){const x=m.poi?m.poi.x:m.b?m.b.pos.x:m.sh[0],z=m.poi?m.poi.z:m.b?m.b.pos.z:m.sh[1];if((m.b&&!m.b.alive)||(m.poi&&!m.poi.found)||(m.fin&&FIN!==1&&FIN!==2)){m.s.style.display='none';continue}const rel=angDiff(camYaw,Math.atan2(x-P.pos.x,z-P.pos.z));if(Math.abs(rel)>1.5){m.s.style.display='none'}else{m.s.style.display='';m.s.style.left=50-rel/1.5*50+'%';m.s.style.opacity=m.b?1:.7;if(m.b)m.s.classList.toggle('gd',m.b===guideB)}}
  nearShrine=-1;shrines.forEach((s,i)=>{if(Math.hypot(s[0]-P.pos.x,s[1]-P.pos.z)<4.5)nearShrine=i});const pr=$('prompt');
  nearSmith=nearKami=-1;SMITHS.forEach((S,i)=>{if(Math.hypot(P.pos.x-S.x,P.pos.z-S.z)<4.8)nearSmith=i});KAMI.forEach((K,i)=>{if(Math.hypot(P.pos.x-K.x,P.pos.z-K.z)<5.5)nearKami=i});const ok=P.alive&&!paused,tp=t=>(MOBILE?'Chạm để ':'E — ')+t;
- if(nearShrine>=0&&ok&&!curBoss){pr.style.display='block';pr.textContent=tp('nghỉ tại '+SHN[nearShrine])}else if(nearSmith>=0&&ok){pr.style.display='block';pr.textContent=tp('gặp thợ rèn — '+SMITHS[nearSmith].name)}else if(nearKami>=0&&ok){pr.style.display='block';pr.textContent=tp('cầu nguyện trước '+KAMI[nearKami].n)}else pr.style.display='none';
+ if(nearShrine>=0&&ok&&!curBoss){pr.style.display='block';pr.textContent=tp('nghỉ tại '+SHN[nearShrine])}else if(nearSmith>=0&&ok){pr.style.display='block';pr.textContent=tp('gặp thợ rèn — '+SMITHS[nearSmith].name)}else if(nearKami>=0&&ok){pr.style.display='block';pr.textContent=tp('cầu nguyện trước '+KAMI[nearKami].n)}else if(nearNpc>=0&&ok){pr.style.display='block';pr.textContent=tp('trò chuyện với '+NPCS[nearNpc].name)}else pr.style.display='none';
  if(MOBILE){$('bD').classList.toggle('on',dashOn);$('bD').classList.toggle('off',!dashOn&&P.st<=5);$('bFn').textContent=P.flasks;$('bF').classList.toggle('off',P.flasks<=0);$('bL').classList.toggle('on',!!lock);const s0=SPL.length?SPL[P.spi%SPL.length]:null;if(s0){const bS=$('bS');$('bSn').textContent=s0.n;bS.classList.toggle('off',P.ki<s0.cost);if(bS.dataset.sp!==s0.id){bS.dataset.sp=s0.id;const I=SPI[s0.id];bS.style.setProperty('--g',I[0]);bS.querySelector('svg').outerHTML='<svg viewBox="0 0 48 48"><defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="'+I[1]+'"/></linearGradient></defs>'+I[2]+'</svg>'}}}
  {const t=[];if(P.frozen>0)t.push('Đóng băng');else if(P.slowT>0)t.push('Tê cóng');if(P.burnT>0)t.push('Bỏng');if(P.poisT>0)t.push('Trúng độc');if(P.rootT>0)t.push('Bị trói (lăn để thoát)');if(P.curseT>0)t.push('Bị nguyền');const tx=t.join(' · ');if($('stat').textContent!==tx)$('stat').textContent=tx}
  $('hud').classList.toggle('pz',paused);
@@ -1512,7 +1611,7 @@ function step(dt,nr){now+=dt;time+=dt;
  if(hitStop>0){hitStop-=dt;dt*=.05}else if(slowT>0){slowT-=dt;dt*=.32}
  readInput(dt);
  if(wantLock){wantLock=false;if(lock)lock=null;else{let nd=150;for(const b of foes)if(b.alive&&!(b.def.type==='umi'&&b.rise<.5)){const d=Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z);if(d<nd&&(b.kind!=='mob'||d<45)){nd=d;lock=b}}}}
- if(wantUse){wantUse=false;if(nearShrine>=0&&P.alive&&!paused&&!curBoss)rest();else if(nearSmith>=0&&P.alive&&!paused)openSmith(nearSmith);else if(nearKami>=0&&P.alive&&!paused)pray(nearKami)}
+ if(wantUse){wantUse=false;if(nearShrine>=0&&P.alive&&!paused&&!curBoss)rest();else if(nearSmith>=0&&P.alive&&!paused)openSmith(nearSmith);else if(nearKami>=0&&P.alive&&!paused)pray(nearKami);else if(nearNpc>=0&&P.alive&&!paused)talk(nearNpc)}
  if(!paused){updPlayer(dt);for(let i=foes.length-1;i>=0;i--){const b=foes[i];updBoss(b,dt);if(b.kind==='mob'&&((!b.alive&&b.dying<=0)||(!b.aggro&&Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z)>135)))dropFoe(b)}spawnMobs(dt);
   for(let i=zones.length-1;i>=0;i--){const z=zones[i];z.t-=dt;const f=1-z.t/z.T;z.disc.scale.setScalar(Math.max(.01,z.r*clamp(f,0,1)));if(Math.random()<.6){const an=R(6.283),rr=Math.sqrt(Math.random())*z.r;emit(z.x+Math.cos(an)*rr,z.y,z.z+Math.sin(an)*rr,1,{c:z.kind==='bolt'?C.bolt:C.fire,sp:.3,up:2+f*5,life:.7,size:.3,g:-2})}if(z.t<=0){boom(z.x,z.y,z.z,z.r,z.kind);if(Math.hypot(P.pos.x-z.x,P.pos.z-z.z)<z.r+.3)hurt(z.dmg,z.x,z.z,z.el);if(z.pool)addPool(z.x,z.z,z.r,z.pool);scene.remove(z.ring,z.disc);zones.splice(i,1)}}
   for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.r+=r.sp*dt;r.m.scale.setScalar(r.r);const d=Math.hypot(P.pos.x-r.x,P.pos.z-r.z);if(!r.hit&&Math.abs(d-r.r)<1.1&&P.inv<=0){r.hit=true;hurt(r.dmg,r.x,r.z,r.el)}
@@ -1523,9 +1622,9 @@ function step(dt,nr){now+=dt;time+=dt;
    const gnd=m.y<G(m.x,m.z);let dead=p.life<=0||gnd;if(Math.hypot(m.x-P.pos.x,m.y-P.pos.y-1,m.z-P.pos.z)<p.r+.7&&P.inv<=0&&P.alive){hurt(p.dmg,m.x-p.v.x,m.z-p.v.z,p.el);dead=true}
    if(dead){if(p.boom){boom(m.x,G(m.x,m.z),m.z,p.boom,'slam');if(Math.hypot(m.x-P.pos.x,m.z-P.pos.z)<p.boom+.5)hurt(p.dmg*.7,m.x,m.z)}if(p.pool&&(gnd||p.life>0))addPool(m.x,m.z,2,p.pool);emit(m.x,m.y,m.z,28,{c:C[p.col],sp:6,life:.7,size:.45});flash(m.x,m.y,m.z,PCOL[p.col],p.r*5,.25);scene.remove(p.m);projs.splice(i,1)}}}
  for(let i=bolts.length-1;i>=0;i--){const b=bolts[i];b.t-=dt;b.m.scale.x=b.m.scale.z=.35*Math.max(0,b.t)/.2*(.6+Math.random()*.8)+.02;if(b.t<=0){scene.remove(b.m);bolts.splice(i,1)}}
- {const tf=TOPV?40+(P.dashing?4:0):baseFov+(P.dashing?10:0);if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix()}}
+ {const tf=baseFov+(P.dashing?10:0);if(Math.abs(camera.fov-tf)>.05){camera.fov+=(tf-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix()}}
  if(HI&&Math.random()<(MAXQ?.9:.55)){const an=R(6.283),rr=R(5,46),mx=P.pos.x+Math.cos(an)*rr,mz=P.pos.z+Math.sin(an)*rr,my=G(mx,mz);emit(mx,my+R(.3,1.4),mz,1,{c:my<WATER+2?[.05,.06,.085]:[.03,.03,.048],sp:.5,life:6,size:R(5,9),g:0})}
- fxLight.intensity*=Math.max(0,1-dt*9);skyFlash=Math.max(0,skyFlash-dt*4);hemi.intensity=.75+skyFlash*2.5;
+ fxLight.intensity*=Math.max(0,1-dt*9);skyFlash=Math.max(0,skyFlash-dt*4);hemi.intensity=hemiB+skyFlash*2.5;
  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.t-=dt;const k=1-Math.max(0,f.t)/f.T;f.sp.scale.setScalar(f.s*(.35+k*.65));f.sp.material.opacity=1-k;if(f.t<=0){scene.remove(f.sp);f.sp.material.dispose();flashes.splice(i,1)}}
  for(let i=pillars.length-1;i>=0;i--){const q=pillars[i];q.t-=dt;const k=clamp(q.t/2.8,0,1);q.m.material.opacity=.6*k;q.m.scale.x=q.m.scale.z=q.r*(.3+.7*k);if(q.t<=0){scene.remove(q.m);q.m.material.dispose();pillars.splice(i,1)}}updParticles(dt);updCam(dt);
  // lights follow
@@ -1534,13 +1633,18 @@ function step(dt,nr){now+=dt;time+=dt;
   let ns=shrines[0],nd=1e9;for(const s of shrines){const d=(s[0]-P.pos.x)**2+(s[1]-P.pos.z)**2;if(d<nd){nd=d;ns=s}}shLight.position.set(ns[0],H(ns[0],ns[1])+2,ns[1])}
  for(const s of shrines)s[2].scale.setScalar(2.4+Math.sin(time*7+s[0])*.35);lanLights.forEach((L,i)=>L.intensity=1.6+Math.sin(time*11+i*2)*.25);
  if(lostSouls){lostSp.visible=true;lostSp.position.set(lostSouls.x,G(lostSouls.x,lostSouls.z)+1.2+Math.sin(time*2)*.2,lostSouls.z)}else lostSp.visible=false;
+ {const kd=bosses.filter(b=>!b.alive).length/10;if(envK<0)envK=kd;envK+=(kd-envK)*Math.min(1,dt*.3);envC+=((FIN===1||FIN===2?1:0)-envC)*Math.min(1,dt*.6);envD+=((FIN===3?1:0)-envD)*Math.min(1,dt*.13);
+  const u=sky.material.uniforms,K=envK*(1-envC),C=envC,D=envD,L3=(a,b,c,d)=>lerp(lerp(lerp(a,b,envK),c,C),d,D);u.uK.value=envK;u.uCr.value=C;u.uDn.value=D;
+  FOGC.setRGB(L3(.04,.034,.05,.5),L3(.036,.04,.026,.4),L3(.07,.078,.05,.4));scene.fog.color.copy(FOGC);scene.fog.density=lerp(.0075,.0045,D);
+  moon.color.setRGB(L3(.85,.74,.95,1),L3(.72,.82,.5,.86),L3(.77,.96,.48,.72));moon.intensity=lerp(1.25,1.45,D);hemi.color.setRGB(L3(.29,.3,.34,.6),L3(.33,.37,.24,.66),L3(.56,.62,.4,.8));hemi.groundColor.setRGB(lerp(.07,.3,D),lerp(.04,.24,D),lerp(.047,.2,D));hemiB=.75+.08*K+.3*D;
+  mComp.uniforms.uSunC.value.set(L3(1,.62,1.1,1),L3(.55,.68,.3,.8),L3(.45,.9,.25,.6))}
  sky.position.copy(camera.position);sky.material.uniforms.uT.value=time;water.material.uniforms.uT.value=time;grass.material.uniforms.uP.value.copy(P.pos);grass.material.uniforms.uT.value=time;petals.material.uniforms.uC.value.copy(camera.position);petals.material.uniforms.uT.value=time;
  const ps=renderer.getDrawingBufferSize(new T.Vector2()).y/(2*Math.tan(camera.fov*Math.PI/360));pMat.uniforms.uS.value=ps;petals.material.uniforms.uS.value=ps;
  dmgFlash=Math.max(0,dmgFlash-dt*1.8);fade+=(fadeTo-fade)*Math.min(1,dt*(fadeTo?1.2:1.6));const u=mComp.uniforms;u.uT.value=time;u.uDmg.value=dmgFlash;u.uFade.value=clamp(fade,0,1);u.uLow.value=P.alive?clamp(1-P.hp/maxHp()*2.5,0,1):1;
  shk.t+=dt;u.uSc.value.set(shk.x,shk.y);u.uSr.value=shk.t*1.15;u.uSa.value=shk.a*Math.max(0,1-shk.t/.75);
  _sv.copy(camera.position).addScaledVector(MOON,1000).project(camera);u.uSun.value.set(_sv.x*.5+.5,_sv.y*.5+.5);u.uSunA.value=_sv.z<1?clamp(1.6-Math.max(Math.abs(_sv.x),Math.abs(_sv.y)),0,1):0;
- updLoot();updSmith();updScarf(dt);updRibs(dt);updPools(dt);P.ice.visible=P.frozen>0&&P.alive&&!P.rag;updPOI(dt);music(dt,!!curBoss&&P.alive,!!(curBoss&&curBoss.p2));updHUD();if(!nr)render()}
-window.__g={renderer,hitBoss,RIBS,get camYaw(){return camYaw},get AC(){return AC},get master(){return master},KIT,startAttack,pools,get paused(){return paused},MS,KAMI,pray,castSpell,shrines,get BN(){return BN},get SPL(){return SPL},INV,give,openInv,openSmith,recalc,WEAPONS,loots,get W(){return W},P,bosses,minis,mobs,foes,MOBS,mkFoe,dropFoe,openDex,step,push,camera,render,MOON,shrines,get lock(){return lock},set lock(v){lock=v},cam:(y,p)=>{camYaw=y;camPitch=p},hurt};
+ updLoot();updSmith();updNPC();updScarf(dt);updRibs(dt);updFinal(dt);updPools(dt);P.ice.visible=P.frozen>0&&P.alive&&!P.rag;updPOI(dt);music(dt,!!curBoss&&P.alive,!!(curBoss&&curBoss.p2));updHUD();if(!nr)render()}
+window.__g={NPCS,talk,get nearNpc(){return nearNpc},get FIN(){return FIN},get finB(){return finB},STAT,FA,NG,showEnd,renderer,hitBoss,RIBS,get camYaw(){return camYaw},get AC(){return AC},get master(){return master},KIT,startAttack,pools,get paused(){return paused},MS,KAMI,pray,castSpell,shrines,get BN(){return BN},get SPL(){return SPL},INV,give,openInv,openSmith,recalc,WEAPONS,loots,get W(){return W},P,bosses,minis,mobs,foes,MOBS,mkFoe,dropFoe,openDex,step,push,camera,render,MOON,shrines,get lock(){return lock},set lock(v){lock=v},cam:(y,p)=>{camYaw=y;camPitch=p},hurt};
 banner('HUYẾT NGUYỆT','Mười đại yêu ma đang lang thang dưới ánh trăng máu. Hãy trấn yểm tất cả.','',6);
 requestAnimationFrame(frame);
 }
