@@ -1081,6 +1081,8 @@ function walkPose(ph,amp,t,duty=1,rel=0){const sn=Math.sin(ph)*amp,A=Math.sin(am
    if(py<0&&q<.5){const w=(q-sf)/(.5-sf);py=.03+LEGL*Math.cos(amp)+.1*amp*(1-duty)*4*w*(1-w)}}}
  if(py<0)py=.97;
  return{thx,knx,thz,shx:[sn*.8*cr,-sn*.8*cr],shz:[-.15,.15],elx:[-.25,-.25],cx:.06,cy:0,hx:0,wx:0,py:py+Math.sin(t*1.4)*.006}}
+function downQ(b,dt){if(!(b.downT>0)||!b.alive){b.dq=(b.dq||0)*Math.max(0,1-dt*8);return b.dq<.002?0:b.dq}const t=b.downD-b.downT;b.downT-=dt;const q=t<.45?ease(t/.45):b.downT<1?ease(Math.max(0,b.downT)):1;b.dq=q;
+ if(!b.dHit&&t>=.42){b.dHit=1;const y=G(b.pos.x,b.pos.z),h=b.def.h;emit(b.pos.x-Math.sin(b.face)*h*.5,y+.3,b.pos.z-Math.cos(b.face)*h*.5,45,{c:C.dust,sp:h*.5,up:h*.12,life:1.1,size:Math.min(1.2,h*.07),g:3,flat:1,spread:h*.25});if(b.kind!=='mob'){shake=Math.max(shake,.65);sfx.boom(.6)}else sfx.stomp(.35)}return q}
 function updHum(b,dt){const r=b.rig,a=b.anim,o=b.def,mv=b.moving?1:0,gt=gait(b.curSpeed/b.s,b.s);b.wa=(b.wa||0)+((mv?gt[0]:0)-(b.wa||0))*Math.min(1,dt*10);const wa=mv?Math.max(.12,b.wa):b.wa;b.ph+=dt*b.curSpeed/b.s*gK(Math.max(.12,wa),gt[1])*mv;b.lkT=a.kind?0:(b.lkT||0)+dt;
  const g=walkPose(b.ph,wa,b.time,gt[1]);let rate=8;const w=ease(a.w),k=a.k;
  if(o.fly){g.thx=[.25,.1];g.knx=[.6,.9];g.py=.97}
@@ -1091,6 +1093,8 @@ function updHum(b,dt){const r=b.rig,a=b.anim,o=b.def,mv=b.moving?1:0,gt=gait(b.c
   case'charge':g.cx=.55;g.shx[0]=-1.2;g.elx[0]=-.3;break;
   case'roar':g.shz=[-1.15*w,1.15*w];g.cx=-.3*w;g.hx=-.5*w;break;
   case'stun':g.py=.56;g.thx=[-1.45,-.25];g.knx=[1.6,1.5];g.cx=.75;g.hx=.45;g.shx=[.2,.2];rate=5;break}
+ {const q=downQ(b,dt);if(b.alive){if(q>0){const up=b.downT>0&&b.downT<1?Math.sin((1-b.downT)*Math.PI):0;g.shz=[-.15-1.15*q,.15+1.15*q];g.shx=[.35*q,.35*q];g.elx=[-.35,-.35];g.thx=[-.25*q-1*up,-.1*q-.7*up];g.knx=[.3*q+1.5*up,.15*q+1.2*up];g.cx=-.12*q+.55*up;g.hx=-.3*q;g.py=.97;rate=Math.max(rate,16)}
+  r.root.rotation.x=-1.5*q;r.root.position.y=q*.17*b.s*(o.thick||1)}}
  applyHum(r,g,Math.min(1,dt*rate),!a.kind&&!o.fly?lerp(Math.min(1,dt*rate),1,clamp(b.lkT*4,0,1)):undefined);faceAnim(b,dt,a.kind==='roar'?.6*w:a.kind==='stun'?.25:a.kind?(k>0?.45:.3*w):0);
  lifeHum(b,r,dt,!a.kind&&!mv,a.kind==='stun'||b.hp<b.maxHp*.3,b.aggro||b.near&&Math.hypot(P.pos.x-b.pos.x,P.pos.z-b.pos.z)<30?clamp(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)),-.7,.7):Math.sin(b.time*.3)*.25);
  if(o.weapon&&b.near&&Math.random()<.6){r.tip.getWorldPosition(TMP);emit(TMP.x,TMP.y,TMP.z,1,{c:b.gc,sp:1,life:1,size:b.s*.07,g:-1.5,spread:b.s*.05})}
@@ -1175,6 +1179,7 @@ function buildSpider(b){const o=b.def,u=o.h/4.6,g=new T.Group(),root=new T.Group
   g.updateMatrixWorld(true);sculpt(root,[body],pr,[mB,mA],.35,{h:.12,sig:.3,uv:.5,bs:[0,3,0,9]})}skinBind(g);return g}
 function updSpider(b,dt){const r=b.rig,a=b.anim,mv=b.moving?1:0,rt=Math.min(1,dt*(a.k>0?16:8)),w=ease(a.w),ZS=.7,vq=b.curSpeed/b.s,du=clamp(9*2*ZS/(Math.PI*Math.max(vq,.01)),.35,1);b.wa=(b.wa||0)+(mv-(b.wa||0))*Math.min(1,dt*8);b.ph+=dt*vq*Math.PI*du/(2*ZS)*mv;b.lkT=a.kind?0:(b.lkT||0)+dt;const lr=a.kind?rt:lerp(rt,1,clamp(b.lkT*4,0,1)),sf=du/2;
  let by=2.64+Math.sin(b.time*1.5)*.06,bx=0;if(a.kind==='ring')by=a.k>0?1.3:2.64+1.2*w;if(a.kind==='roar')bx=-.35*w;if(a.kind==='stun')by=1.25;
+ {const q=downQ(b,dt);if(b.alive){r.root.rotation.z=Math.PI*q;r.root.position.y=q*4.3*b.s;if(q>0)by=2.2}}
  r.body.position.y+=(by-r.body.position.y)*rt;dmp(r.body,'x',bx,rt);
  r.legs.forEach(l=>{const sa=Math.sin(l.base+Math.PI/2),am=Math.asin(clamp(ZS/(3.68*Math.max(.3,Math.abs(sa))),0,.75))*b.wa*(sa>0?-1:1);let q=((b.ph+l.grp*Math.PI-Math.PI/2)/6.2832)%1;if(q<0)q+=1;let c,lf=0;
   if(q<sf)c=1-2*q/sf;else{const v=(q-sf)/(1-sf);c=-Math.cos(Math.PI*v);lf=Math.sin(Math.PI*v)}
@@ -1225,6 +1230,7 @@ function updBeast(b,dt){const r=b.rig,a=b.anim,mv=b.moving?1:0,w=ease(a.w),rt=Ma
  if(a.kind==='slam'||a.kind==='sweep'){if(a.k>0){tx[0]=-.3;bx=.2}else{tx[0]=-1.7*w;tx[2]=-1.2*w;bx=-.3*w}}
  if(a.kind==='roar'||a.kind==='ring'){nx=-.7*w;bx=-.12*w;if(a.k>0&&a.kind==='ring'){by=1.5;bx=.15}}
  if(a.kind==='stun'){by=.95;tx[0]=tx[2]=-1.1;tx[1]=tx[3]=1.1;kx.fill(1.9);nx=.5}
+ {const q=downQ(b,dt);if(b.alive){if(q>0){for(let i=0;i<4;i++){tx[i]=(i%2?.5:-.5)*q;kx[i]=.5*q}by=lerp(by,1.75,q)}r.root.rotation.z=1.42*q;r.root.position.y=q*.55*b.s}}
  for(let i=0;i<4;i++){dmp(r.th[i],'x',tx[i],lr);dmp(r.kn[i],'x',kx[i],lr)}r.body.position.y+=(by-r.body.position.y)*lr;dmp(r.body,'x',bx,rt);dmp(r.neck,'x',nx,rt);{const br=Math.sin(b.time*(a.kind==='stun'?5:1.6))*.014;r.body.scale.set(1+br,1+br,1);dmp(r.neck,'y',b.aggro?clamp(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)),-.5,.5):Math.sin(b.time*.3)*.2,Math.min(1,dt*3))}
  faceAnim(b,dt,.15+(a.kind==='roar'||a.kind==='ring'?.6*w:a.kind&&a.kind!=='stun'?.4*w:Math.sin(b.time*3)*.04));{const df=angDiff(b.pf===undefined?b.face:b.pf,b.face);b.pf=b.face;b.tlg=(b.tlg||0)+(clamp(-df/Math.max(dt,.001)*.5,-2.5,2.5)-(b.tlg||0))*Math.min(1,dt*3)}
  r.tails.forEach((tl,t)=>{const sp=r.tails.length>1?(t/(r.tails.length-1)-.5)*1.6:0;for(let j=0;j<tl.length;j++)tl[j].position.set(b.tlg*j*j*.035+sp*j*.3+Math.sin(b.time*2+j*.6+t)*j*.1,.2+j*(r.tails.length>1?.3:.2)+Math.sin(b.time*1.3+j*.5+t)*.1,-1.7-j*.33)});
@@ -1924,7 +1930,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
    if(p<.26){const e=ease(p/.26);g.shx=[lerp(-.6,-.85,e),-.6];g.elx=[-1.95*e,-1.1];g.wx=lerp(-.5,1.7,e);g.cy=-.85*e;g.cx=.25*e;g.py-=.12*e;g.thx=[-.5*e,.4*e];g.knx=[.6*e,.5*e]}
    else if(p<.36){const e=ease((p-.26)/.1);g.shx=[lerp(-.85,-1.55,e),-.5];g.elx=[lerp(-1.95,0,e),-.9];g.wx=1.6;g.cy=lerp(-.85,.55,e);g.cx=.25+.45*e;g.thx=[-.9,.5];g.knx=[.7,.2];const sd=Math.min(Math.max(0,d-sp.r-W.reach*.5),16*dt);P.pos.x+=dx/d*sd;P.pos.z+=dz/d*sd;trailOn=true}
    else{if(!P.ripHit){P.ripHit=true;const mob=b.kind==='mob',cap=b.maxHp*(mob?9:b.kind==='mini'?.22:.15),dmg=Math.min(pDmg()*(W.crit?5:4),cap);TMP2.set(P.pos.x+dx/d*Math.min(d,W.reach),P.pos.y+1.25,P.pos.z+dz/d*Math.min(d,W.reach));
-      RIPPING=true;hitBoss(b,dmg,TMP2,true);RIPPING=false;b.poise=0;hitStop=.2;slowT=Math.max(slowT,.35);shake=Math.max(shake,.75);buzz(70);flash(TMP2.x,TMP2.y,TMP2.z,0xff3020,9,.35);shock(TMP2.x,TMP2.y,TMP2.z,.8);emit(TMP2.x,TMP2.y,TMP2.z,90,{c:C.blood,sp:9,up:4,life:1.2,size:.4});sfx.rip()}
+      RIPPING=true;hitBoss(b,dmg,TMP2,true);RIPPING=false;b.poise=0;if(b.alive&&!b.segs&&(b.def.type==='hum'||b.def.type==='beast'||b.def.type==='spider')){b.downD=b.downT=mob?1.9:2.7;b.dHit=0;b.stunT=Math.max(b.stunT,b.downT+.15)}hitStop=.2;slowT=Math.max(slowT,.35);shake=Math.max(shake,.75);buzz(70);flash(TMP2.x,TMP2.y,TMP2.z,0xff3020,9,.35);shock(TMP2.x,TMP2.y,TMP2.z,.8);emit(TMP2.x,TMP2.y,TMP2.z,90,{c:C.blood,sp:9,up:4,life:1.2,size:.4});sfx.rip()}
     if(p<.7){g.shx=[-1.55,-.5];g.elx=[0,-.9];g.wx=1.6+Math.sin(t*55)*.04;g.cy=.55;g.cx=.72;g.thx=[-.9,.5];g.knx=[.7,.2]}
     else{const e=ease((p-.7)/.13);g.shx=[lerp(-1.55,-2.7,e),lerp(-.5,-1.3,e)];g.elx=[-.2,-.6];g.wx=lerp(1.6,.5,e);g.cy=lerp(.55,-.95,e);g.cx=lerp(.72,-.18,e);trailOn=p<.92;
      if(!P.ripOut){P.ripOut=true;if(b.alive)b.stunT=Math.min(b.stunT,.8);const a2=P.face+1.2;for(let i=0;i<40;i++)emit(P.pos.x+dx/d*Math.min(d,W.reach),P.pos.y+1.3,P.pos.z+dz/d*Math.min(d,W.reach),1,{c:C.blood,sp:R(4,11),up:R(2,6),life:1,size:.34});nz(.2,2600,500,1,.4);tone(900,220,.2,'sawtooth',.1);shake=Math.max(shake,.4)}}}
@@ -1947,7 +1953,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
  P.group.position.copy(P.pos);P.group.position.y+=P.jy;P.group.rotation.y=P.face+P.spin;if(P.state!=='roll')r.piv.rotation.x*=.8;r.piv.position.y=.9;
  if(P.state==='move')P.mvT=(P.mvT||0)+dt;else{P.mvT=0;P.wa=0}applyHum(r,g,Math.min(1,dt*rate),P.state==='move'?lerp(Math.min(1,dt*rate),1,clamp(P.mvT*4,0,1)):undefined);faceAnim(P,dt,P.state==='atk'||P.state==='rip'?.22:0);lifeHum(P,r,dt,P.state==='idle',P.st<maxSt()*.25,lock&&P.state!=='roll'?clamp(angDiff(P.face,Math.atan2(lock.pos.x-P.pos.x,lock.pos.z-P.pos.z)),-.6,.6):0);updTrail(dt,trailOn);
  if(lostSouls&&Math.hypot(P.pos.x-lostSouls.x,P.pos.z-lostSouls.z)<2.2){P.souls+=lostSouls.n;banner('ĐÃ THU HỒI LINH HỒN','+'+lostSouls.n+' hồn','win',2.5);sfx.bell();lostSouls=null}}
-function resetBoss(b){b.hp=b.maxHp;b.p2=false;b.chainN=0;b.jy=0;b.under=b.rise=b.leap=b.spinT=b.spinA=b.cone=b.pullT=b.guardT=0;b.cdm.clear();b.pos.copy(b.home);b.aggro=false;b.state='wander';b.wp=null;b.anim.kind=null;b.anim.w=b.anim.k=0;b.stunT=0;b.poise=0;b.stunN=0;b.rip=false;b.charging=0;if(b.segs)b.segs.forEach((s,i)=>s.position.set(b.pos.x,G(b.pos.x,b.pos.z)+2,b.pos.z-i*s.userData.r*1.5))}
+function resetBoss(b){b.hp=b.maxHp;b.p2=false;b.chainN=0;b.jy=0;b.under=b.rise=b.leap=b.spinT=b.spinA=b.cone=b.pullT=b.guardT=0;b.cdm.clear();b.pos.copy(b.home);b.aggro=false;b.state='wander';b.wp=null;b.anim.kind=null;b.anim.w=b.anim.k=0;b.stunT=0;b.poise=0;b.stunN=0;b.rip=false;b.downT=0;b.charging=0;if(b.segs)b.segs.forEach((s,i)=>s.position.set(b.pos.x,G(b.pos.x,b.pos.z)+2,b.pos.z-i*s.userData.r*1.5))}
 function restAll(){P.hp=maxHp();P.st=maxSt();P.flasks=5+(BN.inari?2:0);foes.slice().forEach(b=>{if(b.kind==='mob')dropFoe(b);else if(b.alive)resetBoss(b)});pools.forEach(q=>{scene.remove(q.m)});pools.length=0;tmps.forEach(q=>scene.remove(q.m));tmps.length=0;P.burnT=P.poisT=P.curseT=P.slowT=P.rootT=P.chill=P.frozen=0;zones.forEach(z=>scene.remove(z.ring,z.disc));zones.length=0;rings.forEach(r=>scene.remove(r.m));rings.length=0;projs.forEach(p=>scene.remove(p.m));projs.length=0}
 function respawn(){if(P.rag)endRag(P);const s=shrines[P.shrine];P.pos.set(s[0]-2,0,s[1]+3);P.alive=true;P.state='idle';P.rig.piv.rotation.x=0;restAll();fade=1;fadeTo=0;camYaw=P.face=0}
 
@@ -2018,7 +2024,7 @@ function updBoss(b,dt){b.time+=dt;const def=b.def,a=b.anim;if(b.guardT>0)b.guard
  if(b.slowT>0){b.slowT-=dt;sp*=.6;if(Math.random()<.3){const h=b.hs[Math.random()*b.hs.length|0];emit(h.p.x,h.p.y,h.p.z,1,{c:C.ice,sp:.4,life:.7,size:.3,g:1,spread:h.r})}}
  b.face+=clamp(angDiff(b.face,want),-turn*dt,turn*dt);b.pos.x+=Math.sin(b.face)*sp*dt;b.pos.z+=Math.cos(b.face)*sp*dt;const pr=Math.hypot(b.pos.x,b.pos.z);if(pr>WR-10){b.pos.x*=(WR-10)/pr;b.pos.z*=(WR-10)/pr}if(def.h<4.5&&!def.fly&&!b.segs&&sp>0)solveCol(b.pos,.2*def.h);else if(!def.fly&&!b.segs&&b.reg){const br=Math.min(3.2,def.h*.16);for(const c of STRUCT){const dx=b.pos.x-c.x,dz=b.pos.z-c.z,m=c.r+br,d2=dx*dx+dz*dz;if(d2<m*m&&d2>1e-6){const d=Math.sqrt(d2),f=(m-d)/d;b.pos.x+=dx*f;b.pos.z+=dz*f}}}
  b.moving=sp>.1;b.curSpeed=sp;b.near=dist<170;if(b.p2&&b.near&&Math.random()<.5){const s=b.hs[Math.random()*b.hs.length|0];emit(s.p.x,s.p.y,s.p.z,1,{c:b.gc.map(v=>v*.6),sp:1.5,up:4,life:.9,size:Math.min(.9,def.h*.015+.3),g:-2,spread:s.r})}
- if(!b.worldSpace){b.group.position.set(b.pos.x,G(b.pos.x,b.pos.z)+(def.fly&&def.type==='hum'?def.fly+Math.sin(b.time*2)*.5:0)+(b.jy||0),b.pos.z);b.group.rotation.y=b.face+(b.spinA||0)}
+ if(!b.worldSpace){b.group.position.set(b.pos.x,G(b.pos.x,b.pos.z)+(def.fly&&def.type==='hum'?(def.fly+Math.sin(b.time*2)*.5)*(1-(b.dq||0)):0)+(b.jy||0),b.pos.z);b.group.rotation.y=b.face+(b.spinA||0)}
  b.upd(b,dt);if(dist<300){b.group.updateMatrixWorld(true);b.hsf();if(b.under>0||b.rise>0)for(const s of b.hs)s.r=0}}
 
 /* ---------- camera ---------- */
