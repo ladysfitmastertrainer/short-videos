@@ -345,7 +345,7 @@ const TEX=(()=>{const S=128,mk=(fn,rx=2,ry=2,base='#fff')=>{const c=document.cre
   weave:mk(x=>{x.strokeStyle='rgba(0,0,0,.2)';for(let i=0;i<S;i+=4){ln(x,i,0,i,S);ln(x,0,i+2,S,i+2)}},3,3),
   grain:mk(x=>{for(let i=0;i<120;i++){x.strokeStyle='rgba(0,0,0,'+(.06+rnd()*.2)+')';x.lineWidth=1+rnd()*2;const y=rnd()*S;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(40,y+R(-5,5),88,y+R(-5,5),S,y);x.stroke()}}),
   speck:mk(x=>{for(let i=0;i<700;i++){x.fillStyle='rgba(0,0,0,'+(.05+rnd()*.22)+')';const q=1+rnd()*5;x.fillRect(rnd()*S,rnd()*S,q,q)}for(let i=0;i<6;i++){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;let px=rnd()*S,py=rnd()*S;x.beginPath();x.moveTo(px,py);for(let k=0;k<6;k++){px+=R(-12,12);py+=R(4,14);x.lineTo(px,py)}x.stroke()}}),
-  skin:mk(x=>{for(let i=0;i<60;i++){x.fillStyle='rgba(90,25,20,'+(.05+rnd()*.09)+')';x.beginPath();x.arc(rnd()*S,rnd()*S,6+rnd()*18,0,7);x.fill()}x.strokeStyle='rgba(50,12,8,.3)';x.lineWidth=1.5;for(let i=0;i<22;i++){const px=rnd()*S,py=rnd()*S;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+R(-8,8),py+12,px+R(-4,4),py+26);x.stroke()}},1,1),
+  skin:mk(x=>{for(let i=0;i<60;i++){x.fillStyle='rgba(90,25,20,'+(.025+rnd()*.04)+')';x.beginPath();x.arc(rnd()*S,rnd()*S,6+rnd()*18,0,7);x.fill()}x.strokeStyle='rgba(50,12,8,.1)';x.lineWidth=1.5;for(let i=0;i<22;i++){const px=rnd()*S,py=rnd()*S;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+R(-8,8),py+12,px+R(-4,4),py+26);x.stroke()}},1,1),
   asanoha:mk(x=>{x.strokeStyle='#fff';x.lineWidth=1.6;const a=32,h=a*.866;for(let r=-1;r<6;r++)for(let c=-1;c<5;c++){const cx=c*a+(r%2?a/2:0),cy=r*h;for(let k=0;k<6;k++){const an=k*Math.PI/3;ln(x,cx,cy,cx+Math.cos(an)*a,cy+Math.sin(an)*a);const m=an+Math.PI/6;ln(x,cx+Math.cos(m)*a*.577,cy+Math.sin(m)*a*.577,cx+Math.cos(an)*a,cy+Math.sin(an)*a)}}},2,2,G),
   seigaiha:mk(x=>{x.lineWidth=1.8;for(let r=10;r>=-1;r--)for(let c=-1;c<5;c++){const cx=c*32+(r%2?16:0),cy=r*14+8;x.fillStyle=G;x.beginPath();x.arc(cx,cy,17,Math.PI,0);x.fill();for(const rr of[16,11,6]){x.strokeStyle=rr===16?'#fff':'rgba(255,255,255,.7)';x.beginPath();x.arc(cx,cy,rr,Math.PI,0);x.stroke()}}},3,3,G),
   shima:mk(x=>{let px=0;while(px<S){const w=[2,3,6,10][rnd()*4|0];x.fillStyle=rnd()<.5?'#fff':'rgba(40,40,40,.9)';x.fillRect(px,0,w,S);px+=w+[6,10,14][rnd()*3|0]}},2,1,G),
@@ -629,21 +629,21 @@ function surfNet(f,x0,y0,z0,nx,ny,nz,h){const NX=nx+1,NY=ny+1,NZ=nz+1,V=new Floa
   if(v!==(V[n+1]<0))quad(C(i,j-1,k-1),C(i,j,k-1),C(i,j,k),C(i,j-1,k),v);if(v!==(V[n+SY]<0))quad(C(i-1,j,k-1),C(i,j,k-1),C(i,j,k),C(i-1,j,k),!v);if(v!==(V[n+SZ]<0))quad(C(i-1,j-1,k),C(i,j-1,k),C(i,j,k),C(i-1,j,k),v)}
  return{pos,idx}}
 // prims: [boneIndex, ax,ay,az, bx,by,bz, ra,rb, fx,fz, mat] in bone-local space; bones posed (A-pose) and world matrices fresh
-function sculpt(root,bones,prims,mats,K){const T0=performance.now();_bi.copy(root.matrixWorld).invert();const P=[],key=[];
- for(const[bi,ax,ay,az,bx,by,bz,ra,rb,fx=1,fz=1,mat=0]of prims){_bm.multiplyMatrices(_bi,bones[bi].matrixWorld);_bv.set(ax,ay,az).applyMatrix4(_bm);const a=_bv.clone();_bv.set(bx,by,bz).applyMatrix4(_bm);const d=_bv.clone().sub(a),l2=d.lengthSq(),m=Math.max(ra,rb)*Math.max(fx,fz,1)+K+.07;
+function sculpt(root,bones,prims,mats,K,o={}){const T0=performance.now(),h=(o.h||.024)*(HI?1:1.3),sig=o.sig||.055,uvS=o.uv||2.4;_bi.copy(root.matrixWorld).invert();const P=[],key=[h];
+ for(const[bi,ax,ay,az,bx,by,bz,ra,rb,fx=1,fz=1,mat=0]of prims){_bm.multiplyMatrices(_bi,bones[bi].matrixWorld);_bv.set(ax,ay,az).applyMatrix4(_bm);const a=_bv.clone();_bv.set(bx,by,bz).applyMatrix4(_bm);const d=_bv.clone().sub(a),l2=d.lengthSq(),m=Math.max(ra,rb)*Math.max(fx,fz,1)+K+h*3;
   P.push({bi,mat,ax:a.x,ay:a.y,az:a.z,dx:d.x,dy:d.y,dz:d.z,il:l2>1e-9?1/l2:0,ra,rb,ifx:1/fx,ifz:1/fz,x0:Math.min(a.x,a.x+d.x)-m,x1:Math.max(a.x,a.x+d.x)+m,y0:Math.min(a.y,a.y+d.y)-m,y1:Math.max(a.y,a.y+d.y)+m,z0:Math.min(a.z,a.z+d.z)-m,z1:Math.max(a.z,a.z+d.z)+m});
   key.push(bi,mat,a.x.toFixed(3),a.y.toFixed(3),a.z.toFixed(3),d.x.toFixed(3),d.y.toFixed(3),d.z.toFixed(3),ra.toFixed(3),rb.toFixed(3),fx,fz)}
  const ks=key.join(',');let geo=BODYC[ks];
- if(!geo){const h=HI?.024:.031,pd=p=>(x,y,z)=>{let t=((x-p.ax)*p.dx+(y-p.ay)*p.dy+(z-p.az)*p.dz)*p.il;t=t<0?0:t>1?1:t;const ex=(x-p.ax-p.dx*t)*p.ifx,ey=y-p.ay-p.dy*t,ez=(z-p.az-p.dz*t)*p.ifz;return Math.sqrt(ex*ex+ey*ey+ez*ez)-(p.ra+(p.rb-p.ra)*t)},D=P.map(pd),np=P.length;
+ if(!geo){const pd=p=>(x,y,z)=>{let t=((x-p.ax)*p.dx+(y-p.ay)*p.dy+(z-p.az)*p.dz)*p.il;t=t<0?0:t>1?1:t;const ex=(x-p.ax-p.dx*t)*p.ifx,ey=y-p.ay-p.dy*t,ez=(z-p.az-p.dz*t)*p.ifz;return Math.sqrt(ex*ex+ey*ey+ez*ez)-(p.ra+(p.rb-p.ra)*t)},D=P.map(pd),np=P.length;
   const f=(x,y,z)=>{let d=1e9;for(let i=0;i<np;i++){const p=P[i];if(x<p.x0||x>p.x1||y<p.y0||y>p.y1||z<p.z0||z>p.z1)continue;const di=D[i](x,y,z),hh=Math.max(K-Math.abs(d-di),0)/K;d=Math.min(d,di)-hh*hh*K*.25}return d};
   let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9,Z0=1e9,Z1=-1e9;for(const p of P){X0=Math.min(X0,p.x0);X1=Math.max(X1,p.x1);Y0=Math.min(Y0,p.y0);Y1=Math.max(Y1,p.y1);Z0=Math.min(Z0,p.z0);Z1=Math.max(Z1,p.z1)}
   const{pos,idx}=surfNet(f,X0,Y0,Z0,Math.ceil((X1-X0)/h),Math.ceil((Y1-Y0)/h),Math.ceil((Z1-Z0)/h),h),nv=pos.length/3,si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),uv=new Float32Array(nv*2),vm=new Uint8Array(nv),nb=bones.length,acc=new Float32Array(nb);
   for(let v=0;v<nv;v++){const x=pos[v*3],y=pos[v*3+1],z=pos[v*3+2];let dm=1e9,bm=0;const ds=[];for(let i=0;i<np;i++){const di=D[i](x,y,z);ds.push(di);if(di<dm){dm=di;bm=i}}vm[v]=P[bm].mat;acc.fill(0);
-   for(let i=0;i<np;i++){const w=1-(ds[i]-dm)/.055;if(w>0)acc[P[i].bi]+=w*w}let tot=0;const top=[];for(let i=0;i<nb;i++)if(acc[i]>0)top.push(i);top.sort((a,b)=>acc[b]-acc[a]);top.length=Math.min(top.length,4);for(const i of top)tot+=acc[i];
-   top.forEach((bi,j)=>{si[v*4+j]=bi;sw[v*4+j]=acc[bi]/tot});uv[v*2]=(x+z*.6)*2.4;uv[v*2+1]=y*3}
-  const i0=[],i1=[];for(let t=0;t<idx.length;t+=3)(vm[idx[t]]+vm[idx[t+1]]+vm[idx[t+2]]>=2?i1:i0).push(idx[t],idx[t+1],idx[t+2]);
+   for(let i=0;i<np;i++){const w=1-(ds[i]-dm)/sig;if(w>0)acc[P[i].bi]+=w*w}let tot=0;const top=[];for(let i=0;i<nb;i++)if(acc[i]>0)top.push(i);top.sort((a,b)=>acc[b]-acc[a]);top.length=Math.min(top.length,4);for(const i of top)tot+=acc[i];
+   top.forEach((bi,j)=>{si[v*4+j]=bi;sw[v*4+j]=acc[bi]/tot});uv[v*2]=(x+z*.6)*uvS;uv[v*2+1]=y*uvS*1.25}
+  const bk=mats.map(()=>[]);for(let t=0;t<idx.length;t+=3){const a=vm[idx[t]],b2=vm[idx[t+1]],c2=vm[idx[t+2]];bk[b2===c2?b2:a].push(idx[t],idx[t+1],idx[t+2])}
   geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setAttribute('skinIndex',new T.BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.BufferAttribute(sw,4));
-  geo.setIndex(i0.concat(i1));geo.addGroup(0,i0.length,0);geo.addGroup(i0.length,i1.length,1);geo.computeVertexNormals();geo.boundingSphere=new T.Sphere(new V3(0,1,0),4);BODYC[ks]=geo;(window.__sc=window.__sc||[]).push(Math.round(performance.now()-T0))}
+  {let all=[],st=0;bk.forEach((a,i)=>{geo.addGroup(st,a.length,i);st+=a.length;all=all.concat(a)});geo.setIndex(all)}geo.computeVertexNormals();{const q=o.bs||[0,1,0,4];geo.boundingSphere=new T.Sphere(new V3(q[0],q[1],q[2]),q[3])}BODYC[ks]=geo;(window.__sc=window.__sc||[]).push(Math.round(performance.now()-T0))}
  const m=new T.SkinnedMesh(geo,mats.map(skm));m.layers.set(2);m.castShadow=true;root.add(m);SKQ.push([m,bones]);return m}
 const RIBS=[],_ra=new V3(),_rb=new V3(),_rc=new V3(),AXV={x:new V3(1,0,0),y:new V3(0,1,0),z:new V3(0,0,1)};
 const rmat=(c,kind)=>{const m=std(c,.8,.1,kind||'weave');m.side=T.DoubleSide;return m};
@@ -679,19 +679,19 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
    ...[-1,1].flatMap(sd=>[[GC,.014,.31,.014,sd*.17,.62,.05,0,0,Math.PI/2],[GB,.13,.17,.02,sd*.14,.47,-.12,.1,sd*-.3,sd*.15]])]);
   clump(pel,mB,[[GB,.09,.13,.07,0,-.02,-.05],[GS,.13,.11,.035,-.12,.02,-.01,0,.5,.25],[GS,.13,.11,.035,.12,.02,-.01,0,-.5,-.25],[GC,.02,.2,.02,0,-.09,.05,0,0,Math.PI/2]])}
  else{
-  if(dress){part(chest,GC,mA,.185*k,.1,.145*k,0,.15,0);if(!o.armor||!o.id)for(const sd of[-1,1])part(chest,GB,mW,.04,.36,.03,sd*.05*k,.48,.135*k,-.1,0,sd*.3)}
+  if(dress)part(chest,GC,mA,.185*k,.1,.145*k,0,.15,0);
   else{part(pel,GC,mA,.186*k,.11,.15*k,0,.0,-.012*k);part(pel,GC,mD,.19*k,.03,.154*k,0,.05,-.012*k);if(!(HI&&b.pos))for(const z of[-1,1])part(pel,GB,mA,.2*k,.3,.025,0,-.2,z*.128*k-.012*k,z*-.06)}
-  if(o.armor){PL.push(part(chest,GTO,mA,.235*k,.6,.178*k,0,.06,0));for(let i=0;i<3;i++)PL.push(part(pel,GB,mA,.42*k,.11,.27*k+i*.03,0,-.15-i*.11,0))}
+  if(o.armor){for(let i=0;i<3;i++)PL.push(part(pel,GB,mA,.42*k,.11,.27*k+i*.03,0,-.15-i*.11,0))}
   if(o.core)part(chest,GS,mG,.06,.08,.05,0,.43,.13*k)}
- const head=new T.Group();head.position.y=.8;chest.add(head);part(head,GS,mS,.13*hk,.155,.145);let jaw=null;const lids=[],mT=std(0xe8e0c8,.5,.1,'bone'),oni=o.horns&&!dress,isP=!!b.pos&&!o.id;
+ const head=new T.Group();head.position.y=.8;chest.add(head);if(o.skel)part(head,GS,mS,.13*hk,.155,.145);let jaw=null;const lids=[],mT=std(0xe8e0c8,.5,.1,'bone'),oni=o.horns&&!dress,isP=!!b.pos&&!o.id;
  if(o.skel){for(const sd of[-1,1])part(head,GS,mD,.045,.05,.03,sd*.058,.02,.105);part(head,GK,mD,.025,.05,.02,0,-.05,.135);
   clump(head,mB,[[GS,.035,.03,.03,-.085,-.035,.085],[GS,.035,.03,.03,.085,-.035,.085],[GB,.2,.03,.05,0,.062,.105],[GB,.13,.06,.11,0,-.085,.05]]);
   clump(head,mT,[-2.5,-1.5,-.5,.5,1.5,2.5].map(q=>[GB,.017,.03,.014,q*.02,-.128,.1-Math.abs(q)*.004]));
   jaw=new T.Group();jaw.position.set(0,-.07,-.05);head.add(jaw);clump(jaw,mB,[[GB,.12,.035,.035,0,-.1,.14],[GB,.025,.035,.13,-.06,-.095,.08,0,.25],[GB,.025,.035,.13,.06,-.095,.08,0,-.25],[GB,.022,.1,.03,-.078,-.045,.015],[GB,.022,.1,.03,.078,-.045,.015]]);
   clump(jaw,mT,[-2.5,-1.5,-.5,.5,1.5,2.5].map(q=>[GB,.016,.028,.013,q*.019,-.073,.148-Math.abs(q)*.004]))}
- else if(o.faceless)part(head,GB,mS,.19*hk,.13,.18,0,-.085,.015);
- else{part(head,GB,mS,.19*hk,.1,.18,0,-.068,.015);part(head,GS,mS,.024,.04,.034,0,-.02,.14);part(head,GB,mD,.1*hk,.06,.05,0,-.125,.075);part(head,GB,mT,.085*hk,.016,.02,0,-.11,.09);
-  for(const sd of[-1,1]){part(head,GB,mD,.1*hk,.026,.05,sd*.056*hk,.056,.106,0,0,sd*(o.glow?.32:.06));part(head,GS,mS,.02,.04,.028,sd*.128*hk,0,0)}
+ else if(o.faceless){}
+ else{part(head,GS,mS,.024,.04,.034,0,-.02,.145);part(head,GB,mD,.1*hk,.06,.05,0,-.125,.075);part(head,GB,mT,.085*hk,.016,.02,0,-.11,.09);
+  for(const sd of[-1,1]){part(head,GB,mD,.1*hk,.026,.05,sd*.056*hk,.058,.12,0,0,sd*(o.glow?.32:.06));part(head,GS,mS,.02,.04,.028,sd*.128*hk,0,0)}
   jaw=new T.Group();jaw.position.set(0,-.07,-.03);head.add(jaw);part(jaw,GB,mS,.176*hk,.066,.15,0,-.062,.06);
   if(oni)for(const sd of[-1,1])part(jaw,GK,mT,.016,.085,.016,sd*.055*hk,-.015,.128,-.12,0,sd*.12)}
  if(dress&&!o.hair&&!o.skel){part(head,GS,mH,.136*hk,.1,.15,0,.075,-.02);part(head,GS,mH,.04,.045,.04,0,.2,-.07)}
@@ -722,7 +722,7 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
   const a=new T.Group();a.position.set(sd*(.215*k+.03),.565,0);chest.add(a);const e=new T.Group();e.position.y=-.36;a.add(e);sh.push(a);el.push(e);const R=.075*k,slv=dress&&!o.armor;
   {const h=part(e,GHAND,mS,-sd*k,k,k,0,-.36,0);h.geometry=GHAND;if(claw)part(e,GCLAW,mK,-sd*k,k,k,0,-.36,0)}
   const t=new T.Group();t.position.set(sd*.13*k,0,0);pel.add(t);const n=new T.Group();n.position.y=-.47;t.add(n);th.push(t);kn.push(n);const L=.1*k,hak=dress&&!o.robe;
-  feet.push(part(n,GFOOT,dress?(o.robe?mW:mD):mS,k,1,k,0,-.47,.06));if(claw)part(n,GFCLAW,mK,k,1,k,0,-.47,.06)}
+  if(o.robe)feet.push(part(n,GFOOT,mW,k,1,k,0,-.47,.06));else{const f=new T.Group();f.position.set(0,-.47,.06);n.add(f);feet.push(f)}if(claw)part(n,GFCLAW,mK,k,1,k,0,-.47,.06)}
  const wp=new T.Group();wp.position.y=o.skel?-.38:-.36-.075*k;el[0].add(wp);const tip=new T.Object3D();wp.add(tip);tip.position.z=1.1;
  if(o.weapon==='club'){part(wp,GT,mA,.1,1.3,.1,0,0,.6,-Math.PI/2);for(let i=0;i<5;i++)part(wp,GK,mG,.03,.1,.03,0,.1,.5+i*.16)}
  if(o.weapon==='odachi'){const st=std(0x9098a8,.25,.9);part(wp,GB,st,.018,.075,2,0,0,1.05);part(wp,GB,mG,.006,.012,2,0,-.04,1.05);part(wp,GB,mA,.1,.1,.03,0,0,.05);tip.position.z=2}
@@ -741,8 +741,8 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
   if(!dress&&!o.skel&&live){const lm=rmat(oni?0xc89030:o.c2,oni?'tiger':'weave');for(const z of[-1,1])rb(pel,0,-.05,z*.142*k-.012*k,4,.1,.1*k,.085*k,lm)}
   if(o.armor){for(let i=0;i<2;i++){const sd=i?1:-1;
     PL.push(clump(sh[i],mA,[0,1,2,3].map(j=>[GB,.17,.045,.22,sd*(.035+j*.01),.065-j*.055,0,0,0,sd*(-.25+j*.05)])));
-    PL.push(clump(el[i],mA,[[GT,.07*k,.23,.076*k,0,-.19,0],[GB,.065*k,.02,.085*k,0,-.345,0]]));
-    PL.push(clump(kn[i],mA,[[GT,.088*k,.3,.095*k,0,-.25,.012],[GS,.07*k,.075,.05,0,-.02,.075*k]]));
+    PL.push(clump(el[i],mA,[[GB,.065*k,.02,.085*k,0,-.345,0],[GB,.06*k,.05,.02,sd*-.04*k,-.4,0]]));
+    PL.push(clump(kn[i],mA,[[GS,.07*k,.075,.05,0,-.02,.08*k],[GB,.1*k,.02,.11*k,0,-.43,.005]]));
     PL.push(clump(th[i],mA,[[GB,.17*k,.3,.035,0,-.2,.115*k],[GB,.17*k,.05,.04,0,-.36,.12*k]]))}
    HL.push(clump(head,mA,[0,1,2].flatMap(j=>[-2,-1,0,1,2].map(q=>{const an=q*.62,rd=.19+j*.028;return[GB,.13+j*.012,.05,.03,Math.sin(an)*rd,-j*.05,-Math.cos(an)*rd-.01,.25,-an,0]}))));
    if(!isP){if(jaw)clump(jaw,mA,[[GB,.2*hk,.085,.1,0,-.05,.1],[GK,.012,.05,.012,-.04,-.02,.155,Math.PI],[GK,.012,.05,.012,.04,-.02,.155,Math.PI]]);
@@ -772,14 +772,18 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
  b.hs=[0,1,2,3,4].map(()=>({p:new V3(),r:0}));const hr=.2*s*k;
  b.hsf=()=>{for(let i=0;i<2;i++){feet[i].getWorldPosition(b.hs[i].p);b.hs[i].p.y+=hr*.5;b.hs[i].r=hr;kn[i].getWorldPosition(b.hs[2+i].p);b.hs[2+i].r=hr*.75}if(o.h<5){pel.getWorldPosition(b.hs[4].p);b.hs[4].p.y+=.35*s;b.hs[4].r=.38*s}else{head.getWorldPosition(b.hs[4].p);b.hs[4].r=b.stunT>0?hr*1.4:0}};
  b.muzzle=v=>head.getWorldPosition(v);b.upd=updHum;
- if(!o.skel){const R=.075*k,L=.1*k,sx=.215*k+.03,nl=o.neckL||0,slv=dress&&!o.armor,C=0,S=mS===mB?0:1,bn=[pel,chest,head,sh[0],el[0],sh[1],el[1],th[0],kn[0],th[1],kn[1]],pr=[];
+ if(!o.skel){const R=.075*k,L=.1*k,sx=.215*k+.03,nl=o.neckL||0,slv=dress&&!o.armor,C=0,S=mS===mB?0:1,F=dress?2:S,bn=[pel,chest,head,sh[0],el[0],sh[1],el[1],th[0],kn[0],th[1],kn[1]],pr=[];
   // torso
   if(dress){pr.push([0,0,-.06,0,0,.08,0,.115*k,.115*k,1.65,1.2,C],[1,0,.08,0,0,.3,0,.105*k,.108*k,1.6,1.2,C],[1,0,.3,0,0,.47,0,.11*k,.115*k,1.75,1.2,C],[1,-sx+.07,.55,0,sx-.07,.55,0,.075*k,.075*k,1,1.15,C])}
   else{pr.push([0,0,-.04,0,0,.06,0,.108*k,.104*k,1.65,1.15,C],[1,0,.08,0,0,.28,0,.092*k,.1*k,1.6,1.2,C],[1,0,.2,.025*k,0,.24,.025*k,.09*k,.09*k,1.4,1.1,C],[1,0,.3,0,0,.47,0,.11*k,.118*k,1.8,1.22,C],[1,-sx+.06,.555,0,sx-.06,.555,0,.075*k,.075*k,1,1.12,C],
     [1,-.085*k,.45,.08*k,-.085*k,.45,.08*k,.075*k,.075*k,1.25,.85,C],[1,.085*k,.45,.08*k,.085*k,.45,.08*k,.075*k,.075*k,1.25,.85,C],[0,-.085*k,-.06,-.07*k,-.085*k,-.06,-.07*k,.09*k,.09*k,1,1,C],[0,.085*k,-.06,-.07*k,.085*k,-.06,-.07*k,.09*k,.09*k,1,1,C])}
   for(const sd of[-1,1])pr.push([1,sd*.05*k,.66,-.012,sd*(sx-.07),.585,0,.04*k,.05*k,1,1,C]);
   pr.push([1,0,.58,0,0,.73+nl*.5,0,.062*k,.054*k,1,1,S],[2,0,-.12-nl*.5,0,0,-.03,0,.052*k,.052*k,1,1,S]);
+  pr.push([2,0,.012,0,0,.012,0,.15,.15,.87*hk,.97,S],[2,0,-.03,.02,0,-.085,.028,.086,.08,1.1*hk,1.05,S]);
+  if(o.faceless)pr.push([2,0,-.115,.03,0,-.115,.03,.07,.07,1.1*hk,1,S]);else for(const sd of[-1,1])pr.push([2,sd*.066*hk,-.035,.07,sd*.066*hk,-.035,.07,.04,.04,1,1,S]);
+  if(dress)for(const sd of[-1,1])pr.push([1,sd*.07*k,.6,.03*k,sd*-.025*k,.22,.125*k,.026,.03,1,1,C],[1,sd*.045*k,.635,.02*k,0,.42,.1*k,.02,.02,1,1,3]);
   for(let i=0;i<2;i++){const a=3+i*2,e=4+i*2,t=7+i*2,n=8+i*2;
+   if(!o.robe){pr.push([n,0,-.455,-.015,0,-.455,-.015,.05,.05,1,1.1,F],[n,0,-.47,0,0,-.482,.15,.048,.036,1.15,1,F]);if(dress&&!o.armor)for(const q of[-1,0,1])pr.push([t,q*.05*k,-.06,.16*k,q*.062*k,-.45,.172*k,.02,.022,1,1,C],[n,q*.062*k,0,.178*k,q*.075*k,-.26,.2*k,.022,.026,1,1,C])}
    if(slv)pr.push([a,0,0,0,0,-.34,0,1.12*R,1.3*R,1,1.15,C],[e,0,0,0,0,-.19,-.035,1.28*R,1.38*R,1,1.85,C]);
    else pr.push([a,0,0,0,0,-.11,0,1.08*R,1.2*R,1,1,C],[a,0,-.11,0,0,-.345,0,1.2*R,.9*R,1,1,C],[e,0,-.02,0,0,-.13,0,.96*R,1.0*R,1,1,C],[e,0,-.13,0,0,-.35,0,1.0*R,.5*R,1,1,C]);
    if(o.robe)continue;
@@ -787,11 +791,16 @@ function buildHum(b){const o=b.def,s=o.h/1.8,k=o.thick||1,g=new T.Group(),root=n
    else if(dress)pr.push([t,0,0,0,0,-.45,0,1.48*L,1.52*L,1,1.15,C],[n,0,0,0,0,-.26,0,1.52*L,1.7*L,1,1.2,C]);
    else pr.push([t,0,-.02,0,0,-.2,0,1.28*L,1.2*L,1,1.1,C],[t,0,-.2,0,0,-.45,0,1.2*L,.86*L,1,1,C],[n,0,0,.008,0,-.07,.008,.84*L,.84*L,1,1,C],[n,0,-.1,-.014,0,-.26,-.014,.9*L,.8*L,1,1,C],[n,0,-.26,0,0,-.45,0,.78*L,.44*L,1,1,C])}
   if(o.robe)pr.push([0,0,-.08,0,0,-.66,0,.2*k,.3*k,1,1,C]);
-  for(let i=0;i<2;i++){const sd=i?1:-1;sh[i].rotation.z=sd*.85;th[i].rotation.z=sd*.16}g.updateMatrixWorld(true);sculpt(root,bn,pr,[mB,mS],.05);skinBind(g);for(let i=0;i<2;i++){sh[i].rotation.z=0;th[i].rotation.z=0}g.updateMatrixWorld(true)}
+  for(let i=0;i<2;i++){const sd=i?1:-1;sh[i].rotation.z=sd*.85;th[i].rotation.z=sd*.16}g.updateMatrixWorld(true);sculpt(root,bn,pr,[mB,mS,mD,mW],.05);
+  if(o.armor){const ap=[[1,0,.1,0,0,.3,0,.12*k,.122*k,1.6,1.22,0],[1,0,.3,0,0,.47,0,.125*k,.13*k,1.75,1.2,0],[1,-sx+.09,.552,0,sx-.09,.552,0,.085*k,.085*k,1,1.15,0]];for(let i=0;i<2;i++)ap.push([4+i*2,0,-.06,0,0,-.32,0,1.15*R,.74*R,1,1,0],[8+i*2,0,-.08,.004,0,-.41,0,1.0*L,.62*L,1,1,0]);PL.push(sculpt(root,bn,ap,[mA],.03))}
+  skinBind(g);for(let i=0;i<2;i++){sh[i].rotation.z=0;th[i].rotation.z=0}g.updateMatrixWorld(true)}
  else skinBind(g);return g}
 function dmp(o,ax,v,r){o.rotation[ax]+=(v-o.rotation[ax])*r}
 function applyHum(r,g,rt){for(let i=0;i<2;i++){dmp(r.th[i],'x',g.thx[i],rt);dmp(r.kn[i],'x',g.knx[i],rt);dmp(r.sh[i],'x',g.shx[i],rt);dmp(r.sh[i],'z',g.shz[i],rt);dmp(r.el[i],'x',g.elx[i],rt)}
  dmp(r.chest,'x',g.cx,rt);dmp(r.chest,'y',g.cy,rt);dmp(r.head,'x',g.hx,rt);dmp(r.wp,'x',g.wx,rt);r.pel.position.y+=(g.py-r.pel.position.y)*rt}
+function lifeHum(b,r,dt,idle,pant,look){const t=(b.time||time)+(b.lph||(b.lph=R(6.28))),br=Math.sin(t*(pant?5:1.7))*(pant?.022:.012),q=Math.min(1,dt*3);r.chest.scale.set(1+br,1+br*.3,1+br*1.6);
+ if(idle){r.pel.rotation.z+=(Math.sin(t*.55)*.035-r.pel.rotation.z)*q;r.pel.rotation.y+=(Math.sin(t*.4)*.05-r.pel.rotation.y)*q;r.chest.rotation.z+=(-Math.sin(t*.55)*.03-r.chest.rotation.z)*q}
+ else{r.pel.rotation.z*=.85;r.pel.rotation.y*=.85;r.chest.rotation.z*=.85}r.head.rotation.y+=(look-r.head.rotation.y)*Math.min(1,dt*4)}
 function walkPose(ph,amp,t){const sn=Math.sin(ph)*amp,cs=Math.cos(ph);return{thx:[-sn,sn],knx:[Math.max(0,cs)*1.5*amp,Math.max(0,-cs)*1.5*amp],shx:[sn*.8,-sn*.8],shz:[-.15,.15],elx:[-.25,-.25],cx:.06,cy:0,hx:0,wx:0,py:.97+Math.abs(cs)*.05*amp+Math.sin(t*1.4)*.006}}
 function updHum(b,dt){const r=b.rig,a=b.anim,o=b.def,mv=b.moving?1:0;b.ph+=dt*b.curSpeed/b.stride*mv;
  const g=walkPose(b.ph,.5*mv,b.time);let rate=8;const w=ease(a.w),k=a.k;
@@ -804,6 +813,7 @@ function updHum(b,dt){const r=b.rig,a=b.anim,o=b.def,mv=b.moving?1:0;b.ph+=dt*b.
   case'roar':g.shz=[-1.15*w,1.15*w];g.cx=-.3*w;g.hx=-.5*w;break;
   case'stun':g.py=.56;g.thx=[-1.45,-.25];g.knx=[1.6,1.5];g.cx=.75;g.hx=.45;g.shx=[.2,.2];rate=5;break}
  applyHum(r,g,Math.min(1,dt*rate));faceAnim(b,dt,a.kind==='roar'?.6*w:a.kind==='stun'?.25:a.kind?(k>0?.45:.3*w):0);
+ lifeHum(b,r,dt,!a.kind&&!mv,a.kind==='stun'||b.hp<b.maxHp*.3,b.aggro||b.near&&Math.hypot(P.pos.x-b.pos.x,P.pos.z-b.pos.z)<30?clamp(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)),-.7,.7):Math.sin(b.time*.3)*.25);
  if(o.weapon&&b.near&&Math.random()<.6){r.tip.getWorldPosition(TMP);emit(TMP.x,TMP.y,TMP.z,1,{c:b.gc,sp:1,life:1,size:b.s*.07,g:-1.5,spread:b.s*.05})}
  if(r.wings){const f=Math.sin(b.time*5)*.5;r.wings[0].rotation.y=.3+f;r.wings[1].rotation.y=-.3-f}
  if(!o.fly){const st=Math.floor((b.ph-Math.PI/2)/Math.PI);if(st!==b.lastStep){b.lastStep=st;if(mv)stomp(b,r.feet[st&1?1:0].getWorldPosition(TMP))}}}
@@ -841,7 +851,7 @@ function updSerp(b,dt){const o=b.def,a=b.anim,hd=b.segs[0],gy=G(b.pos.x,b.pos.z)
 
 /* ---------- hydra ---------- */
 function buildHydra(b){const o=b.def,u=o.h/10,g=new T.Group(),root=new T.Group();root.scale.setScalar(u);g.add(root);const mB=std(o.c1,.5,.3,'scale'),mA=std(o.c2,.6,.2,'scale'),mG=basic(o.glow),mK=std(0xd8d0b8,.5,.2,'bone'),mD=std(0x0a0808,.8,.1,'weave');
- part(root,GS,mB,4,2.7,5,0,2.2,-1);for(let i=0;i<6;i++)part(root,GS,i%2?mA:mB,2.7-i*.42,1.9-i*.27,2.5,0,1.6-i*.2,-5.5-i*2.2);for(let i=0;i<7;i++)part(root,GK,mA,.5,1.8,.5,0,4.6-Math.abs(i-2)*.25,2-i*1.3);
+for(let i=0;i<7;i++)part(root,GK,mA,.5,1.8,.5,0,4.6-Math.abs(i-2)*.25,2-i*1.3);
  b.necks=[];for(let i=0;i<8;i++){const th=(-1+2*i/7)*1.15,base=new V3(Math.sin(th)*2.8,3+(i%2)*.9,Math.cos(th)*2.6+1.2),sp=[];for(let j=0;j<7;j++){const q=new T.Group();q.position.set(base.x,base.y+j*1.1,base.z);root.add(q);sp.push(q)}
   const hd=new T.Group();root.add(hd);part(hd,GB,mB,1.15,.8,2.2,0,0,.6);part(hd,GB,mD,.8,.25,1.5,0,-.42,.75);const jw=new T.Group();jw.position.set(0,-.4,-.2);hd.add(jw);part(jw,GB,mA,.95,.3,1.9,0,-.12,.9);clump(jw,mK,[-1,1].flatMap(sd=>[[GK,.09,.5,.09,sd*.36,.2,1.7],[GK,.07,.35,.07,sd*.4,.15,1.1]]));clump(hd,mK,[-1,1].flatMap(sd=>[[GK,.1,.6,.1,sd*.42,-.55,1.55,Math.PI],[GK,.07,.4,.07,sd*.45,-.5,.9,Math.PI]]));for(const j of[1,3,5])part(sp[j],GK,mA,.2,.9,.2,0,0,-(1.2-j*.05),-Math.PI/2);for(const sd of[-1,1]){part(hd,GS,mG,.17,.17,.12,sd*.48,.32,1.2);part(hd,GK,mA,.14,1.3,.14,sd*.4,.6,-.5,-1)}
   hd.position.set(base.x,base.y+7.7,base.z);hd.quaternion.setFromUnitVectors(ZAX,_YU);{const bn=[...sp,hd],rg=[];for(let j=0;j<8;j++){const r=j<7?1.05-j*.055:.6;rg.push([base.y-.6+j*1.1+(j?.6:0),r,r,base.z,base.x,j,j,0]);if(j<7)rg.push([base.y+j*1.1+.55,r-.03,r-.03,base.z,base.x,j,j+1,.5])}
@@ -849,7 +859,10 @@ function buildHydra(b){const o=b.def,u=o.h/10,g=new T.Group(),root=new T.Group()
   b.necks.push({th,base,sp,hd,jw,tip:base.clone().add(new V3(0,6,3)),ph:i*1.7})}
  b.group=g;b.rig={root};b.s=u;b.hs=[0,1,2,3,4,5,6,7,8].map(()=>({p:new V3(),r:0}));
  b.hsf=()=>{b.hs[0].p.set(0,2.2,-1).applyMatrix4(root.matrixWorld);b.hs[0].r=3.9*u;b.necks.forEach((n,i)=>{n.hd.getWorldPosition(b.hs[i+1].p);b.hs[i+1].r=1.1*u})};
- b.muzzle=v=>b.necks[Math.random()*8|0].hd.getWorldPosition(v);b.upd=updHydra;skinBind(g);return g}
+ b.muzzle=v=>b.necks[Math.random()*8|0].hd.getWorldPosition(v);b.upd=updHydra;
+ {const core=new T.Group();root.add(core);const pr=[[0,0,2.2,-1,0,2.2,-1,2.7,2.7,1.48,1.85],[0,0,1.8,-4.5,0,1.1,-10,1.9,1.25,1.4,1],[0,0,1.1,-10,0,.5,-17.5,1.25,.35,1.3,1],[0,-2.9,1.2,.5,-3.4,.6,1.6,1.2,1,1,1.3],[0,2.9,1.2,.5,3.4,.6,1.6,1.2,1,1,1.3],[0,-2.6,1.1,-3.5,-3,.6,-3,1.2,1,1,1.3],[0,2.6,1.1,-3.5,3,.6,-3,1.2,1,1,1.3]];
+  for(const n of b.necks)pr.push([0,n.base.x*.75,n.base.y-1.2,n.base.z*.8,n.base.x,n.base.y+.9,n.base.z,1.3,1.08,1,1]);
+  g.updateMatrixWorld(true);sculpt(root,[core],pr,[mB],.9,{h:.3,sig:1,uv:.25,bs:[0,4,-5,22]})}skinBind(g);return g}
 const _p1=new V3(),_d=new V3(),_tg=new V3();
 function updHydra(b,dt){const a=b.anim,t=b.time,root=b.rig.root;if(b.moving){b.ph+=dt;if(b.ph>.8){b.ph=0;stomp(b,TMP.copy(b.group.position),.6)}}
  b.necks.forEach((n,i)=>{_tg.set(n.base.x+Math.sin(n.th)*4.5+Math.sin(t*.8+n.ph)*1.3,n.base.y+6.3+Math.sin(t*1.1+n.ph)*1.2,n.base.z+Math.cos(n.th)*4.5+2+Math.cos(t*.7+n.ph));let rt=3;
@@ -861,8 +874,8 @@ function updHydra(b,dt){const a=b.anim,t=b.time,root=b.rig.root;if(b.moving){b.p
 
 /* ---------- spider ---------- */
 function buildSpider(b){const o=b.def,u=o.h/4.6,g=new T.Group(),root=new T.Group();root.scale.setScalar(u);g.add(root);const mB=std(o.c1,.5,.3,o.taran||o.ox?'fur':'chitin'),mA=std(o.c2,.55,.2,o.taran?'tiger':o.ox?'fur':'chitin'),mG=basic(o.glow),lr=o.taran?2:o.ox?2.5:1,bone=std(0xc8c0a0,.5);
- const body=new T.Group();body.position.y=2.64;root.add(body);const ceph=part(body,GS,mB,1.3,1,1.6,0,0,.6),abd=part(body,GS,mA,o.ox?1.7:2.1,o.ox?1.5:1.8,o.ox?2:2.7,0,.55,o.ox?-2:-2.7);
- if(o.ox){part(body,GB,mB,1.8,1.6,1.8,0,.5,2.2);part(body,GB,mA,1.15,.85,1,0,.05,3.3);part(body,GS,mB,1.6,1.4,1.7,0,1.3,.1);for(let i=0;i<5;i++)part(body,GK,bone,.16,.9,.16,0,2.5-Math.abs(i-1)*.3,1-i*1);
+ const body=new T.Group();body.position.y=2.64;root.add(body);const ceph=new T.Group();ceph.position.set(0,0,.6);body.add(ceph);const abd=new T.Group();abd.position.set(0,.55,o.ox?-2:-2.7);body.add(abd);
+ if(o.ox){for(let i=0;i<5;i++)part(body,GK,bone,.16,.9,.16,0,2.5-Math.abs(i-1)*.3,1-i*1);
   for(const sd of[-1,1]){part(body,GS,mG,.16,.12,.08,sd*.6,.9,3);part(body,GS,mG,.1,.08,.06,sd*.3,-.05,3.8);part(body,GK,bone,.26,1.7,.26,sd*1.3,1.3,2.2,0,0,sd*-1.3);part(body,GK,bone,.17,1.4,.17,sd*2.3,2.1,2.2,0,0,sd*-.15);part(body,GK,bone,.12,.7,.12,sd*.5,-.5,3.5,Math.PI)}}
  else if(o.taran){for(let i=0;i<8;i++)part(body,GS,mG,.1,.1,.07,(i%4-1.5)*.26,.35+(i>3?.28:0),2.05-(i>3?.2:0));for(const sd of[-1,1])part(body,GT,mA,.26,1.1,.26,sd*.4,-.6,1.9,.3);
   for(let i=0;i<3;i++)part(body,GTOR,mB,1.95-i*.25,1.7-i*.2,1.6,0,.55,-1.9-i*.9);for(let i=0;i<18;i++){const an=i*2.4,rr=.3+(i%5)*.36;part(body,GK,mB,.1,.85,.1,Math.cos(an)*rr,2.25-rr*.45,-2.7+Math.sin(an)*rr*1.2,-.3*Math.sin(an),0,-.3*Math.cos(an))}}
@@ -876,7 +889,11 @@ function buildSpider(b){const o=b.def,u=o.h/4.6,g=new T.Group(),root=new T.Group
   const tip=new T.Object3D();tip.position.x=4.5;kn.add(tip);legs.push({hip,up,kn,tip,base:A-Math.PI/2,grp:(j+(sd>0?1:0))%2,front:j===0})}
  b.group=g;b.rig={root,body,legs,ceph,abd};b.s=u;b.stride=.5*u;b.hs=Array.from({length:legs.length+2},()=>({p:new V3(),r:0}));
  b.hsf=()=>{ceph.getWorldPosition(b.hs[0].p);b.hs[0].r=1.5*u;abd.getWorldPosition(b.hs[1].p);b.hs[1].r=2.2*u;legs.forEach((l,i)=>{l.tip.getWorldPosition(b.hs[i+2].p);b.hs[i+2].p.y+=.5*u;b.hs[i+2].r=.6*u*Math.sqrt(lr)})};
- b.muzzle=v=>ceph.getWorldPosition(v);b.upd=updSpider;return g}
+ b.muzzle=v=>ceph.getWorldPosition(v);b.upd=updSpider;
+ {const az=o.ox?-2:-2.7,ar=o.ox?1.5:1.8,pr=[[0,0,0,.6,0,0,.6,1,1,1.3,1.6,0],[0,0,.2,-.6,0,.4,-1.1,.55,.7,1.2,1,0],[0,0,.55,az,0,.55,az,ar,ar,(o.ox?1.7:2.1)/ar,(o.ox?2:2.7)/ar,1]];
+  if(o.ox)pr.push([0,0,1.2,.1,0,1.2,.1,1.4,1.4,1.15,1.2,0],[0,0,.55,1.5,0,.5,2.4,1.05,.95,1.05,1,0],[0,0,.25,2.6,0,.02,3.5,.75,.5,1.2,1,1]);
+  for(let i=0;i<8;i++){const sd=i<4?-1:1,j=i%4;if(o.ox&&j===2)continue;const A=sd*(.5+j*.6);pr.push([0,Math.sin(A)*.7,0,Math.cos(A)*.7+.5,Math.sin(A)*1.25,.1,Math.cos(A)*1.25+.5,.34*Math.sqrt(lr),.26*Math.sqrt(lr),1,1,0])}
+  g.updateMatrixWorld(true);sculpt(root,[body],pr,[mB,mA],.35,{h:.12,sig:.3,uv:.5,bs:[0,3,0,9]})}skinBind(g);return g}
 function updSpider(b,dt){const r=b.rig,a=b.anim,mv=b.moving?1:0,rt=Math.min(1,dt*(a.k>0?16:8)),w=ease(a.w);b.ph+=dt*b.curSpeed/b.stride*mv;
  let by=2.64+Math.sin(b.time*1.5)*.06,bx=0;if(a.kind==='ring')by=a.k>0?1.3:2.64+1.2*w;if(a.kind==='roar')bx=-.35*w;if(a.kind==='stun')by=1.25;
  r.body.position.y+=(by-r.body.position.y)*rt;dmp(r.body,'x',bx,rt);
@@ -886,30 +903,35 @@ function updSpider(b,dt){const r=b.rig,a=b.anim,mv=b.moving?1:0,rt=Math.min(1,dt
 
 /* ---------- beast ---------- */
 function buildBeast(b){const o=b.def,u=o.h/3,g=new T.Group(),root=new T.Group();root.scale.setScalar(u);g.add(root);const mB=std(o.c1,.7,.1,o.mane&&!o.horn1?'tiger':'fur'),mA=std(o.c2,.6,.1,'fur'),mG=basic(o.glow),mK=std(0xd8d0b8,.5,.2,'bone'),mD=std(0x0a0808,.8,.1,'weave');
- const body=new T.Group();body.position.y=1.9;root.add(body);part(body,GS,mB,.8,.75,1.75);part(body,GS,mB,.92,.92,.95,0,.12,1);for(let i=0;i<5;i++)part(body,GTOR,mA,.78-.03*i,.74,.5,0,0,.4-i*.42);
- const neck=new T.Group();neck.position.set(0,.5,1.6);body.add(neck);part(neck,GS,mB,.55,.55,.65,0,.3,.3);const head=new T.Group();head.position.set(0,.55,.75);neck.add(head);
- part(head,GS,mB,.5,.48,.5);part(head,GB,mA,.42,.3,.5,0,-.15,.42);part(head,GS,mD,.1,.07,.08,0,-.03,.68);part(head,GB,mD,.3,.1,.36,0,-.3,.36);
+ const body=new T.Group();body.position.y=1.9;root.add(body);
+ const neck=new T.Group();neck.position.set(0,.5,1.6);body.add(neck);const head=new T.Group();head.position.set(0,.55,.75);neck.add(head);
+ part(head,GS,mD,.1,.07,.08,0,-.05,.72);part(head,GB,mD,.3,.1,.36,0,-.3,.36);
  const jaw=new T.Group();jaw.position.set(0,-.3,.14);jaw.rotation.x=.15;head.add(jaw);part(jaw,GB,mA,.36,.1,.46,0,-.06,.24);clump(jaw,mK,[[GK,.035,.17,.035,-.12,.05,.42],[GK,.035,.17,.035,.12,.05,.42],[GK,.025,.1,.025,-.14,.03,.3],[GK,.025,.1,.025,.14,.03,.3]]);
  clump(head,mK,[[GK,.04,.22,.04,-.14,-.36,.6,Math.PI],[GK,.04,.22,.04,.14,-.36,.6,Math.PI]]);const lids=[];
  for(const sd of[-1,1]){part(head,GS,mD,.11,.085,.05,sd*.22,.1,.405);part(head,GS,mG,.085,.065,.05,sd*.22,.1,.425);part(head,GB,mD,.018,.08,.02,sd*.22,.1,.47);lids.push({m:part(head,GS,mB,.12,.01,.07,sd*.22,.17,.41),s0:.01,s1:.09,y0:.17,y1:.1});part(head,GK,mA,.1,.6,.1,sd*.3,.5,-.1,-.5,0,sd*-.4)}
  if(o.h>3){const mm=rmat(o.c2,'fur');for(let i=0;i<4;i++)ribbon(b,neck,0,.8-i*.1,.2-i*.3,5,.2,.1,.04,mm,u)}
  if(o.mane)for(let i=0;i<9;i++){const an=i/9*6.283;part(head,GK,mA,.16,.9,.16,Math.cos(an)*.5,Math.sin(an)*.5,-.25,-1.2*Math.sin(an),0,1.2*Math.cos(an)-Math.PI/2*0)}
  const th=[],kn=[],paws=[];for(const sx of[-1,1])for(const sz of[1.05,-1.05]){const t=new T.Group();t.position.set(sx*.55,-.1,sz);body.add(t);const n=new T.Group();n.position.y=-.95;t.add(n);const R=.27,f=sz>0?1:1.15;
-  skinN(t,mB,[t,n],[[.32,.001,.001],[.3,.06,.06],[.18,R*.9,R*1.1*f],[0,R*1.15,R*1.5*f],[-.25,R*1.1,R*1.5*f],[-.55,R*.86,R*1.08*f],[-.8,R*.7,R*.8],[-.95,R*.66,R*.72,.03],[-1.15,R*.62,R*.74,-.03],[-1.45,R*.5,R*.55],[-1.7,R*.48,R*.5],[-1.84,R*.5,R*.56,.03],[-1.9,.001,.001,.03]],jw(-.95,.14),{rad:2.4,uv:1.2});
-  paws.push(part(n,GS,mB,.27,.17,.36,0,-.93,.1));part(n,GPCLAW,mK,1,1,1,0,-.93,.1);th.push(t);kn.push(n)}
- const tails=[],nt=o.tails||1;for(let t=0;t<nt;t++){const tl=[];if(o.tails)for(let j=0;j<7;j++){const rr=.14+.13*Math.sin(j/6*Math.PI);tl.push(part(body,GS,j>4?mA:mB,rr,rr,rr*1.5))}
-  else{for(let j=0;j<9;j++)tl.push(part(body,GS,j===8?mA:mB,j===8?.3:.22-j*.012,j===8?.24:.22-j*.012,j===8?.42:.3));for(const sd of[-1,1])part(tl[8],GS,mG,.2,.2,.15,sd*.6,.4,.6)}tails.push(tl)}
+  {const pw=new T.Group();pw.position.set(0,-.93,.1);n.add(pw);paws.push(pw)}part(n,GPCLAW,mK,1,1,1,0,-.93,.1);th.push(t);kn.push(n)}
+ const tails=[],nt=o.tails||1,TX=MX(0,.2,-1.7,-1.026);for(let t=0;t<nt;t++){const tl=[],n=o.tails?7:9,rg=[];
+  for(let j=0;j<n;j++){let q;if(!o.tails&&j===8){q=part(body,GS,mA,.3,.24,.42);for(const sd of[-1,1])part(q,GS,mG,.2,.2,.15,sd*.6,.4,.6)}else{q=new T.Group();body.add(q)}q.position.set(0,.2+j*.2,-1.7-j*.33);tl.push(q);
+   const rr=o.tails?(.16+.2*Math.sin(Math.min(1,j/5.2)*Math.PI))*(j===6?.5:1):.24-j*.013;rg.push([j*.386,rr,rr,0,0,j,j,0]);if(j<n-1){const r2=o.tails?(.16+.2*Math.sin(Math.min(1,(j+.5)/5.2)*Math.PI)):.234-j*.013;rg.push([j*.386+.193,r2,r2,0,0,j,j+1,.5])}else if(o.tails)rg.push([j*.386+.25,.001,.001,0,0,j,j,0])}
+  rg.unshift([-.5,.2,.2,0,0,0,0,0]);const ts=skinN(body,o.tails?mB:mB,tl,rg,(y,k)=>[rg[k][5],rg[k][6],rg[k][7]],{mx:TX,seg:HI?10:7,uv:.8});tails.push(tl)}
  if(o.horn1)part(head,GK,mG,.06,.9,.06,0,.75,.2,.3);
  b.group=g;b.rig={root,body,neck,head,th,kn,paws,tails,jaw,lids};b.s=u;b.stride=.3*u;b.hs=[0,1,2,3,4].map(()=>({p:new V3(),r:0}));
  b.hsf=()=>{paws.forEach((p,i)=>{p.getWorldPosition(b.hs[i].p);b.hs[i].p.y+=.4*u;b.hs[i].r=.55*u});head.getWorldPosition(b.hs[4].p);b.hs[4].r=b.stunT>0?.8*u:0};
- b.muzzle=v=>head.getWorldPosition(v);b.upd=updBeast;skinBind(g);return g}
+ b.muzzle=v=>head.getWorldPosition(v);b.upd=updBeast;
+ {const bn=[body,neck,head,th[0],kn[0],th[1],kn[1],th[2],kn[2],th[3],kn[3]],pr=[[0,0,-.02,-1.25,0,.02,.75,.7,.76,1.08,1],[0,0,.14,1.0,0,.14,1.0,.9,.9,1.02,1],[0,0,.06,-1.15,0,.06,-1.15,.8,.8,1.02,1],[0,0,.1,-1.5,0,.2,-1.8,.4,.26,1,1],
+   [1,0,-.25,-.35,0,.5,.62,.62,.42,1,1],[2,0,.02,0,0,.02,0,.48,.48,1.04,1.04],[2,0,-.12,.2,0,-.17,.64,.3,.2,1.2,1],[2,-.2,.04,.3,-.2,.04,.3,.16,.16,1,1],[2,.2,.04,.3,.2,.04,.3,.16,.16,1,1]];
+  for(let i=0;i<4;i++){const t=3+i*2,n=4+i*2,f=i%2?1.2:1;pr.push([t,0,.2,0,0,-.5,0,.36,.31,1,1.35*f],[t,0,-.5,0,0,-.95,0,.28,.19,1,1],[n,0,0,.03,0,-.5,-.03,.19,.14,1,1],[n,0,-.5,-.02,0,-.86,.02,.14,.13,1,1],[n,0,-.92,.12,0,-.92,.12,.19,.19,1.3,1.75])}
+  g.updateMatrixWorld(true);sculpt(root,bn,pr,[mB],.2,{h:.075,sig:.2,uv:.8,bs:[0,2,0,6]})}skinBind(g);return g}
 const BOFF=[0,Math.PI,Math.PI,0];
 function updBeast(b,dt){const r=b.rig,a=b.anim,mv=b.moving?1:0,w=ease(a.w),rt=Math.min(1,dt*(a.k>0?16:8));b.ph+=dt*b.curSpeed/b.stride*mv;const amp=b.charging>0?.8:.5;
  let by=1.9+Math.abs(Math.cos(b.ph))*.06*mv,bx=0,nx=0;const tx=[0,0,0,0],kx=[0,0,0,0];for(let i=0;i<4;i++){const p=b.ph+BOFF[i];tx[i]=-Math.sin(p)*amp*mv;kx[i]=Math.max(0,Math.cos(p))*.9*mv}
  if(a.kind==='slam'||a.kind==='sweep'){if(a.k>0){tx[0]=-.3;bx=.2}else{tx[0]=-1.7*w;tx[2]=-1.2*w;bx=-.3*w}}
  if(a.kind==='roar'||a.kind==='ring'){nx=-.7*w;bx=-.12*w;if(a.k>0&&a.kind==='ring'){by=1.5;bx=.15}}
  if(a.kind==='stun'){by=.95;tx[0]=tx[2]=-1.1;tx[1]=tx[3]=1.1;kx.fill(1.9);nx=.5}
- for(let i=0;i<4;i++){dmp(r.th[i],'x',tx[i],rt);dmp(r.kn[i],'x',kx[i],rt)}r.body.position.y+=(by-r.body.position.y)*rt;dmp(r.body,'x',bx,rt);dmp(r.neck,'x',nx,rt);
+ for(let i=0;i<4;i++){dmp(r.th[i],'x',tx[i],rt);dmp(r.kn[i],'x',kx[i],rt)}r.body.position.y+=(by-r.body.position.y)*rt;dmp(r.body,'x',bx,rt);dmp(r.neck,'x',nx,rt);{const br=Math.sin(b.time*(a.kind==='stun'?5:1.6))*.014;r.body.scale.set(1+br,1+br,1);dmp(r.neck,'y',b.aggro?clamp(angDiff(b.face,Math.atan2(P.pos.x-b.pos.x,P.pos.z-b.pos.z)),-.5,.5):Math.sin(b.time*.3)*.2,Math.min(1,dt*3))}
  faceAnim(b,dt,.15+(a.kind==='roar'||a.kind==='ring'?.6*w:a.kind&&a.kind!=='stun'?.4*w:Math.sin(b.time*3)*.04));{const df=angDiff(b.pf===undefined?b.face:b.pf,b.face);b.pf=b.face;b.tlg=(b.tlg||0)+(clamp(-df/Math.max(dt,.001)*.5,-2.5,2.5)-(b.tlg||0))*Math.min(1,dt*3)}
  r.tails.forEach((tl,t)=>{const sp=r.tails.length>1?(t/(r.tails.length-1)-.5)*1.6:0;for(let j=0;j<tl.length;j++)tl[j].position.set(b.tlg*j*j*.035+sp*j*.3+Math.sin(b.time*2+j*.6+t)*j*.1,.2+j*(r.tails.length>1?.3:.2)+Math.sin(b.time*1.3+j*.5+t)*.1,-1.7-j*.33)});
  const st=Math.floor(b.ph/Math.PI);if(st!==b.lastStep){b.lastStep=st;if(mv)stomp(b,r.paws[st&1?0:2].getWorldPosition(TMP),.6)}}
@@ -954,12 +976,13 @@ function updFloat(b,dt){const r=b.rig,o=b.def,a=b.anim,base=o.shape==='wheel'?.5
 
 /* ---------- umibozu ---------- */
 function buildUmi(b){const o=b.def,u=o.h/10,g=new T.Group(),root=new T.Group();root.scale.setScalar(u);g.add(root);const mB=std(o.c1,.25,.5),mG=basic(o.glow),body=new T.Group();root.add(body);body.position.y=-11;
- const dome=part(body,GS,mB,4,5.2,4,0,3,0);for(const sd of[-1,1]){part(body,GS,mG,.55,.42,.3,sd*1.5,5.6,3.3);const es=sprite(o.glow,5);es.position.set(sd*1.5,5.6,3.6);body.add(es)}
+ const dome=new T.Group();dome.position.set(0,3,0);body.add(dome);for(const sd of[-1,1]){part(body,GS,mG,.55,.42,.3,sd*1.5,5.6,3.3);const es=sprite(o.glow,5);es.position.set(sd*1.5,5.6,3.6);body.add(es)}
  const sh=[],el=[];for(const sd of[-1,1]){const a=new T.Group();a.position.set(sd*4.3,4.5,0);body.add(a);const e=new T.Group();e.position.y=-6;a.add(e);a.rotation.z=sd*.5;
-  skinN(a,mB,[a,e],[[1.42,.001,.001],[1.3,.3,.3],[.8,1.1,1.1],[0,1.45,1.45],[-2,1.3,1.3],[-4.5,1,1],[-6,.92,.92],[-7.5,.98,.98],[-10,.78,.78],[-11.2,.75,.75],[-11.5,.001,.001]],jw(-6,.9),{rad:14,uv:.3});
-  clump(e,mB,[[GS,1.3,1,1.6,0,-5.6,0],...[0,1,2,3].map(i=>[GT,.3,1.7,.3,(i-1.5)*.55,-6.6,.5,.5,0,(i-1.5)*-.12])]);sh.push(a);el.push(e)}
+  clump(e,mB,[0,1,2,3].map(i=>[GT,.3,1.7,.3,(i-1.5)*.55,-6.6,.5,.5,0,(i-1.5)*-.12]));sh.push(a);el.push(e)}
  b.group=g;b.rig={root,body,dome,sh,el};b.s=u;b.rise=0;b.hs=[{p:new V3(),r:0},{p:new V3(),r:0},{p:new V3(),r:0}];
- b.hsf=()=>{dome.getWorldPosition(b.hs[0].p);b.hs[0].r=b.rise>.6?3.9*u:0;for(let i=0;i<2;i++){el[i].localToWorld(b.hs[1+i].p.set(0,-5.6,0));b.hs[1+i].r=b.rise>.6?1.4*u:0}};b.muzzle=v=>dome.getWorldPosition(v);b.upd=updUmi;skinBind(g);return g}
+ b.hsf=()=>{dome.getWorldPosition(b.hs[0].p);b.hs[0].r=b.rise>.6?3.9*u:0;for(let i=0;i<2;i++){el[i].localToWorld(b.hs[1+i].p.set(0,-5.6,0));b.hs[1+i].r=b.rise>.6?1.4*u:0}};b.muzzle=v=>dome.getWorldPosition(v);b.upd=updUmi;
+ {const pr=[[0,0,.5,0,0,4.2,0,4,4,1,1],[0,-2.6,4.3,0,2.6,4.3,0,2.3,2.3,1,1.25]];for(let i=0;i<2;i++){const a=1+i*2,e=2+i*2;pr.push([a,0,.2,0,0,-6,0,1.5,.95,1,1],[e,0,0,0,0,-5.2,0,.95,.78,1,1],[e,0,-5.7,.1,0,-5.7,.1,1.05,1.05,1.2,1.4])}
+  for(let i=0;i<2;i++)sh[i].rotation.z=(i?1:-1)*1.0;g.updateMatrixWorld(true);sculpt(root,[body,sh[0],el[0],sh[1],el[1]],pr,[mB],1,{h:.32,sig:1,uv:.2,bs:[0,-6,0,22]});skinBind(g);for(let i=0;i<2;i++)sh[i].rotation.z=(i?1:-1)*.5;g.updateMatrixWorld(true)}return g}
 function updUmi(b,dt){const r=b.rig,a=b.anim,w=ease(a.w),k=a.k,rt=Math.min(1,dt*(k>0?14:5));const up=b.aggro||b.state==='attack'||b.stunT>0||!b.alive?1:0;const pr=b.rise;b.rise+=(up-b.rise)*Math.min(1,dt*.9);
  if(up&&pr<.05&&b.near){sfx.roar(.6);boom(b.pos.x,WATER,b.pos.z,8,'slam')}
  r.body.position.y=lerp(-11,a.kind==='stun'?-3:0,b.rise)+Math.sin(b.time*.9)*.25;let sx=[.15,.15],ex=[-.5,-.5];
@@ -1388,7 +1411,7 @@ NPCS.forEach((N,i)=>{const[x,z]=N.p;N.x=x;N.z=z;N.i=i;N.found=!!INV.found[N.id];
 const npcStage=()=>{const k=bosses.filter(b=>!b.alive).length;return FIN===3?5:FIN?4:k>=7?3:k>=3?2:k>=1?1:0},npcLines=(N,st)=>{for(let i=st;i>=0;i--)if(N.L[i])return N.L[i];return null};
 function updNPC(){const st=npcStage(),k=bosses.filter(b=>!b.alive).length;nearNpc=-1;if(guideB&&!guideB.alive)guideB=null;
  for(const N of NPCS){const vis=!N.ghost||k>=5||FIN>0;N.hid=!vis;N.npc.group.visible=N.lan.visible=vis;N.mark.visible=vis&&INV.talk[N.id]!==st&&!!npcLines(N,st);if(!vis)continue;
-  const dx=P.pos.x-N.x,dz=P.pos.z-N.z,d=Math.hypot(dx,dz);if(d>60)continue;N.mark.position.y=N.my+Math.sin(time*3)*.12;const r=N.npc.rig,g=N.npc.group;r.chest.rotation.x=.04+Math.sin(time*1.3+N.i)*.02;
+  const dx=P.pos.x-N.x,dz=P.pos.z-N.z,d=Math.hypot(dx,dz);if(d>60)continue;N.mark.position.y=N.my+Math.sin(time*3)*.12;const r=N.npc.rig,g=N.npc.group;r.chest.rotation.x=.04+Math.sin(time*1.3+N.i)*.02;lifeHum(N.npc,r,.016,!N.def.armor,false,d<10?clamp(angDiff(g.rotation.y,Math.atan2(dx,dz)),-.6,.6):0);
   if(d<10){g.rotation.y+=angDiff(g.rotation.y,Math.atan2(dx,dz))*.06}if(N.ghost)g.position.y=H(N.x,N.z)+.25+Math.sin(time*1.1)*.12;if(d<3.8)nearNpc=N.i}}
 function drawTalk(){$('tkx').textContent=tk.ls[tk.i];$('tkb').textContent=tk.i<tk.ls.length-1?'Tiếp ▸':'Tạm biệt'}
 function talk(i){const N=NPCS[i],st=npcStage(),L=npcLines(N,st);if(!L)return;const ls=L.map(x=>typeof x==='function'?x(N):x).filter(Boolean);if(!ls.length)return;tk={ls,i:0};INV.talk[N.id]=st;persist();$('tkn').textContent=N.name;$('tkt').textContent=N.ti;sfx.bell();panel('talk',true);drawTalk()}
@@ -1576,7 +1599,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
  for(const b of foes){if(!b.alive)continue;for(const s of b.hs){if(s.r<=0||s.p.y-s.r>P.pos.y+2)continue;const dx=P.pos.x-s.p.x,dz=P.pos.z-s.p.z,d=Math.hypot(dx,dz),mn=s.r*.8+.4;if(d<mn&&d>.001){P.pos.x+=dx/d*(mn-d);P.pos.z+=dz/d*(mn-d)}}}
  solveCol(P.pos,.42);
  P.pos.y=G(P.pos.x,P.pos.z);P.group.position.copy(P.pos);P.group.position.y+=P.jy;P.group.rotation.y=P.face+P.spin;if(P.state!=='roll')r.piv.rotation.x*=.8;r.piv.position.y=.9;
- applyHum(r,g,Math.min(1,dt*rate));faceAnim(P,dt,P.state==='attack'?.22:0);updTrail(dt,trailOn);
+ applyHum(r,g,Math.min(1,dt*rate));faceAnim(P,dt,P.state==='atk'||P.state==='rip'?.22:0);lifeHum(P,r,dt,P.state==='idle',P.st<maxSt()*.25,lock&&P.state!=='roll'?clamp(angDiff(P.face,Math.atan2(lock.pos.x-P.pos.x,lock.pos.z-P.pos.z)),-.6,.6):0);updTrail(dt,trailOn);
  if(lostSouls&&Math.hypot(P.pos.x-lostSouls.x,P.pos.z-lostSouls.z)<2.2){P.souls+=lostSouls.n;banner('ĐÃ THU HỒI LINH HỒN','+'+lostSouls.n+' hồn','win',2.5);sfx.bell();lostSouls=null}}
 function resetBoss(b){b.hp=b.maxHp;b.p2=false;b.chainN=0;b.jy=0;b.under=b.rise=b.leap=b.spinT=b.spinA=b.cone=b.pullT=b.guardT=0;b.cdm.clear();b.pos.copy(b.home);b.aggro=false;b.state='wander';b.wp=null;b.anim.kind=null;b.anim.w=b.anim.k=0;b.stunT=0;b.poise=0;b.stunN=0;b.rip=false;b.charging=0;if(b.segs)b.segs.forEach((s,i)=>s.position.set(b.pos.x,G(b.pos.x,b.pos.z)+2,b.pos.z-i*s.userData.r*1.5))}
 function restAll(){P.hp=maxHp();P.st=maxSt();P.flasks=5+(BN.inari?2:0);foes.slice().forEach(b=>{if(b.kind==='mob')dropFoe(b);else if(b.alive)resetBoss(b)});pools.forEach(q=>{scene.remove(q.m)});pools.length=0;tmps.forEach(q=>scene.remove(q.m));tmps.length=0;P.burnT=P.poisT=P.curseT=P.slowT=P.rootT=P.chill=P.frozen=0;zones.forEach(z=>scene.remove(z.ring,z.disc));zones.length=0;rings.forEach(r=>scene.remove(r.m));rings.length=0;projs.forEach(p=>scene.remove(p.m));projs.length=0}
