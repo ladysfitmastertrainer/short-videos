@@ -574,7 +574,7 @@ function updFell(dt){for(let i=falls.length-1;i>=0;i--){const f=falls[i],c=f.c,o
   pineG=merge(ps),deadG=merge(ds),lanG=lg,bambooG=(()=>{const c7=new T.CylinderGeometry(1,1,1,7),b=[];for(let i=0;i<5;i++)b.push([c7,i%2?0x2c4c24:0x355a2a,MX(0,.95+i*1.9,0,0,0,0,.075,1.86,.075)]);for(let i=0;i<7;i++){const an=i*.9;b.push([new T.ConeGeometry(.1,1.5,4),0x3a6a2a,MX(Math.cos(an)*.5,8.2+(i%3)*.5,Math.sin(an)*.5,Math.cos(an)*1.9,0,-Math.sin(an)*1.9+1.57)])}return merge(b)})(),
   treeCol=L=>CL(L,o=>.32*o.s,1,o=>7*o.s,1);
   // --- 0 Quỷ Đảo Hỏa Sơn: scorched crater ---
-  {const r=REG.find(q=>q.id==='oni'),ga=GA(r),lava=glow(0xff5412);
+  {const r=REG.find(q=>q.id==='oni'),ga=GA(r),lava=glow(0xff5412);for(let i=0;i<64;i++){const a=i/64*6.2832;if(adf(a,ga)<.3)continue;addS(r.x+Math.sin(a)*44,r.z+Math.cos(a)*44,3,.01)}
    inst(merge([[cone5,0x16100f,MX(0,0,0)],[cone5,0x1e1412,MX(.5,0,.3,0,0,.25,.55,.7,.55)]]),vcMat,CL(RP(r,56,38,59,(x,h,z,a)=>adf(a,ga)<.3?null:{x,y:h-1,z,ry:sr()*6.3,rz:SR(-.12,.12),sv:[SR(1.6,3.6),SR(7,19),SR(1.6,3.6)]}),o=>o.sv[0]*.6,2,o=>o.sv[1]));
    inst(new T.BoxGeometry(1,.08,1),lava,RP(r,90,3,34,(x,h,z)=>({x,y:h+.03,z,ry:sr()*6.3,sv:[SR(.2,.5),1,SR(4,12)]})),false);
    {const lp=RP(r,12,8,31,(x,h,z)=>({x,y:h+.03,z,sv:[SR(1.2,3.2),1,SR(1.2,3.2)]}));inst(new T.CylinderGeometry(1,1,.1,9),lava,lp,false);r.lava=lp.map(o=>({x:o.x,z:o.z,y:o.y,r:Math.min(o.sv[0],o.sv[2])*.95}))}
@@ -594,6 +594,7 @@ function updFell(dt){for(let i=falls.length-1;i>=0;i--){const f=falls[i],c=f.c,o
   {const r=REG.find(q=>q.id==='cave'),ga=GA(r),fy=r.h0,DY=11.3,DH=12.2,DR=57.5,roof=d=>fy+DY+DH*Math.sqrt(Math.max(0,1-d*d/(DR*DR)));
    {const dg0=new T.SphereGeometry(1,30,8,0,6.2832,0,1.5708),p=dg0.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+(Math.sin(x*9.1+z*5.3)*Math.sin(z*7.7+y*4)+Math.sin(x*23+y*17)*.4)*.045*(y>.02?1:0);p.setXYZ(i,x*k,y*k,z*k)}
     const dg=dg0.toNonIndexed();dg.computeVertexNormals();const dm=new T.Mesh(dg,toon({color:0x15151a,side:T.DoubleSide}));dm.material.onBeforeCompile=rimFix;dm.scale.set(DR,DH,DR);dm.position.set(r.x,fy+DY,r.z);dm.castShadow=true;dm.receiveShadow=true;dm.frustumCulled=false;scene.add(dm);r.roof=roof}
+   for(let i=0;i<72;i++){const a=i/72*6.2832;if(adf(a,ga)<.27)continue;addS(r.x+Math.sin(a)*50,r.z+Math.cos(a)*50,3,.01)}
    inst(merge([[dod,0x1a1a20,MX(0,0,0)],[cone5,0x16161c,MX(.8,.2,.3,0,0,.2,.5,1.6,.5)]]),vcMat,RP(r,70,4,55,(x,h,z,a,d)=>({x,y:roof(d)+.2,z,rx:sr()*3,ry:sr()*6,sv:[SR(1.5,5),SR(1,3.2),SR(1.5,5)]})));
    const club=[[new T.CylinderGeometry(.55,.95,8,8),0x1a1a1e,MX(0,5,0)],[new T.CylinderGeometry(.3,.3,2.4,7),0x5a1410,MX(0,.2,0)]];for(let i=0;i<18;i++){const an=i*1.05,y=2.2+i*.38;club.push([cone5,0x2a2a30,MX(Math.cos(an)*.72,y,Math.sin(an)*.72,0,0,-Math.cos(an)*1.57+0,.16,.5,.16)])}
    inst(merge(club),vcMat,CL(RP(r,7,36,43,(x,h,z,a)=>adf(a,ga)<.35?null:{x,y:h-1.6,z,ry:sr()*6.3,rx:Math.PI+SR(-.25,.25),rz:SR(-.25,.25),s:SR(.9,1.4),up:1}).map(o=>(o.y+=9*o.s,o)),o=>1,2,o=>8));
