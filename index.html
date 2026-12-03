@@ -2145,7 +2145,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
  let sprinting=false;
  const startAtk=mv=>{P.state='atk';P.mv=mv;P.t=0;P.st-=mv.st*W.st;P.stDelay=mv.hv?1:.8;P.hi=0;P.hitAny=false;P.swung=false;P.fxd=false;P.combo=mv.sg>0?1:0;aim();if(!mv.wu)sfx.swing()};
  if(!busy){
-  if(act('roll')&&P.st>4){P.rootT=0;P.state='roll';P.t=0;P.st-=20;P.stDelay=.7;P.rollA=mag>.15?mAng:P.face;P.face=P.rollA;P.inv=.36+(BN.tsuku?.15:0);P.ghT=0;sfx.roll();emit(P.pos.x,P.pos.y+.3,P.pos.z,14,{c:C.dust,sp:3,up:1,life:.9,size:.5,g:1,flat:1})}
+  if(act('roll')&&P.st>4){P.rootT=0;P.state='roll';P.t=0;P.st-=20;P.stDelay=.7;{const F=lock?Math.atan2(lock.pos.x-P.pos.x,lock.pos.z-P.pos.z):P.face;P.rollA=mag>.15?mAng:F;const rel=angDiff(F,P.rollA),ar=Math.abs(rel);P.rdir=ar<=.8?0:ar>=2.35?2:rel>0?1:-1;P.face=P.rdir===0?P.rollA:P.rdir===2?P.rollA+Math.PI:P.rollA-P.rdir*Math.PI/2}P.inv=.36+(BN.tsuku?.15:0);P.ghT=0;sfx.roll();emit(P.pos.x,P.pos.y+.3,P.pos.z,14,{c:C.dust,sp:3,up:1,life:.9,size:.5,g:1,flat:1})}
   else if(ripAvail&&(act('light')||act('heavy'))){const rt=ripAvail;P.state='rip';P.t=0;P.rb=rt.b;P.rs=rt.s;P.ripHit=P.ripOut=false;P.inv=1.4;P.st=Math.max(0,P.st-10);P.stDelay=1.2;rt.b.rip=true;rt.b.stunT=Math.max(rt.b.stunT,1.6);nz(.25,500,3200,1.5,.25);tone(500,900,.22,'sine',.08)}
   else if(act('light')&&P.st>4){const ms=MS[W.id];let mv;if(now-P.sprT<.2&&mag>.5){mv=ms.R;P.ci=0}else{if(now-P.lastAtk>.6)P.ci=0;mv=ms.L[P.ci%ms.L.length];P.ci++}startAtk(mv)}
   else if(act('heavy')&&P.st>4){P.ci=0;startAtk(MS[W.id].H)}
@@ -2156,8 +2156,11 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
    if(sprinting){P.sprT=now;dustT-=dt;if(dustT<=0){dustT=dash?.08:.16;emit(P.pos.x,P.pos.y+.15,P.pos.z,3,{c:C.dust,sp:1.5,up:.8,life:.8,size:.4,g:.5,flat:1})}}const w=walkPose(P.ph,wa,time,gt[1],rel);g.st=w.st;g.thx=w.thx;g.thz=w.thz;g.knx=w.knx;g.shx[1]=w.shx[1];g.py=w.py;g.cx=(dash?.5:sprinting?.3:.1)*Math.cos(rel)}
   else P.state='idle'}
  else{P.t+=dt;const t=P.t;
-  if(P.state==='roll'){const D=.32,u=Math.min(1,t/D),sp=21*(1-u*.6);P.pos.x+=Math.sin(P.rollA)*sp*dt;P.pos.z+=Math.cos(P.rollA)*sp*dt;r.piv.rotation.x=.28*Math.sin(Math.PI*u);g.thx=[-.95,.55];g.knx=[1.25,.7];g.thz=[0,0];g.cx=.7;g.hx=-.55;g.shx=[.95,.95];g.shz=[-.3,.3];g.elx=[-.25,-.25];g.wx=.9;g.py=.8;rate=24;
-   P.ghT-=dt;if(P.ghT<=0){P.ghT=.06;spawnGhost()}if(Math.random()<.8)emit(P.pos.x+R(-.3,.3),P.pos.y+R(.3,1.5),P.pos.z+R(-.3,.3),1,{c:[.55,.85,1],sp:.3,life:.3,size:.26,g:0});if(t>=D){P.state='idle';r.piv.rotation.x=0}}
+  if(P.state==='roll'){const D=.32,u=Math.min(1,t/D),sp=21*(1-u*.6);P.pos.x+=Math.sin(P.rollA)*sp*dt;P.pos.z+=Math.cos(P.rollA)*sp*dt;{const sn=Math.sin(Math.PI*u),rd=P.rdir||0;g.thz=[0,0];g.py=.8;rate=24;
+    if(rd===0){r.piv.rotation.x=.28*sn;g.thx=[-.95,.55];g.knx=[1.25,.7];g.cx=.7;g.hx=-.55;g.shx=[.95,.95];g.shz=[-.3,.3];g.elx=[-.25,-.25];g.wx=.9}
+    else if(rd===2){r.piv.rotation.x=-.22*sn;g.thx=[.3,-.85];g.knx=[1.15,.18];g.cx=.32;g.hx=-.1;g.shx=[-1.15,-.55];g.shz=[-.15,.45];g.elx=[-.95,-.7];g.wx=.35;g.py=.76}
+    else{const L=rd>0;r.piv.rotation.x=.06*sn;r.piv.rotation.z=-rd*.36*sn;g.thz=L?[.32,.78]:[-.78,-.32];g.thx=L?[-.35,-.05]:[-.05,-.35];g.knx=L?[1.15,.22]:[.22,1.15];g.cx=.3;g.hx=-.15;g.shx=L?[-.75,-.2]:[-.35,-.7];g.shz=L?[.25,1.05]:[-1.05,-.2];g.elx=L?[-.95,-.3]:[-.4,-.9];g.wx=.5;g.py=.78}}
+   P.ghT-=dt;if(P.ghT<=0){P.ghT=.06;spawnGhost()}if(Math.random()<.8)emit(P.pos.x+R(-.3,.3),P.pos.y+R(.3,1.5),P.pos.z+R(-.3,.3),1,{c:[.55,.85,1],sp:.3,life:.3,size:.26,g:0});if(t>=D){P.state='idle';r.piv.rotation.x=0;r.piv.rotation.z=0}}
   else if(P.state==='atk'){const mv=P.mv,D=mv.d*W.spd,p=t/D,l=mv.l;rate=POSE[mv.a](p,g,mv);atkBody(p,g,mv);
    if(p>l[0]&&p<l[1]){P.pos.x+=Math.sin(P.face)*l[2]*dt;P.pos.z+=Math.cos(P.face)*l[2]*dt}trailOn=p>mv.tr[0]&&p<mv.tr[1];
    if(mv.wu&&p>mv.wu&&!P.swung){P.swung=true;sfx.swing()}
@@ -2199,7 +2202,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
   if(ny<=fl||(ny-fl<stp&&P.vy<=0&&!P.jumped)){if(P.air){const drop=(P.fy||fl)-fl;emit(P.pos.x,fl+.15,P.pos.z,8,{c:C.dust,sp:2,up:.6,life:.6,size:.35,g:1,flat:1});if(drop>6.5)hurt(Math.min(45,(drop-6.5)*6),P.pos.x,P.pos.z,null,true)}ny=fl;P.vy=0;P.air=0;P.jumped=0;P.plat=fp}
   else{P.plat=null;if(!P.air){P.air=1;P.fy=P.pos.y}if(P.vy>0)P.fy=Math.max(P.fy,ny)}
   P.pos.y=ny;if(P.air&&(P.state==='idle'||P.state==='move')){g.thx=[-.95,-.3];g.knx=[1.5,.8];g.shx=[-.5,g.shx[1]];g.cx=.12;g.py=.97}}
- P.group.position.copy(P.pos);P.group.position.y+=P.jy;P.group.rotation.y=P.face+P.spin;if(P.state!=='roll')r.piv.rotation.x*=.8;r.piv.position.y=.9;
+ P.group.position.copy(P.pos);P.group.position.y+=P.jy;P.group.rotation.y=P.face+P.spin;if(P.state!=='roll'){r.piv.rotation.x*=.8;if(!P.grav)r.piv.rotation.z*=.8}r.piv.position.y=.9;
  if(P.state==='move')P.mvT=(P.mvT||0)+dt;else{P.mvT=0;P.wa=0}applyHum(r,g,Math.min(1,dt*rate),P.state==='move'?lerp(Math.min(1,dt*rate),1,clamp(P.mvT*4,0,1)):undefined);faceAnim(P,dt,P.state==='atk'||P.state==='rip'?.22:0);lifeHum(P,r,dt,P.state==='idle',P.st<maxSt()*.25,(lock&&P.state!=='roll'?clamp(angDiff(P.face,Math.atan2(lock.pos.x-P.pos.x,lock.pos.z-P.pos.z)),-.6,.6):0)+(P.state==='atk'&&g.look?clamp(g.look,-.7,.7):0));{const S_=P.state,ok=P.alive&&!P.air&&!P.jy&&!P.spin&&!P.grav&&(S_==='idle'||S_==='move'||(S_==='atk'&&g.pst)||S_==='heal'||S_==='cast'||S_==='frozen');pinHum(r,S_==='move'?g.st:S_==='atk'?g.pst:null,dt,ok)}updTrail(dt,trailOn);
  if(lostSouls&&Math.hypot(P.pos.x-lostSouls.x,P.pos.z-lostSouls.z)<2.2){P.souls+=lostSouls.n;banner('ĐÃ THU HỒI LINH HỒN','+'+lostSouls.n+' hồn','win',2.5);sfx.bell();lostSouls=null}}
 function resetBoss(b){b.hp=b.maxHp;b.p2=false;b.chainN=0;b.jy=0;b.under=b.rise=b.leap=b.spinT=b.spinA=b.cone=b.pullT=b.guardT=0;b.cdm.clear();b.pos.copy(b.home);b.aggro=false;b.state='wander';b.wp=null;b.anim.kind=null;b.anim.w=b.anim.k=0;b.stunT=0;b.poise=0;b.stunN=0;b.rip=false;b.downT=0;b.charging=0;if(b.necks){b.lg=null;b.necks.forEach(n=>{n.dead=false;n.ex=0;n.hd.visible=true;if(n.hp0!==undefined)n.hp=n.hp0})}if(b.segs)b.segs.forEach((s,i)=>s.position.set(b.pos.x,G(b.pos.x,b.pos.z)+2,b.pos.z-i*s.userData.r*1.5))}
