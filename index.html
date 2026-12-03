@@ -1712,11 +1712,18 @@ function updFinal(dt){if(!paused&&P.alive)STAT.time+=dt;
  if(endT>=0){endT+=dt;if(endT>3&&endT<3.1||endT>6&&endT<6.1)sfx.bell();if(endT>11&&!endShown&&P.alive&&!paused){endShown=true;showEnd()}}}
 function persist(){try{localStorage.setItem(SAVE,JSON.stringify({fin:FIN===3?1:0,ng:NG,time:STAT.time|0,deaths:STAT.deaths,vig:P.vig,end:P.end,str:P.str,agi:P.agi,int:P.int,free:P.free,souls:P.souls,shrine:P.shrine,dead:bosses.map(b=>!b.alive),inv:INV,mdead:minis.filter(m=>!m.alive).map(m=>m.def.id),seen,kills}))}catch(e){}}
 
-/* dash afterimages: translucent silhouettes left at the pose the player had a moment ago */
-const GH=[],ghGeo=(()=>{const bx=(sx,sy,sz,y,z=0)=>{const g=new T.BoxGeometry(sx,sy,sz);g.translate(0,y,z);return g},hat=new T.ConeGeometry(.33,.13,10);hat.translate(0,.15,0);return{pel:bx(.34,.2,.22,0),chest:bx(.44,.6,.26,.4),head:new T.SphereGeometry(.15,8,6),hat,arm:bx(.13,.38,.13,-.18),leg:bx(.17,.47,.17,-.235),wp:bx(.03,.06,1.05,0,.6)}})();
-function spawnGhost(){let gh=GH.find(g=>g.t<=0);if(!gh){if(GH.length>=7)return;const mat=new T.MeshBasicMaterial({color:0x7cc4ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false});gh={mat,ms:['pel','chest','head','hat','arm','arm','arm','arm','leg','leg','leg','leg','wp'].map(k=>{const m=new T.Mesh(ghGeo[k],mat);m.matrixAutoUpdate=false;m.frustumCulled=false;m.layers.set(1);m.visible=false;scene.add(m);return m}),t:0};GH.push(gh)}
- const r=P.rig;P.group.updateMatrixWorld(true);const nd=[r.pel,r.chest,r.head,r.head,r.sh[0],r.sh[1],r.el[0],r.el[1],r.th[0],r.th[1],r.kn[0],r.kn[1],r.wp];gh.ms.forEach((m,i)=>{m.matrix.copy(nd[i].matrixWorld);m.matrixWorldNeedsUpdate=true;m.visible=true});gh.t=.36}
-function updGhosts(dt){for(const g of GH){if(g.t<=0)continue;g.t-=dt;if(g.t<=0)g.ms.forEach(m=>m.visible=false);else g.mat.opacity=.42*(g.t/.36)}}
+/* dash afterimages: faint, exact copies of the player frozen at the pose he had a moment ago.
+   Rigid parts reuse the live geometry with a snapshot of its world matrix; skinned parts get a private skeleton whose bones are frozen. */
+const GH=[],GHT=.36;let ghSig='';
+function ghMat(m){const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.transparent=true;c.opacity=0;c.depthWrite=false;return c}
+function ghMake(){const parts=[],mats=[];P.group.traverse(o=>{if(!o.isMesh||!(o.layers.mask&5))return;for(let p=o;p;p=p.parent)if(!p.visible)return;
+  const mm=Array.isArray(o.material)?o.material.map(ghMat):ghMat(o.material);(Array.isArray(mm)?mm:[mm]).forEach(x=>mats.push(x));let m,bones=null;
+  if(o.isSkinnedMesh){m=new T.SkinnedMesh(o.geometry,mm);bones=o.skeleton.bones.map(()=>{const q=new T.Bone();q.matrixAutoUpdate=false;return q});m.bind(new T.Skeleton(bones,o.skeleton.boneInverses),o.bindMatrix)}else m=new T.Mesh(o.geometry,mm);
+  m.matrixAutoUpdate=false;m.frustumCulled=false;m.castShadow=m.receiveShadow=false;m.layers.set(1);m.renderOrder=3;m.visible=false;scene.add(m);parts.push({m,src:o,bones})});return{t:0,parts,mats}}
+function spawnGhost(){const sig=INV.eq.w+'|'+INV.eq.h+'|'+INV.eq.a+'|'+(INV.w[INV.eq.w]?INV.w[INV.eq.w].g.join():'');if(sig!==ghSig){ghSig=sig;GH.forEach(g=>{g.parts.forEach(p=>{scene.remove(p.m);if(p.bones&&p.m.skeleton.boneTexture)p.m.skeleton.boneTexture.dispose()});g.mats.forEach(m=>m.dispose())});GH.length=0}
+ let gh=GH.find(g=>g.t<=0);if(!gh){if(GH.length>=6)return;gh=ghMake();GH.push(gh)}P.group.updateMatrixWorld(true);
+ for(const p of gh.parts){p.m.matrix.copy(p.src.matrixWorld);p.m.matrixWorld.copy(p.src.matrixWorld);p.m.matrixWorldNeedsUpdate=true;if(p.bones){const sb=p.src.skeleton.bones;for(let i=0;i<sb.length;i++)p.bones[i].matrixWorld.copy(sb[i].matrixWorld)}p.m.visible=true}gh.t=GHT}
+function updGhosts(dt){for(const g of GH){if(g.t<=0)continue;g.t-=dt;if(g.t<=0)g.parts.forEach(p=>p.m.visible=false);else{const o=.55*Math.pow(g.t/GHT,1.15);for(const m of g.mats)m.opacity=o}}}
 /* sword trail */
 const TRN=16,trail=[],trGeo=new T.BufferGeometry();trGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(TRN*6),3));trGeo.setAttribute('color',new T.BufferAttribute(new Float32Array(TRN*6),3));
 {const ix=[];for(let i=0;i<TRN-1;i++){const a=i*2;ix.push(a,a+1,a+2,a+2,a+1,a+3)}trGeo.setIndex(ix)}
@@ -2150,7 +2157,7 @@ function updPlayer(dt){const r=P.rig;let g=walkPose(P.ph,0,time);g.shx[0]=-.45;g
   else P.state='idle'}
  else{P.t+=dt;const t=P.t;
   if(P.state==='roll'){const D=.32,u=Math.min(1,t/D),sp=21*(1-u*.6);P.pos.x+=Math.sin(P.rollA)*sp*dt;P.pos.z+=Math.cos(P.rollA)*sp*dt;r.piv.rotation.x=.28*Math.sin(Math.PI*u);g.thx=[-.95,.55];g.knx=[1.25,.7];g.thz=[0,0];g.cx=.7;g.hx=-.55;g.shx=[.95,.95];g.shz=[-.3,.3];g.elx=[-.25,-.25];g.wx=.9;g.py=.8;rate=24;
-   P.ghT-=dt;if(P.ghT<=0){P.ghT=.045;spawnGhost()}if(Math.random()<.8)emit(P.pos.x+R(-.3,.3),P.pos.y+R(.3,1.5),P.pos.z+R(-.3,.3),1,{c:[.55,.85,1],sp:.3,life:.3,size:.26,g:0});if(t>=D){P.state='idle';r.piv.rotation.x=0;spawnGhost()}}
+   P.ghT-=dt;if(P.ghT<=0){P.ghT=.06;spawnGhost()}if(Math.random()<.8)emit(P.pos.x+R(-.3,.3),P.pos.y+R(.3,1.5),P.pos.z+R(-.3,.3),1,{c:[.55,.85,1],sp:.3,life:.3,size:.26,g:0});if(t>=D){P.state='idle';r.piv.rotation.x=0}}
   else if(P.state==='atk'){const mv=P.mv,D=mv.d*W.spd,p=t/D,l=mv.l;rate=POSE[mv.a](p,g,mv);atkBody(p,g,mv);
    if(p>l[0]&&p<l[1]){P.pos.x+=Math.sin(P.face)*l[2]*dt;P.pos.z+=Math.cos(P.face)*l[2]*dt}trailOn=p>mv.tr[0]&&p<mv.tr[1];
    if(mv.wu&&p>mv.wu&&!P.swung){P.swung=true;sfx.swing()}
