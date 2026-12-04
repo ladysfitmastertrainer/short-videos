@@ -1340,10 +1340,11 @@ function updHydra(b,dt){const a=b.anim,t=b.time,root=b.rig.root;
   else if(a.kind==='slam'&&b.zones.length){const z=b.zones[i%b.zones.length],wi=ease(clamp(a.w*1.5-i*.06,0,1));if(i<b.zones.length*2){if(a.k>0){root.worldToLocal(_tg.copy(z));_tg.y+=.4;rt=a.k<1?24:9}else{_tg.y+=4.2*wi;_tg.z-=4*wi;_tg.x+=Math.sin(n.th)*1.6*wi;rt=5}}else{_tg.y+=1.5*wi;_tg.x+=Math.sin(n.th)*2.2*wi+Math.sin(t*9+n.ph)*.3*wi}}
   else if(a.kind==='stun'){_tg.y=1.2;_tg.z+=2;rt=2}
   else if(a.kind==='ring'){const wi=ease(clamp(a.w*1.3-i*.03,0,1));if(a.k>0){_tg.set(n.base.x+Math.sin(n.th)*7.5,.5,n.base.z+Math.cos(n.th)*7.5+2.5);rt=a.k<1?26:5;if(a.k<1&&b.near){const p=b.hs[i+1].p,gy=G(p.x,p.z);if(p.y<gy+3*b.s)emit(p.x,gy+.4,p.z,5,{c:C.dust,sp:6,up:6,life:1.1,size:.8,g:5})}}else{_tg.y+=5.5*wi;_tg.x+=Math.sin(n.th)*1.2*wi;_tg.z-=2.5*wi;rt=5}}
-  else if(a.kind){const wi=ease(clamp(a.w*1.4-i*.05,0,1));if(b.vol>0||(b.atk&&(b.atk.t==='volley'||b.atk.t==='cone'||b.atk.t==='beam'))){root.worldToLocal(TMP.set(P.pos.x,P.pos.y+2,P.pos.z));_d.subVectors(TMP,n.base).setY(0).normalize();_tg.x=n.base.x+_d.x*5.5+Math.sin(n.th)*2*wi;_tg.z=n.base.z+_d.z*5.5-(b.vol>0?Math.abs(Math.sin(t*17+i))*.9:0);_tg.y=n.base.y+5.2+1.6*wi+Math.sin(t*3+n.ph)*.3;rt=6}else{_tg.y+=3*wi;_tg.x+=Math.sin(n.th)*2.6*wi+Math.sin(t*24+n.ph)*.25*wi;_tg.z-=1.5*wi;rt=5}}
+  else if(a.kind&&b.atk&&b.atk.t==='cone'){const wi=ease(clamp(a.w*1.3-i*.03,0,1)),ph=(i/7-.5)*b.atk.arc*.9;if(b.cone>0){_tg.set(n.base.x+Math.sin(ph)*8.5,n.base.y+1.6+Math.sin(t*6+n.ph)*.45,n.base.z+Math.cos(ph)*8.5+Math.sin(t*9+i)*.3);rt=9}else{_tg.x=n.base.x+Math.sin(ph)*3.5;_tg.y+=4.5*wi;_tg.z-=3.5*wi;rt=5}}
+  else if(a.kind){const wi=ease(clamp(a.w*1.4-i*.05,0,1));if(b.vol>0||(b.atk&&(b.atk.t==='volley'||b.atk.t==='beam'))){root.worldToLocal(TMP.set(P.pos.x,P.pos.y+2,P.pos.z));_d.subVectors(TMP,n.base).setY(0).normalize();_tg.x=n.base.x+_d.x*5.5+Math.sin(n.th)*2*wi;_tg.z=n.base.z+_d.z*5.5-(b.vol>0?Math.abs(Math.sin(t*17+i))*.9:0);_tg.y=n.base.y+5.2+1.6*wi+Math.sin(t*3+n.ph)*.3;rt=6}else{_tg.y+=3*wi;_tg.x+=Math.sin(n.th)*2.6*wi+Math.sin(t*24+n.ph)*.25*wi;_tg.z-=1.5*wi;rt=5}}
   n.tip.lerp(_tg,Math.min(1,dt*rt));_p1.copy(n.base);_p1.y+=6.5;_p1.addScaledVector(TMP.subVectors(n.tip,n.base),.25);
   for(let j=0;j<7;j++){const s=j/7,q1=(1-s)*(1-s),q2=2*s*(1-s),q3=s*s;n.sp[j].position.set(q1*n.base.x+q2*_p1.x+q3*n.tip.x,q1*n.base.y+q2*_p1.y+q3*n.tip.y,q1*n.base.z+q2*_p1.z+q3*n.tip.z);_d.set((_p1.x-n.base.x)*(1-s)+(n.tip.x-_p1.x)*s,(_p1.y-n.base.y)*(1-s)+(n.tip.y-_p1.y)*s,(_p1.z-n.base.z)*(1-s)+(n.tip.z-_p1.z)*s).normalize();n.sp[j].quaternion.setFromUnitVectors(_YU,_d)}
-  n.hd.position.copy(n.tip);_d.subVectors(n.tip,_p1).normalize();n.hd.quaternion.setFromUnitVectors(ZAX,_d);n.jw.rotation.x+=((L?(L.ph===0?.75:L.ph===1?.05:.3):a.kind&&a.kind!=='stun'?(a.kind==='slam'&&a.k>0?.1:.25+.55*ease(a.w)):.12+Math.sin(t*1.7+n.ph)*.1)-n.jw.rotation.x)*Math.min(1,dt*8)})}
+  n.hd.position.copy(n.tip);_d.subVectors(n.tip,_p1).normalize();n.hd.quaternion.setFromUnitVectors(ZAX,_d);n.jw.rotation.x+=((L?(L.ph===0?.75:L.ph===1?.05:.3):a.kind&&a.kind!=='stun'?(b.cone>0?.95:a.kind==='slam'&&a.k>0?.1:.25+.55*ease(a.w)):.12+Math.sin(t*1.7+n.ph)*.1)-n.jw.rotation.x)*Math.min(1,dt*8)})}
 
 /* ---------- spider ---------- */
 function buildSpider(b){const o=b.def,u=o.h/4.6,g=new T.Group(),root=new T.Group();root.scale.setScalar(u);g.add(root);const mB=std(o.c1,.5,.3,o.taran||o.ox?'fur':'chitin'),mA=std(o.c2,.55,.2,o.taran?'tiger':o.ox?'fur':'chitin'),mG=basic(o.glow),lr=o.taran?2:o.ox?2.5:1,bone=std(0xc8c0a0,.5);
@@ -1762,7 +1763,7 @@ function updPools(dt){for(let i=pools.length-1;i>=0;i--){const q=pools[i];q.t-=d
   q.m.material.opacity=.32*Math.min(1,q.t*2);const wind=q.el==='wind';if(d<70&&Math.random()<(wind?.9:.45)){const an=R(6.283),rr=Math.sqrt(Math.random())*q.r;emit(q.x+Math.cos(an)*rr,q.m.position.y+.2,q.z+Math.sin(an)*rr,1,{c:EC[q.el]||C.fire,sp:wind?2.5:.4,up:wind?9:2,life:wind?.8:.9,size:wind?.6:.4,g:wind?-4:-1.5})}
   q.tick-=dt;if(q.tick<=0){q.tick=.5;if(d<q.r+.3)hurt(q.dps*.5,q.x,q.z,wind?'knock':q.el,!wind)}
   if(q.t<=0){scene.remove(q.m);q.m.material.dispose();pools.splice(i,1)}}
- for(let i=tmps.length-1;i>=0;i--){const q=tmps[i];q.t-=dt;if(q.fol){if(q.fol.state!=='attack'&&q.grow!==0&&q.t0>.5)q.t=Math.min(q.t,0);q.m.position.x=q.fol.pos.x;q.m.position.z=q.fol.pos.z;q.m.rotation.y=q.fol.face-Math.PI/2;const u=1-Math.max(0,q.t)/q.t0;if(q.grow)q.m.scale.setScalar(q.rg*(.3+.7*u));else if(q.t0<.5)q.m.material.opacity=q.op*(1-u)}if(q.shrink){const k=Math.max(.02,q.t/.22);q.m.scale.x=q.sx*k;q.m.scale.y=q.sy*k}if(q.t<=0){scene.remove(q.m);q.m.material.dispose();tmps.splice(i,1)}}}
+ for(let i=tmps.length-1;i>=0;i--){const q=tmps[i];q.t-=dt;if(q.fol){if(q.fol.state!=='attack'&&(q.grow!==0||q.burn)&&q.t0>.5)q.t=Math.min(q.t,0);if(q.burn)q.m.material.opacity=q.op*(.7+.3*Math.sin(time*18));q.m.position.x=q.fol.pos.x;q.m.position.z=q.fol.pos.z;q.m.rotation.y=q.fol.face-Math.PI/2;const u=1-Math.max(0,q.t)/q.t0;if(q.grow)q.m.scale.setScalar(q.rg*(.3+.7*u));else if(q.t0<.5)q.m.material.opacity=q.op*(1-u)}if(q.shrink){const k=Math.max(.02,q.t/.22);q.m.scale.x=q.sx*k;q.m.scale.y=q.sy*k}if(q.t<=0){scene.remove(q.m);q.m.material.dispose();tmps.splice(i,1)}}}
 let GRAV=null;const GV={up:1.15,hold:.4,fall:.2,h:8};
 function updGrav(dt){const lift=t=>t<GV.up?GV.h*ease(t/GV.up):t<GV.up+GV.hold?GV.h+Math.sin((t-GV.up)*16)*.12:GV.h*(1-Math.pow((t-GV.up-GV.hold)/GV.fall,2)),T_=GV.up+GV.hold+GV.fall;
  if(GRAV){const q=GRAV;q.t+=dt;if(q.t<GV.up+GV.hold){for(let i=0;i<5;i++){const an=R(6.283),rr=Math.sqrt(Math.random())*q.r;emit(q.x+Math.cos(an)*rr,q.y+R(0,2),q.z+Math.sin(an)*rr,1,{c:Math.random()<.5?[.6,.25,1]:[.35,.3,.3],sp:.4,up:7,life:.9,size:R(.2,.5),g:-6})}shake=Math.max(shake,.12)}
@@ -2222,7 +2223,7 @@ function respawn(){if(P.rag)endRag(P);P.grav=null;GRAV=null;P.drown=0;P.vy=0;P.a
 /* ---------- boss AI ---------- */
 // sweeps of bosses and large foes cover a huge arc on the ground, far below the swinging arm: show the arc while it winds up and flash it on impact
 const swGeo=new Map(),swG=arc=>{const k=Math.round(arc*10);if(!swGeo.has(k))swGeo.set(k,new T.RingGeometry(.1,1,32,1,-arc/2,arc).rotateX(-Math.PI/2));return swGeo.get(k)};
-function sweepFx(b,a,t,op,col,grow){const rg=b.def.reach*(a.rr||1.15),m=new T.Mesh(swG(a.arc),zMat(col));m.material.opacity=op;m.scale.setScalar(rg*(grow?.3:1));m.position.set(b.pos.x,G(b.pos.x,b.pos.z)+.4,b.pos.z);m.rotation.y=b.face-Math.PI/2;m.layers.set(1);m.renderOrder=5;scene.add(m);tmps.push({m,t,t0:t,fol:b,rg,grow,op})}
+function sweepFx(b,a,t,op,col,grow,rgo){const rg=rgo||b.def.reach*(a.rr||1.15),m=new T.Mesh(swG(a.arc),zMat(col));m.material.opacity=op;m.scale.setScalar(rg*(grow?.3:1));m.position.set(b.pos.x,G(b.pos.x,b.pos.z)+.4,b.pos.z);m.rotation.y=b.face-Math.PI/2;m.layers.set(1);m.renderOrder=5;scene.add(m);tmps.push({m,t,t0:t,fol:b,rg,grow,op})}
 function startAttack(b,a,ch){if(!ch)b.chainN=a.chain||0;b.state='attack';b.atk=a;b.t=0;b.exec=false;b.zones.length=0;b.anim.w=b.anim.k=0;
  b.anim.kind={slam:'slam',sweep:'sweep',ring:'ring',charge:'charge',spin:'sweep',guard:'slam',leap:'ring',burrow:'ring'}[a.t]||'roar';
  const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,d=Math.hypot(dx,dz)||1,def=b.def;if(a.cd)b.cdm.set(a,b.time+a.cd);if(a.nm&&b.kind!=='mob'&&d<130)skillName(a.nm);
@@ -2231,6 +2232,7 @@ function startAttack(b,a,ch){if(!ch)b.chainN=a.chain||0;b.state='attack';b.atk=a
  if(a.t==='leap'){const mx=Math.min(d,a.max||40),x=b.pos.x+dx/d*mx,z=b.pos.z+dz/d*mx;b.lf=b.pos.clone();b.lt=new V3(x,0,z);addZone(x,z,a.r,a.w+a.dur,a.dmg*b.dm,'slam',a.el,a.pool)}
  if(a.t==='beam'){const n=a.n||1,base=Math.atan2(dx,dz),col=PC[a.el]||0xff5028;b.beamA=[];for(let i=0;i<n;i++){const an=base+(i-(n-1)/2)*(a.spread||0);b.beamA.push(an);const m=new T.Mesh(GB,zMat(col));m.material.opacity=.3;const cx=b.pos.x+Math.sin(an)*a.L/2,cz=b.pos.z+Math.cos(an)*a.L/2;m.scale.set(a.wd*2,.1,a.L);m.position.set(cx,G(cx,cz)+.5,cz);m.rotation.y=an;m.layers.set(1);m.renderOrder=5;scene.add(m);tmps.push({m,t:a.w})}sfx.cast()}
  if(a.t==='guard')b.guardT=a.w;
+ if(a.t==='cone'){const rg=a.range||def.reach*2;sweepFx(b,a,a.w,.15,0xc02410,1,rg);sweepFx(b,a,a.w,.06,0x8a1408,0,rg)}
  if(a.t==='sweep'&&(b.kind!=='mob'||b.def.h>=5)){sweepFx(b,a,a.w,.14,0xc02410,1);sweepFx(b,a,a.w,.07,0x8a1408,0)}
  if(a.t==='grav'){const y=G(b.pos.x,b.pos.z)+.35;for(const[geo,c,op]of[[ringGeo,0xa040e0,.45],[discGeo,0x5018b0,.2],[waveGeo,0xd02050,.3]]){const m=new T.Mesh(geo,zMat(c));m.material.opacity=op;m.scale.setScalar(geo===waveGeo?a.r*.5:a.r);m.position.set(b.pos.x,y,b.pos.z);m.layers.set(1);m.renderOrder=5;scene.add(m);tmps.push({m,t:a.w+1.75})}sfx.grav(a.w)}
  if(a.t==='volley'||a.t==='cone'||a.t==='summon'||a.t==='pull')sfx.cast();if(d<120&&(a.t==='ring'||a.t==='charge'||a.t==='leap'||a.t==='spin'))b.kind==='mob'?tone(R(150,230),70,.3,'sawtooth',.08):sfx.roar(clamp(30/(d+20),.1,.7))}
@@ -2243,7 +2245,7 @@ function execAttack(b,a){const dx=P.pos.x-b.pos.x,dz=P.pos.z-b.pos.z,d=Math.hypo
  if(a.t==='ring'){const m=new T.Mesh(waveGeo,zMat(PC[a.el]||0xff5028));m.position.set(b.pos.x,G(b.pos.x,b.pos.z)+.5,b.pos.z);m.renderOrder=5;m.layers.set(1);scene.add(m);rings.push({m,x:b.pos.x,z:b.pos.z,r:def.reach*.25,sp:a.sp,max:def.reach*2.6+(b.kind==='mob'?6:18),dmg:a.dmg*b.dm,hit:false,el:a.el});boom(b.pos.x,G(b.pos.x,b.pos.z),b.pos.z,def.h*.3,'slam')}
  if(a.t==='volley'){b.vol=a.n;b.volT=0}
  if(a.t==='charge'){b.charging=a.dur;b.chargeHit=false}
- if(a.t==='cone'){b.cone=a.dur;b.coneT=0}
+ if(a.t==='cone'){b.cone=a.dur;b.coneT=0;const rg=a.range||def.reach*2,hx=EC[a.el]?(a.el==='ice'?0x60c0ff:a.el==='poison'?0x70d040:a.el==='curse'?0xa040ff:0xff5a18):0xff5a18;sweepFx(b,a,a.dur,.26,hx,0,rg);tmps[tmps.length-1].burn=1;sfx.roar(.3)}
  if(a.t==='leap'){b.leap=a.dur}
  if(a.t==='burrow'){b.under=a.dur;emit(b.pos.x,G(b.pos.x,b.pos.z)+.5,b.pos.z,50,{c:C.dust,sp:6,up:5,life:1.2,size:def.h*.12,g:8})}
  if(a.t==='spin'){b.spinT=a.dur;b.spinTick=0}
@@ -2275,7 +2277,12 @@ function updBoss(b,dt){b.time+=dt;const def=b.def,a=b.anim;if(b.guardT>0)b.guard
     if(!b.chargeHit)for(const s of b.hs){if(s.r>0&&Math.hypot(s.p.x-P.pos.x,s.p.z-P.pos.z)<s.r+1&&Math.abs(s.p.y-P.pos.y-1)<s.r+2){b.chargeHit=true;hurt(at.dmg*b.dm,b.pos.x,b.pos.z,at.knock?'knock':at.el);break}}
     if(at.selfD&&(b.chargeHit||b.charging<=0)){boom(b.pos.x,G(b.pos.x,b.pos.z)+1,b.pos.z,2.5,'fire');if(!b.chargeHit&&dist<3.2)hurt(at.dmg*b.dm,b.pos.x,b.pos.z,'fire');hitBoss(b,1e9,b.hs[0].p,false,true);return}}
    if(b.cone>0){b.cone-=dt;turn=def.turn*.5;const rg=at.range||def.reach*2,col=EC[at.el]||C.fire;b.muzzle(TMP);const gx=b.pos.x+Math.sin(b.face)*rg*.6,gz=b.pos.z+Math.cos(b.face)*rg*.6,gy=G(gx,gz)+1;
-    if(b.near)for(let i=0;i<4;i++){const an=b.face+R(-.5,.5)*at.arc,v=rg*1.9;emit(TMP.x,TMP.y,TMP.z,1,{c:col,life:.62,size:.5+rg*.03,g:0});const j=((pI-1+PN)%PN)*3;pa.v[j]=Math.sin(an)*v;pa.v[j+1]=(gy-TMP.y)/.62;pa.v[j+2]=Math.cos(an)*v}
+    if(b.near){// a real stream: every living head (or the single muzzle) pours fire down onto the ground inside the cone, and the ground itself burns
+     const hs=b.necks?b.necks.filter(n=>!n.dead):null,m=hs?hs.length:0,N=hs?m*3:10;
+     for(let i=0;i<N;i++){if(hs)hs[i%m].hd.getWorldPosition(TMP);else b.muzzle(TMP);const an=b.face+(hs?((i%m)/Math.max(1,m-1)-.5)*at.arc*.9+R(-.14,.14):R(-.5,.5)*at.arc),rr=rg*R(.45,1),tx=b.pos.x+Math.sin(an)*rr,tz=b.pos.z+Math.cos(an)*rr,ty=G(tx,tz)+.6,L=R(.42,.62);
+      emit(TMP.x,TMP.y,TMP.z,1,{c:Math.random()<.3?[1,.9,.5]:col,life:L,size:1.8+rg*.07+R(1.2),g:0});const j=((pI-1+PN)%PN)*3;pa.v[j]=(tx-TMP.x)/L;pa.v[j+1]=(ty-TMP.y)/L;pa.v[j+2]=(tz-TMP.z)/L}
+     for(let i=0;i<12;i++){const an=b.face+R(-.5,.5)*at.arc,rr=Math.sqrt(Math.random())*rg,x=b.pos.x+Math.sin(an)*rr,z=b.pos.z+Math.cos(an)*rr;emit(x,G(x,z)+.3,z,1,{c:Math.random()<.25?[1,.85,.4]:col,sp:.8,up:5,life:.6,size:1.8+R(1.4),g:-4})}
+     if(Math.random()<dt*9)nz(.25,500,1800,.9,.07)}
     b.coneT-=dt;if(b.coneT<=0){b.coneT=.3;if(dist<rg&&Math.abs(angDiff(b.face,toP))<at.arc/2&&hurt(at.dmg*b.dm,b.pos.x,b.pos.z,at.el,true)&&at.push&&!P.rag){P.pos.x+=dx/dist*at.push;P.pos.z+=dz/dist*at.push}
      if(at.pool&&Math.random()<.45){const an=b.face+R(-.5,.5)*at.arc,rr=R(.35,1)*rg;addPool(b.pos.x+Math.sin(an)*rr,b.pos.z+Math.cos(an)*rr,1.8+rg*.06,at.pool)}}}
    if(b.leap>0){b.leap-=dt;const f=1-Math.max(0,b.leap)/at.dur;b.pos.x=lerp(b.lf.x,b.lt.x,f);b.pos.z=lerp(b.lf.z,b.lt.z,f);b.jy=Math.sin(f*Math.PI)*(at.hgt||def.h*.8);if(b.leap<=0)b.jy=0}
