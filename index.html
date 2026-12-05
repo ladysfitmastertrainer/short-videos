@@ -113,7 +113,7 @@ button:disabled{opacity:.3}
 .touch #prompt{bottom:auto;top:30%;font-size:16px;padding:10px 22px;border:0;border-radius:24px;background:rgba(10,10,18,.6);box-shadow:inset 0 0 0 1.5px rgba(255,207,122,.8),0 0 18px rgba(255,207,122,.3)}
 .touch #boss{bottom:auto;top:52px;width:min(56vw,640px)}
 .touch #bn{font-size:15px}
-#compass .m{background:#e08a20;box-shadow:0 0 6px #e08a20}
+#compass .m{background:#e08a20;box-shadow:0 0 6px #e08a20} #compass .m.u{background:#e4f6ff;box-shadow:0 0 9px #9fdcff;width:12px;height:12px;top:2px;animation:umk 1.2s ease-in-out infinite alternate} @keyframes umk{from{opacity:.45}to{opacity:1}}
 #dexb{position:absolute;right:16px;top:64px;padding:3px 10px;font-size:14px;border:1px solid rgba(232,220,200,.4);background:rgba(0,0,0,.5);pointer-events:auto;cursor:pointer}
 #dex{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,560px);max-height:90vh;padding:16px;background:rgba(6,5,8,.95);border:1px solid rgba(232,220,200,.4);display:none;pointer-events:auto;flex-direction:column}
 #dex h3{margin:0;font-size:24px;font-weight:500;letter-spacing:.08em;text-align:center}
@@ -244,6 +244,7 @@ button:disabled{opacity:.3}
   </div>
   <div class="sub" id="pset"><h3>CÀI ĐẶT</h3>
     <div class="lbl">Đồ họa</div><div class="row"><button class="q" id="qL">Nhẹ</button><button class="q" id="qH">Cao</button><button class="q" id="qM">Tối đa</button></div>
+    <div class="lbl">Độ sáng</div><div class="row"><button class="q" id="b0">Gốc</button><button class="q" id="b1">Sáng</button><button class="q" id="b2">Rất sáng</button></div>
     <div class="lbl">Hiệu ứng</div><div class="row"><button class="q" id="qP">Nét sơn dầu</button></div>
     <div class="hintt">Máy bị giật thì chọn đồ họa Nhẹ và tắt Nét sơn dầu.</div>
     <button class="mb bk" data-back>QUAY LẠI</button></div>
@@ -266,7 +267,7 @@ $('keys').innerHTML=MOBILE
  ?'<b>Di chuyển:</b> cần điều khiển bên trái (đẩy nhẹ là đi bộ, đẩy hết cỡ là chạy); nút mũi tên kép bật chạy nhanh (tốn thể lực).<br><b>Góc nhìn:</b> vuốt nửa phải màn hình.<br><b>Nút bên phải:</b> Chém · Mạnh · Lướt né · Nhảy · Hồi máu · Khóa mục tiêu · Phép.<br><b>Quái khuỵu xuống:</b> chém vào điểm sáng để ra đòn kết liễu.<br><b>Miếu thờ:</b> hồi máu, lưu game, dịch chuyển.'
  :'<b>Di chuyển:</b> WASD đi bộ · Shift chạy · giữ V chạy nhanh (tốn thể lực) · Z nhảy · Space lướt né<br><b>Góc nhìn:</b> chuột hoặc phím mũi tên · Q khóa mục tiêu<br><b>Chiến đấu:</b> chuột trái đánh chuỗi · chuột phải / F đòn mạnh · chém khi đang chạy để ra đòn lướt · R uống linh dược · C dùng phép · X đổi phép<br><b>Khác:</b> E tương tác (miếu, thợ rèn, thần) · I túi đồ · B sổ yêu quái · M tắt/bật âm thanh · Esc thoát';
 {const su=()=>document.documentElement.style.setProperty('--u',(window.visualViewport?visualViewport.height:innerHeight)/100+'px');su();addEventListener('resize',su);if(window.visualViewport)visualViewport.addEventListener('resize',su)}
-function setQ(q,keep){HI=q>0;MAXQ=q>1;['qL','qH','qM'].forEach((id,i)=>$(id).classList.toggle('on',i===q));if(keep)try{localStorage.setItem('hn_q',q)}catch(e){}}
+function setQ(q,keep){HI=q>0;MAXQ=q>1;['qL','qH','qM'].forEach((id,i)=>$(id).classList.toggle('on',i===q));window.HNBRI=+(localStorage.getItem('hn_bri')??1);['b0','b1','b2'].forEach((id,i)=>{$(id).classList.toggle('on',i===window.HNBRI);$(id).onclick=()=>{window.HNBRI=i;try{localStorage.setItem('hn_bri',i)}catch(e){}['b0','b1','b2'].forEach((d,j)=>$(d).classList.toggle('on',j===i))}});if(keep)try{localStorage.setItem('hn_q',q)}catch(e){}}
 {let q0=HI?1:0;try{const v=localStorage.getItem('hn_q');if(v!==null)q0=clampQ(+v)}catch(e){}setQ(q0)}function clampQ(v){return v===2?2:v===1?1:0}
 $('qM').onclick=()=>setQ(2,1);$('qH').onclick=()=>setQ(1,1);$('qL').onclick=()=>setQ(0,1);
 let PAINT=true;try{const v=localStorage.getItem('hn_paint');if(v!==null)PAINT=v==='1'}catch(e){}
@@ -312,7 +313,7 @@ function Hb(x,z){let h=0;for(let i=0;i<6;i++){const w=WAVES[i];h+=w[2]*Math.sin(
 const REG=[
 {id:'oni',name:'Bách Túc Hỏa Đảo',R:62,ib:.92,h0:-8,ru:0,lin:0,A:7,rr:44,rw:7,gate:1,ar:32,col:[.034,.02,.018],gs:0,gt:[1,1,1],fog:[.1,.03,.018],fd:1.1,amb:1.05,pt:[1,.45,.1,-1.6,1.3]},
 {id:'bone',name:'Cốt Nguyên',R:66,ib:.75,h0:3,ru:.15,lin:0,A:0,ar:40,col:[.1,.096,.088],gs:.3,gt:[2.4,1.7,1.1],fog:[.075,.08,.085],fd:1.35,amb:1,pt:[.5,.5,.52,.5,1]},
-{id:'cave',name:'Đại Giang Quỷ Động',R:68,ib:.93,h0:4,ru:0,lin:0,A:18,rr:50,rw:10,gate:1,ar:34,col:[.036,.038,.048],gs:0,gt:[1,1,1],fog:[.008,.03,.036],fd:1.5,amb:.42,pt:[.2,.9,.8,.15,.9]},
+{id:'cave',name:'Đại Giang Quỷ Động',R:68,ib:.93,h0:4,ru:0,lin:0,A:18,rr:50,rw:10,gate:1,ar:34,col:[.036,.038,.048],gs:0,gt:[1,1,1],fog:[.008,.03,.036],fd:1.5,amb:.72,pt:[.2,.9,.8,.15,.9]},
 {id:'web',name:'Rừng Tơ Nhện',R:66,ib:.7,h0:4,ru:.3,lin:0,A:0,ar:38,col:[.034,.026,.044],gs:.5,gt:[.7,.6,1.1],fog:[.05,.03,.07],fd:1.6,amb:.7,pt:[.8,.8,.9,.25,.8]},
 {id:'peak',name:'Thiên Cẩu Phong',R:72,ib:.45,h0:10,ru:0,lin:0,A:0,ar:22,col:[.062,.064,.052],gs:.7,gt:[1.15,1.1,.8],fog:[.05,.06,.09],fd:.6,amb:1.1,pt:null},
 {id:'moor',name:'Lôi Nguyên',R:66,ib:.7,h0:1,ru:.5,lin:0,A:0,ar:32,col:[.04,.05,.058],gs:1.15,gt:[.8,1,1.25],fog:[.03,.045,.085],fd:1.2,amb:.9,pt:null},
@@ -346,7 +347,7 @@ const hemi=new T.HemisphereLight(0x4a5590,0x120a0c,.75);scene.add(hemi);
 const MOON=new V3(-.42,.27,.8).normalize();
 const moon=new T.DirectionalLight(0xd9b8c4,1.25);moon.castShadow=true;const SM=MAXQ?4096:HI?2048:1024;moon.shadow.mapSize.set(SM,SM);
 Object.assign(moon.shadow.camera,{left:-55,right:55,top:55,bottom:-55,near:1,far:320});moon.shadow.bias=-.0006;moon.shadow.normalBias=.06;scene.add(moon,moon.target);
-const pLight=new T.PointLight(0x9aa6ff,.6,18,2);scene.add(pLight);
+const pLight=new T.PointLight(0xb8bcff,.6,24,1.6);scene.add(pLight);
 const shLight=new T.PointLight(0x9fd0ff,1.6,26,2);scene.add(shLight);
 const lanLights=[];for(let i=0;i<(HI?3:1);i++){const l=new T.PointLight(0xff9040,1.7,24,2);scene.add(l);lanLights.push(l)}
 const fxLight=new T.PointLight(0xffffff,0,90,2);scene.add(fxLight);
@@ -358,7 +359,7 @@ const PV='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.
 const pm=(fs,u)=>new T.ShaderMaterial({vertexShader:PV,fragmentShader:fs,uniforms:u,depthTest:false,depthWrite:false});
 const mBright=pm('uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,.9,l),1.);}',{t:{value:null}});
 const mBlur=pm('uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d).rgb+texture2D(t,vUv-d).rgb)*.1945;c+=(texture2D(t,vUv+d*2.).rgb+texture2D(t,vUv-d*2.).rgb)*.1216;c+=(texture2D(t,vUv+d*3.).rgb+texture2D(t,vUv-d*3.).rgb)*.054;c+=(texture2D(t,vUv+d*4.).rgb+texture2D(t,vUv-d*4.).rgb)*.0162;gl_FragColor=vec4(c,1.);}',{t:{value:null},d:{value:new T.Vector2()}});
-const mComp=pm(`uniform sampler2D tC,tB1,tB2,tN;uniform float uT,uDmg,uFade,uLow,uSr,uSa,uSunA,uAO,uProj,uAsp,uPaint,uRain,uGSat,uGC,uHaze;uniform vec3 uSunC,uGS,uGH,uFogC;uniform vec2 uRes,uSc,uSun,uTx;varying vec2 vUv;
+const mComp=pm(`uniform sampler2D tC,tB1,tB2,tN;uniform float uT,uDmg,uFade,uLow,uSr,uSa,uSunA,uAO,uProj,uAsp,uPaint,uRain,uGSat,uGC,uHaze,uGam,uLft;uniform vec3 uSunC,uGS,uGH,uFogC;uniform vec2 uRes,uSc,uSun,uTx;varying vec2 vUv;
 float hh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=vUv;vec2 dv=uv-uSc;dv.x*=uRes.x/uRes.y;float dd=length(dv);float wv=exp(-pow((dd-uSr)*11.,2.))*uSa;vec2 dn=normalize(dv+1e-5);uv+=dn*wv*.03;
 vec2 c=uv-.5;float r2=dot(c,c);vec2 o=c*r2*(.014+uDmg*.06)+dn*wv*.012;
@@ -378,14 +379,15 @@ col+=texture2D(tB1,uv).rgb*.5+texture2D(tB2,uv).rgb*.7;
 vec3 gr=vec3(0.);for(int i=1;i<=12;i++){gr+=texture2D(tB2,mix(uv,uSun,float(i)*.065)).rgb;}col+=gr*.075*uSunA*uSunC;
 float l=dot(col,vec3(.299,.587,.114)),mxc=max(col.r,max(col.g,col.b));col=mix(vec3(l),col,mix(uGSat,1.08,smoothstep(.5,.95,mxc))*(1.-uLow*.5));
 col*=mix(uGS,uGH,smoothstep(0.,.6,l));{vec3 cc=clamp(col,0.,1.);col=mix(col,cc*cc*(3.-2.*cc),uGC);}
-float vg=smoothstep(.95,.25,sqrt(r2)*1.3);col*=mix(.2,1.,vg);
+col=pow(max(col,0.),vec3(uGam))+uLft*vec3(.8,.85,1.);
+float vg=smoothstep(.95,.25,sqrt(r2)*1.3);col*=mix(.2+uLft*14.,1.,vg);
 col+=vec3(.55,0.,0.)*uDmg*(1.15-vg);
 col*=.93+.07*hh(floor(vUv*uRes/2.5));col+=(hh(vUv*uRes+uT*61.)-.5)*.022*(1.-.6*uPaint);
 if(uPaint>0.){vec2 cp=vUv*uRes*(620./uRes.y);float wv=sin(cp.x*1.571)*sin(cp.y*1.571),th=hh(floor(cp*.5))-.5,br=hh(floor(vec2(cp.x*.05+cp.y*.03,cp.y*.35)))-.5;col*=1.+uPaint*(wv*.05+th*.05+br*.035);}
 if(uRain>0.){float ra=0.;for(int i=0;i<3;i++){float fi=float(i),sc=26.+17.*fi;vec2 q=vUv*vec2(uAsp,1.);q.x+=q.y*(.17+.03*fi);q*=vec2(sc,sc*.085);q.y+=uT*(3.+fi*1.1)+fi*7.3;vec2 id=floor(q),f=fract(q);
  ra+=step(1.-.55*uRain,hh(id+fi*17.))*smoothstep(.1,0.,abs(f.x-.5-(hh(id+3.1)-.5)*.7))*smoothstep(0.,.25,f.y)*smoothstep(1.,.6,f.y)*(.9-.25*fi);}
  col=col*(1.-.1*uRain)+vec3(.46,.52,.66)*ra*.13;}
-gl_FragColor=vec4(col*(1.-uFade),1.);}`,{tC:{value:null},tB1:{value:null},tB2:{value:null},uT:{value:0},uDmg:{value:0},uFade:{value:1},uLow:{value:0},uRes:{value:new T.Vector2()},uSc:{value:new T.Vector2(.5,.5)},uSun:{value:new T.Vector2(.5,.5)},uSr:{value:9},uSa:{value:0},uSunA:{value:0},uSunC:{value:new T.Vector3(1,.55,.45)},tN:{value:null},uTx:{value:new T.Vector2()},uAO:{value:0},uProj:{value:1},uAsp:{value:1},uPaint:{value:0},uRain:{value:0},uGSat:{value:.72},uGC:{value:.35},uHaze:{value:.5},uGS:{value:new T.Vector3(.86,.95,1.16)},uGH:{value:new T.Vector3(1.06,1,.93)},uFogC:{value:new T.Vector3(.04,.034,.05)}});
+gl_FragColor=vec4(col*(1.-uFade),1.);}`,{tC:{value:null},tB1:{value:null},tB2:{value:null},uT:{value:0},uDmg:{value:0},uFade:{value:1},uLow:{value:0},uRes:{value:new T.Vector2()},uSc:{value:new T.Vector2(.5,.5)},uSun:{value:new T.Vector2(.5,.5)},uSr:{value:9},uSa:{value:0},uSunA:{value:0},uSunC:{value:new T.Vector3(1,.55,.45)},tN:{value:null},uTx:{value:new T.Vector2()},uAO:{value:0},uProj:{value:1},uAsp:{value:1},uPaint:{value:0},uRain:{value:0},uGam:{value:1},uLft:{value:0},uGSat:{value:.72},uGC:{value:.35},uHaze:{value:.5},uGS:{value:new T.Vector3(.86,.95,1.16)},uGH:{value:new T.Vector3(1.06,1,.93)},uFogC:{value:new T.Vector3(.04,.034,.05)}});
 const mKuw=pm(`#define R ${MAXQ?4:HI?3:2}
 uniform sampler2D t;uniform vec2 px;varying vec2 vUv;
 void main(){vec3 m0=vec3(0.),m1=vec3(0.),m2=vec3(0.),m3=vec3(0.),s0=vec3(0.),s1=vec3(0.),s2=vec3(0.),s3=vec3(0.);
@@ -1683,6 +1685,7 @@ function buildUmi(b){const o=b.def,u=o.h/10,g=new T.Group(),root=new T.Group();r
   for(let i=0;i<2;i++)sh[i].rotation.z=(i?1:-1)*1.0;g.updateMatrixWorld(true);sculpt(root,[body,sh[0],el[0],sh[1],el[1]],pr,[mB],1,{h:.32,sig:1,uv:.2,bs:[0,-6,0,22]});skinBind(g);for(let i=0;i<2;i++)sh[i].rotation.z=(i?1:-1)*.5;g.updateMatrixWorld(true)}return g}
 function updUmi(b,dt){const r=b.rig,a=b.anim,w=ease(a.w),k=a.k,rt=Math.min(1,dt*(k>0?14:5));const up=b.aggro||b.state==='attack'||b.stunT>0||!b.alive?1:0;const pr=b.rise;b.rise+=(up-b.rise)*Math.min(1,dt*.9);
  if(up&&pr<.05&&b.near){sfx.roar(.6);boom(b.pos.x,WATER,b.pos.z,8,'slam')}
+ if(!b.beam){b.beam=new T.Mesh(GC,new T.MeshBasicMaterial({color:0xcfeaff,transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false,fog:false}));b.beam.layers.set(1);b.beam.scale.set(1.8,520,1.8);b.beam.position.set(b.pos.x,WATER+260,b.pos.z);scene.add(b.beam)}b.beam.visible=b.alive&&b.rise<.3;b.beam.material.opacity=.22+.1*Math.sin(b.time*1.3); // a pale pillar of light stands over the lake while he sleeps
  if(b.alive&&b.rise<.2){b.wsT=(b.wsT||0)-dt;if(b.wsT<=0&&Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z)<230){b.wsT=.12;const an=R(6.283),rr=R(0,5);emit(b.pos.x+Math.cos(an)*rr,WATER+R(0,.5),b.pos.z+Math.sin(an)*rr,1,{c:[.75,.95,1.3],sp:.4,up:R(2,5),life:R(1.5,3),size:R(.5,1.1),g:-1.5})}} // will-o'-wisps drift up from the black water where he sleeps, so the lake can be found
  r.body.position.y=lerp(-11,a.kind==='stun'?-3:0,b.rise)+Math.sin(b.time*.9)*.25;let sx=[.15,.15],ex=[-.5,-.5];
  if(a.kind==='slam'){sx[0]=k>0?lerp(-2.9,-1.2,k):-2.9*w;ex[0]=0;sx[1]=k>0?lerp(-2.6,-1.25,k):-2.6*w;ex[1]=0}else if(a.kind==='ring'){sx=k>0?[-1.2,-1.2]:[-3*w,-3*w];ex=[0,0]}else if(a.kind==='roar'){sx=[-1.4*w,-1.4*w]}
@@ -1861,7 +1864,7 @@ function showEnd(){const mk=MOBS.reduce((a,m)=>a+(kills[m.id]||0),0),mn=minis.fi
  $('endst').innerHTML=r('Thời gian',fmtT(STAT.time))+r('Số lần ngã xuống',STAT.deaths)+r('Đại yêu đã trấn yểm','10/10 + Ma Vương')+r('Yêu tướng đã diệt',mn+'/'+minis.length)+r('Tiểu yêu đã diệt',mk)+r('Vòng chơi',NG+1);$('endng').textContent='Vòng chơi mới +'+(NG+1)+' (khó hơn)';panel('endp',true)}
 function newGamePlus(){persist();try{const sv=JSON.parse(localStorage.getItem(SAVE))||{};sv.ng=(sv.ng|0)+1;sv.dead=[];sv.mdead=[];sv.fin=0;sv.shrine=0;localStorage.setItem(SAVE,JSON.stringify(sv))}catch(e){}(window.__ns=1,location.reload())}
 $('endstay').onclick=()=>panel('endp',false);$('endng').onclick=newGamePlus;
-const GRD={_:[.72,.86,.95,1.16,1.06,1,.93,.35,.5],oni:[.82,.98,.9,.92,1.18,.95,.78,.5,.45],bone:[.38,.95,.97,1.02,1.04,1.02,.96,.45,.55],cave:[.6,.82,1,1.08,.97,1.06,1.04,.38,.25],web:[.55,.95,.88,1.12,1.05,.98,1.08,.45,.5],peak:[.62,.92,.96,1.08,1.1,1.02,.88,.4,.55],moor:[.5,.85,.95,1.18,.98,1.04,1.12,.5,.55],swamp:[.6,.9,1.04,.92,1.04,1.1,.88,.32,.6],snow:[.42,.9,.97,1.14,1,1.02,1.06,.3,.6],giant:[.55,1,.95,.9,1.1,1,.86,.45,.5],castle:[.5,.96,.9,.96,1.1,.96,.9,.5,.5],fin:[.75,1.05,.85,.85,1.2,.92,.85,.55,.45]},gCur=GRD._.slice();let ART=localStorage.getItem('hn_art')!=='0';
+const GRD={_:[.72,.86,.95,1.16,1.06,1,.93,.35,.5,0.9],oni:[.82,.98,.9,.92,1.18,.95,.78,.5,.45,0.9],bone:[.38,.95,.97,1.02,1.04,1.02,.96,.45,.55,0.88],cave:[.6,.82,1,1.08,.97,1.06,1.04,.38,.25,0.56],web:[.55,.95,.88,1.12,1.05,.98,1.08,.45,.5,0.72],peak:[.62,.92,.96,1.08,1.1,1.02,.88,.4,.55,0.9],moor:[.5,.85,.95,1.18,.98,1.04,1.12,.5,.55,0.86],swamp:[.6,.9,1.04,.92,1.04,1.1,.88,.32,.6,0.74],snow:[.42,.9,.97,1.14,1,1.02,1.06,.3,.6,0.94],giant:[.55,1,.95,.9,1.1,1,.86,.45,.5,0.86],castle:[.5,.96,.9,.96,1.1,.96,.9,.5,.5,0.8],fin:[.75,1.05,.85,.85,1.2,.92,.85,.55,.45,0.88]},gCur=GRD._.slice();let ART=localStorage.getItem('hn_art')!=='0';
 let regCur=null,regW=0,regAmb=1,regSeen=null,petY=0,petM=0,hzT=0,hzZ=6,gust=0,gustA=0;const hzTip={};
 function updPlats(dt){const on=P.plat;if(on){if(on.ice)P.onIce=1;if(on.web)P.slowT=Math.max(P.slowT,.4)}
  for(const p of DYN){if(Math.abs(p.x0-P.pos.x)>90||Math.abs(p.z0-P.pos.z)>90)continue;const mine=on===p,t=time;
@@ -2556,7 +2559,7 @@ function updCam(dt){let dist=6.4,ly=0;
 
 /* ---------- HUD ---------- */
 const hpI=$('hp').firstChild,stI=$('st').firstChild,kiI=$('ki').firstChild,bossEl=$('boss'),bbI=$('bb').firstChild,cmp=$('compass'),marks=[];
-bosses.forEach(b=>{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,b})});minis.forEach(b=>{const s=document.createElement('span');s.className='m';cmp.appendChild(s);marks.push({s,b})});POIS.forEach(o=>{const s=document.createElement('span');s.className='p';cmp.appendChild(s);marks.push({s,poi:o})});shrines.forEach(sh=>{const s=document.createElement('span');s.className='s';cmp.appendChild(s);marks.push({s,sh})});{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,sh:[FA.x,FA.z],fin:1})}
+bosses.forEach(b=>{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,b})});minis.forEach(b=>{const s=document.createElement('span');s.className=b.def.type==='umi'?'m u':'m';cmp.appendChild(s);marks.push({s,b})});POIS.forEach(o=>{const s=document.createElement('span');s.className='p';cmp.appendChild(s);marks.push({s,poi:o})});shrines.forEach(sh=>{const s=document.createElement('span');s.className='s';cmp.appendChild(s);marks.push({s,sh})});{const s=document.createElement('span');s.className='b';cmp.appendChild(s);marks.push({s,sh:[FA.x,FA.z],fin:1})}
 let curBoss=null,nearShrine=-1,nearSmith=-1,nearKami=-1;
 /* ---------- Kusanagi: three map fragments, the Suitengū seal, its drowned guardian ---------- */
 const KQV=['Mảnh thứ nhất, lấy từ đuôi Bát Kỳ Đại Xà: "Kiếm sinh từ đuôi rắn, kiếm về với biển. Đất nâng đỡ muôn vật…"','Mảnh thứ hai, vớt từ bụng Hải Tăng: "…nước chảy trên đất, lửa cháy trên nước…"','Mảnh thứ ba, từ tay vong hồn nhà Bình: "…gió thổi trên lửa, hư không trùm lên tất cả. Thắp đèn theo thứ tự của tháp Ngũ Luân (五輪塔) tại Thủy Thiên Cung."'],KQE=[['地','Địa',0xc8a060],['水','Thủy',0x60b0ff],['火','Hỏa',0xff6a20],['風','Phong',0x90ffb0],['空','Không',0xe0d0ff]];
@@ -2590,7 +2593,7 @@ function updKusa(dt){const q=INV.kq,d=Math.hypot(P.pos.x-KQ.x,P.pos.z-KQ.z),n=q.
 function updHUD(){hpI.style.width=Math.min(100,P.hp/maxHp()*100)+'%';$('hp').style.width=Math.min(46,22+P.vig*2.5)+'vw';stI.style.width=P.st/maxSt()*100+'%';$('fn').textContent=P.flasks;$('sn').textContent=P.souls;$('kc').textContent='Yêu ma '+bosses.filter(b=>!b.alive).length+'/10'+(FIN===3?' · Bình minh':FIN?' · Ma Vương':'')+(NG?' · Vòng '+(NG+1):'');
  let nb=null,nd=1e9;for(const b of foes)if(b.alive&&b.aggro&&b.kind!=='mob'){const d=Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z);if(d<nd){nd=d;nb=b}}if(lock&&lock.alive)nb=lock;
  if(nb!==curBoss){curBoss=nb;if(nb)$('bn').innerHTML=nb.def.name+'<em>'+nb.def.kan+'</em>'}bossEl.classList.toggle('on',!!nb);if(nb)bbI.style.width=nb.hp/nb.maxHp*100+'%';
- for(const m of marks){const x=m.poi?m.poi.x:m.b?m.b.pos.x:m.sh[0],z=m.poi?m.poi.z:m.b?m.b.pos.z:m.sh[1];if((m.b&&!m.b.alive)||(m.poi&&!m.poi.found)||(m.fin&&FIN!==1&&FIN!==2)){m.s.style.display='none';continue}const rel=angDiff(camYaw,Math.atan2(x-P.pos.x,z-P.pos.z));if(Math.abs(rel)>1.5){m.s.style.display='none'}else{m.s.style.display='';m.s.style.left=50-rel/1.5*50+'%';m.s.style.opacity=m.b?1:.7;if(m.b)m.s.classList.toggle('gd',m.b===guideB)}}
+ for(const m of marks){const x=m.poi?m.poi.x:m.b?m.b.pos.x:m.sh[0],z=m.poi?m.poi.z:m.b?m.b.pos.z:m.sh[1];if((m.b&&!m.b.alive)||(m.poi&&!m.poi.found)||(m.fin&&FIN!==1&&FIN!==2)){m.s.style.display='none';continue}const rel=angDiff(camYaw,Math.atan2(x-P.pos.x,z-P.pos.z));if(Math.abs(rel)>1.5){m.s.style.display='none'}else{m.s.style.display='';m.s.style.left=50-rel/1.5*50+'%';m.s.style.opacity=m.b&&m.b.def.type==='umi'?'':m.b?1:.7;if(m.b)m.s.classList.toggle('gd',m.b===guideB)}}
  nearShrine=-1;shrines.forEach((s,i)=>{if(Math.hypot(s[0]-P.pos.x,s[1]-P.pos.z)<4.5)nearShrine=i});const pr=$('prompt');
  nearSmith=nearKami=-1;SMITHS.forEach((S,i)=>{if(Math.hypot(P.pos.x-S.x,P.pos.z-S.z)<4.8)nearSmith=i});KAMI.forEach((K,i)=>{if(Math.hypot(P.pos.x-K.x,P.pos.z-K.z)<5.5)nearKami=i});const ok=P.alive&&!paused,tp=t=>(MOBILE?'Chạm để ':'E — ')+t;
  if(ripAvail&&ok){pr.style.display='block';pr.textContent=MOBILE?'Chém để KẾT LIỄU':'Chuột trái — KẾT LIỄU'}else if(nearShrine>=0&&ok&&!curBoss){pr.style.display='block';pr.textContent=tp('nghỉ tại '+SHN[nearShrine])}else if(nearSmith>=0&&ok){pr.style.display='block';pr.textContent=tp('gặp thợ rèn — '+SMITHS[nearSmith].name)}else if(nearKami>=0&&ok){pr.style.display='block';pr.textContent=tp('cầu nguyện trước '+KAMI[nearKami].n)}else if(nearLan>=0&&ok){pr.style.display='block';pr.textContent=tp(KQ.tx)}else if(nearNpc>=0&&ok){pr.style.display='block';pr.textContent=tp('trò chuyện với '+NPCS[nearNpc].name)}else pr.style.display='none';
@@ -2657,8 +2660,8 @@ function step(dt,nr){now+=dt;time+=dt;
    if(rg&&w>.75&&regSeen!==rg&&!paused){regSeen=rg;const bb=bosses[rg.i];banner(rg.name,bb&&bb.alive?'Lãnh địa của '+bb.def.name:'Vùng đất đã yên',0,3.5)}else if(!rg&&regW<.05)regSeen=null}
   scene.fog.color.copy(FOGC);
   {// colour script: every land keeps to one narrow, muted palette; only what glows keeps its colour. [sat, shadow rgb, highlight rgb, contrast, haze]
-   const tg=FIN===2?GRD.fin:GRD._,rg=FIN!==2&&regCur&&regW>.002?GRD[regCur.id]:null,k=Math.min(1,dt*1.4),u=mComp.uniforms;for(let i=0;i<9;i++){let v=rg?lerp(tg[i],rg[i],regW):tg[i];if(i===0)v+=.18*D;gCur[i]+=(v-gCur[i])*k}
-   u.uGSat.value=ART?gCur[0]:1.1;u.uGS.value.set(gCur[1],gCur[2],gCur[3]);u.uGH.value.set(gCur[4],gCur[5],gCur[6]);if(!ART){u.uGS.value.set(.9,.97,1.14);u.uGH.value.set(1.1,.98,.9)}u.uGC.value=ART?gCur[7]:0;u.uHaze.value=ART?gCur[8]:0;u.uFogC.value.set(FOGC.r,FOGC.g,FOGC.b)}
+   const tg=FIN===2?GRD.fin:GRD._,rg=FIN!==2&&regCur&&regW>.002?GRD[regCur.id]:null,k=Math.min(1,dt*1.4),u=mComp.uniforms;for(let i=0;i<10;i++){let v=rg?lerp(tg[i],rg[i],regW):tg[i];if(i===0)v+=.18*D;gCur[i]+=(v-gCur[i])*k}
+   u.uGSat.value=ART?gCur[0]:1.1;u.uGS.value.set(gCur[1],gCur[2],gCur[3]);u.uGH.value.set(gCur[4],gCur[5],gCur[6]);if(!ART){u.uGS.value.set(.9,.97,1.14);u.uGH.value.set(1.1,.98,.9)}u.uGC.value=ART?gCur[7]:0;u.uHaze.value=ART?gCur[8]:0;{const bi=window.HNBRI??1;u.uGam.value=bi?gCur[9]*(bi>1?.84:1):1;u.uLft.value=[0,.006,.014][bi];pLight.intensity+=(.6+([0,.9,1.4][bi])*(.3+2.6*Math.max(0,1-regAmb))-pLight.intensity)*Math.min(1,dt*2)}u.uFogC.value.set(FOGC.r,FOGC.g,FOGC.b)}
   moon.color.setRGB(L3(.85,.74,.95,1),L3(.72,.82,.5,.86),L3(.77,.96,.48,.72));moon.intensity=lerp(1.25,1.45,D);hemi.color.setRGB(L3(.29,.3,.34,.6),L3(.33,.37,.24,.66),L3(.56,.62,.4,.8));hemi.groundColor.setRGB(lerp(.07,.3,D),lerp(.04,.24,D),lerp(.047,.2,D));hemiB=.75+.08*K+.3*D;
   mComp.uniforms.uSunC.value.set(L3(1,.62,1.1,1),L3(.55,.68,.3,.8),L3(.45,.9,.25,.6))}
  sky.position.copy(camera.position);sky.material.uniforms.uT.value=time;{const wu=water.material.uniforms;wu.uT.value=time;wu.uK.value=envK;wu.uDn.value=envD;wu.uC.value.set(camera.position.x,camera.position.z)}updWeather(dt);updStorm(dt);grass.material.uniforms.uP.value.copy(P.pos);grass.material.uniforms.uT.value=time;petals.material.uniforms.uC.value.copy(camera.position);petals.material.uniforms.uT.value=time;{const pu=petals.material.uniforms,pt=regCur&&regCur.pt,q=pt?regW:0;petM+=(q-petM)*Math.min(1,dt*1.2);petY+=dt*lerp(1,pt?pt[3]:1,petM);pu.uY.value=petY;pu.uM.value=petM;pu.uSz.value=lerp(1,pt?pt[4]:1,petM);if(pt)pu.uCol.value.set(pt[0],pt[1],pt[2])}
