@@ -1061,8 +1061,8 @@ function setMute(m){muted=m;if(AC)master.gain.setTargetAtTime(m?0:.55,AC.current
 addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat)setMute(!muted)});$('sndb').addEventListener('touchstart',e=>{e.preventDefault();setMute(!muted)},{passive:false});$('sndb').addEventListener('mousedown',()=>setMute(!muted));
 
 /* ---------- input ---------- */
-let dashOn=false;const keys={},inp={x:0,y:0,sprint:false,dash:false},q={light:0,heavy:0,roll:0,heal:0,jump:0};let now=0,camYaw=0,camPitch=.22,camDist=6.5,wantLock=false,wantUse=false,lastLook=-9;
-const push=n=>{q[n]=now+.3};const act=n=>{if(q[n]>now){q[n]=0;return true}return false};
+let dashOn=false;const keys={},inp={x:0,y:0,sprint:false,dash:false},q={light:-1,heavy:-1,roll:-1,heal:-1,jump:-1};let now=0,camYaw=0,camPitch=.22,camDist=6.5,wantLock=false,wantUse=false,lastLook=-9;
+const push=n=>{q[n]=now+.3};const act=n=>{if(q[n]>now){q[n]=-1;return true}return false};
 addEventListener('keydown',e=>{if(e.repeat)return;keys[e.code]=1;if(e.code==='Space'){push('roll');e.preventDefault()}if(e.code==='KeyR')push('heal');if(e.code==='KeyZ')push('jump');if(e.code==='KeyF')push('heavy');if(e.code==='KeyQ'||e.code==='Tab'){wantLock=true;e.preventDefault()}if(e.code==='KeyE')wantUse=true;if(e.code==='KeyJ')push('light')});
 addEventListener('keyup',e=>{keys[e.code]=0});
 canvas.addEventListener('mousedown',e=>{if(MOBILE)return;if(document.pointerLockElement!==canvas){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}}if(e.button===0)push('light');if(e.button===2)push('heavy')});
@@ -2558,15 +2558,15 @@ addEventListener('keydown',e=>{if(e.code==='KeyB'){if($('dex').style.display==='
 lmBuild();
 /* ---------- main loop ---------- */
 let last=performance.now(),lanT=0;
-function frame(t){requestAnimationFrame(frame);let dt=Math.min(.05,(t-last)/1000);last=t;if(document.hidden||rotOn)return;step(dt)}
+function frame(t){requestAnimationFrame(frame);let dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;if(document.hidden||rotOn)return;step(dt)}
 function step(dt,nr){now+=dt;time+=dt;
  if(hitStop>0){hitStop-=dt;dt*=.05}else if(slowT>0){slowT-=dt;dt*=.32}
  readInput(dt);
  if(wantLock){wantLock=false;if(lock)lock=null;else{let nd=150;for(const b of foes)if(b.alive&&!(b.def.type==='umi'&&b.rise<.5)){const d=Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z);if(d<nd&&(b.kind!=='mob'||d<45)){nd=d;lock=b}}}}
  if(wantUse){wantUse=false;if(nearShrine>=0&&P.alive&&!paused&&!curBoss)rest();else if(nearSmith>=0&&P.alive&&!paused)openSmith(nearSmith);else if(nearKami>=0&&P.alive&&!paused)pray(nearKami);else if(nearLan>=0&&P.alive&&!paused)kqUse(nearLan);else if(nearNpc>=0&&P.alive&&!paused)talk(nearNpc)}
  if(!paused){updPlayer(dt);hazards(dt);
-  // a duel with a great yokai is never interrupted (yokai generals and field mini-bosses do not clear the field): ordinary monsters melt away (the boss's own summons stay)
-  bossFight=P.alive&&foes.some(b=>b.kind==='boss'&&b.alive&&b.aggro&&(b.reg&&!b.final?Math.hypot(P.pos.x-b.reg.x,P.pos.z-b.reg.z)<b.reg.R+8:Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z)<b.def.aggro*1.3+12));
+  // a duel with a great yokai or a yokai general is never interrupted: ordinary monsters melt away (the boss's own summons stay)
+  bossFight=P.alive&&foes.some(b=>b.kind!=='mob'&&b.alive&&b.aggro&&(b.reg&&!b.final?Math.hypot(P.pos.x-b.reg.x,P.pos.z-b.reg.z)<b.reg.R+8:Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z)<b.def.aggro*1.3+12));
   for(let i=foes.length-1;i>=0;i--){const b=foes[i];if(bossFight&&b.kind==='mob'&&!b.summ&&b.alive){const gy=G(b.pos.x,b.pos.z);emit(b.pos.x,gy+b.def.h*.5,b.pos.z,26,{c:[.14,.1,.2],sp:2.5,up:2.5,life:1.1,size:b.def.h*.3+.4,g:-1,spread:b.def.h*.3});if(lock===b)lock=null;if(!bfTold){bfTold=true;setTimeout(()=>banner('ĐẠI YÊU HIỆN THÂN','Quái thường lánh đi hết khi ngươi giao chiến với đại yêu.','',5),1200)}dropFoe(b);continue}
    updBoss(b,dt);if(b.kind==='mob'&&((!b.alive&&b.dying<=0)||(!b.aggro&&Math.hypot(b.pos.x-P.pos.x,b.pos.z-P.pos.z)>135)))dropFoe(b)}spawnMobs(dt);
   for(let i=zones.length-1;i>=0;i--){const z=zones[i];z.t-=dt;const f=1-z.t/z.T;z.disc.scale.setScalar(Math.max(.01,z.r*clamp(f,0,1)));if(Math.random()<.6){const an=R(6.283),rr=Math.sqrt(Math.random())*z.r;emit(z.x+Math.cos(an)*rr,z.y,z.z+Math.sin(an)*rr,1,{c:z.kind==='bolt'?C.bolt:C.fire,sp:.3,up:2+f*5,life:.7,size:.3,g:-2})}if(z.fall&&z.t<.55&&z.t>0){const k=z.t/.55,c=z.kind==='poison'?C.poison:z.kind==='ice'?[.6,.9,1]:z.kind==='slam'?[.55,.5,.45]:C.fire,fy=z.y+k*34,fx=z.x+k*5,fz=z.z+k*3;emit(fx,fy,fz,4,{c,sp:1.2,up:0,life:.32,size:z.r*.42,g:0});emit(fx,fy+1.5,fz,2,{c:[1,.9,.6],sp:.5,up:0,life:.2,size:z.r*.25,g:0})}
